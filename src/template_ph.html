@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dengue Cases Philippines 2026 – By Province and City</title>
+<title>Bantay Dengue – Dengue Cases in the Philippines 2026 by Province</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__SITE__/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dengue cases near you – Philippines 2026">
+<meta property="og:title" content="Bantay Dengue – dengue cases near you, Philippines 2026">
+<meta property="og:site_name" content="Bantay Dengue">
 <meta property="og:description" content="__DESC__">
 <meta property="og:url" content="__SITE__/">
 <meta property="og:image" content="__SITE__/og.png">
@@ -53,6 +54,7 @@ h2{font-size:24px;margin-bottom:10px}
 .shbtns a,.shbtns button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .find{position:relative}
 .find label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#pick{width:100%;margin-top:8px;font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);color:var(--ink)}
 .lochint{font-size:13px;color:var(--mute);margin:6px 0 0}
 #q{width:100%;font:16px Inter,sans-serif;min-height:48px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
 #q:focus{outline:3px solid var(--blue);outline-offset:1px}
@@ -121,6 +123,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
         <label for="q" id="qlabel">Search your province, city or town</label>
         <input id="q" type="search" autocomplete="off" placeholder="Search province, city or town" aria-controls="sug" aria-autocomplete="list">
         <ul id="sug" role="listbox" hidden></ul>
+        <select id="pick" aria-label="Or choose a province from the list"><option value="">Or choose from the list</option></select>
         <p class="lochint" id="lochint" hidden>Showing your area from your connection. Not right? Search above.</p>
       </div>
 
@@ -192,7 +195,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
 
   <footer>
     <p>Numbers come only from health offices (DOH, regional offices, provincial health offices) as published by them or by news outlets; each links to its source. A grey province means we have not found a public 2026 count, not that it has no dengue. This site is independent and not run by the Department of Health. It is for information, not medical advice.</p>
-    <p>Map boundaries: PSA/NAMRIA via philippines-json-maps.</p>
+    <p>Bantay Dengue · bantaydengue.com. Map boundaries: PSA/NAMRIA via philippines-json-maps.</p>
   </footer>
 </div>
 
@@ -324,7 +327,7 @@ function shareText() {
 function shareUrl() { const hs = current.t === "nat" ? "" : "#" + slug(current.n); return SITE + "/" + hs; }
 $("shareBtn").addEventListener("click", async () => {
   const text = shareText(), url = shareUrl();
-  if (navigator.share) { try { await navigator.share({ title: "Dengue PH", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  if (navigator.share) { try { await navigator.share({ title: "Bantay Dengue", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
   const enc = encodeURIComponent;
   $("shTxt").textContent = text + " " + url;
   $("shBtns").innerHTML = `<a href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">Facebook</a>`
@@ -335,6 +338,19 @@ $("shareBtn").addEventListener("click", async () => {
   $("sheet").hidden = false;
   $("cpy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(text + " " + url); $("cpy").textContent = "Copied"; } catch (_) { $("cpy").textContent = "Select the text above"; } });
 });
+
+// dropdown grouped by region
+{
+  const byReg = {};
+  D.shapes.forEach(x => { (byReg[x.r] = byReg[x.r] || new Set()).add(x.n); });
+  const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+  $("pick").innerHTML += opt("nat|", "Whole country") + Object.keys(byReg).sort().map(r => {
+    const items = [...byReg[r]].sort().map(n => opt("prov|" + n, n));
+    D.places.filter(c => c.kind === "city" && byReg[r].has(c.map)).forEach(c => items.push(opt("city|" + c.name, c.name)));
+    return `<optgroup label="${esc(r)}">${items.join("")}</optgroup>`;
+  }).join("");
+  $("pick").addEventListener("change", e => { const [t, n] = e.target.value.split("|"); if (t) show(t === "nat" ? { t: "nat" } : { t, n }, true); e.target.value = ""; });
+}
 
 // search
 const index = [

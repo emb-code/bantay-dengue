@@ -1,4 +1,4 @@
-# Dengue PH: public dengue tracker
+# Bantay Dengue (bantaydengue.com): public dengue tracker
 
 Static site on Cloudflare Pages (output dir `public`, no build command, Functions in `functions/`).
 
