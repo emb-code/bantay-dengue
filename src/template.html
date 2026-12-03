@@ -39,7 +39,7 @@ h2{font-size:24px;margin-bottom:12px}
 .figs b{display:block;font:700 24px/1.1 Literata,Georgia,serif;white-space:nowrap}
 .figs span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 28px;margin-top:10px;align-items:start}
-.mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,#d3ecfa,#9fd0f0);border-radius:14px;padding:10px}
+.mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,#d3ecfa,#9fd0f0);border-radius:14px;padding:4px}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox path{stroke:#fff;stroke-width:1.3;cursor:pointer;transition:fill .55s ease}
 .mapbox path.sel{stroke:#10131a;stroke-width:2.6}
@@ -49,18 +49,19 @@ h2{font-size:24px;margin-bottom:12px}
 .stamp b{display:block;font:700 clamp(30px,8vw,48px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
 .stamp span{font-size:15px;color:var(--mute)}
 .stamp em{font-style:normal;color:var(--red);font-weight:600}
-.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
-.ramp{display:flex;flex:1 1 220px;max-width:360px}
+.legend{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--mute)}
+.ramp{display:flex;flex:1 1 60px;max-width:300px}
 .ramp i{flex:1;height:12px}
-.ramp+span,.legend .lo{white-space:nowrap}
+.legend span{white-space:nowrap}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
 button[aria-pressed=true],#play{background:var(--blue);color:var(--bg)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,path:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
-input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:6px 0 0}
+input[type=range]{width:100%;height:40px;accent-color:var(--blue);margin:2px 0 0}
+#ticks{display:none}
 .ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);text-align:center}
-.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:16px;border-bottom:1px solid var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:clamp(80px,14svh,130px);margin-top:4px;border-bottom:1px solid var(--ink)}
 .bars i{display:block;background:var(--c2);border-radius:2px 2px 0 0;cursor:pointer;position:relative}
 .bars i.on{background:var(--red)}
 .bars i.proj{background:repeating-linear-gradient(135deg,var(--c2) 0 4px,transparent 4px 8px)}
@@ -113,7 +114,7 @@ a{color:var(--blue)}
       <div class="mapbox">
         <svg id="map" role="img" aria-label="Map of Bohol municipalities shaded by dengue cases"></svg>
       </div>
-      <div class="legend"><span class="lo" id="lmin">0</span><div class="ramp" id="ramp"></div><span id="lmax"></span><span id="lunit">cases in the month</span></div>
+      <div class="legend"><span class="lo" id="lmin">0</span><div class="ramp" id="ramp"></div><span id="lmax"></span><span id="lunit">per month</span></div>
     </div>
     <div class="side">
       <input id="slider" type="range" min="0" max="11" step="1" value="0" aria-label="Month">
@@ -122,6 +123,7 @@ a{color:var(--blue)}
       <div class="ticks" id="ticks2"></div>
       <p class="small" style="margin:6px 0 0">* December is a projection; the month is only days old.</p>
       <div class="figs">__FIGS__</div>
+      <p class="small" style="margin:10px 0 0">Share the animation: <a href="bohol-dengue-2026.mp4" download>video (MP4)</a> · <a href="bohol-dengue-2026.gif" download>GIF</a></p>
       <h3>Most cases, <b id="rlabel">January</b></h3>
       <div class="rank" id="rank"></div>
       <div class="town" id="town"></div>
@@ -197,7 +199,7 @@ function render() {
   $("msub").innerHTML = `${fmt(tot)} cases ${cum ? "since January" : "in the month"}${m === 11 && cases === D.cases && sameAsOrig() ? ' · <em>projected</em>' : ""}`;
   $("rlabel").textContent = cum ? `Jan – ${MS[m]}` : MN[m];
   $("lmax").textContent = fmt(mx);
-  $("lunit").textContent = cum ? "cases since January" : "cases in the month";
+  $("lunit").textContent = cum ? "since Jan" : "per month";
   D.shapes.forEach((s, i) => {
     const v = val(s.n, m);
     paths[i].style.fill = `var(--c${bin(v, mx)})`;

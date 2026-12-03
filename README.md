@@ -18,4 +18,4 @@ Static site on Cloudflare Pages (output dir `public`, no build command, Function
 1. Add the newer figure to the right file (date it covers, cases, deaths, source name, URL).
    For Bohol: add to `reports`, refit `month_totals` so cumulative sums match each report date
    (prorate partial months by day; project the current month from the latest weekly pace), update `headline`.
-2. Set `as_of` in data/ph.json to today. Run ./build.sh. Commit and push; Cloudflare deploys.
+2. Set `as_of` in data/ph.json to today. Run ./build.sh, and if data/bohol.json changed also run `python3 src/make_video.py` (needs playwright + ffmpeg) to refresh the shareable MP4/GIF. Commit and push; Cloudflare deploys.

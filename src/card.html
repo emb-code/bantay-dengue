@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{background:#ffffff;color:#10131a;font-family:Inter,system-ui,sans-serif}
+.card{position:relative;width:1080px;height:1350px;padding:56px 60px 44px;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.hd h1{font:700 54px/1.05 Literata,Georgia,serif;margin:0;letter-spacing:-.02em}
+.hd span{font:600 26px Inter,sans-serif;color:#5a6170}
+.mo{display:flex;align-items:baseline;gap:26px;margin-top:26px}
+.mo b{font:700 118px/1 Literata,Georgia,serif;letter-spacing:-.03em}
+.mo em{font:700 50px/1 Inter,sans-serif;font-style:normal;color:#c8102e}
+.mo small{font:600 28px Inter,sans-serif;color:#5a6170;margin-left:-14px}
+.map{margin-top:22px;border-radius:28px;background:radial-gradient(120% 90% at 30% 20%,#d3ecfa,#9fd0f0);flex:1;display:flex;align-items:center;justify-content:center;padding:14px;position:relative}
+.map svg{width:100%;height:100%}
+.map path{stroke:#fff;stroke-width:1.4}
+.map text{font:700 34px Inter,sans-serif;fill:#10131a;paint-order:stroke;stroke:#fff;stroke-width:7px}
+.bars{display:grid;grid-template-columns:repeat(11,1fr);gap:10px;align-items:end;height:150px;margin-top:26px;border-bottom:3px solid #10131a}
+.bars i{display:block;background:#f3a594;border-radius:6px 6px 0 0}
+.bars i.on{background:#c8102e}
+.ticks{display:grid;grid-template-columns:repeat(11,1fr);gap:10px;text-align:center;font:600 24px Inter,sans-serif;color:#5a6170;margin-top:8px}
+.ticks span.on{color:#10131a}
+.ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;gap:20px}
+.ft b{font:700 36px Inter,sans-serif;color:#0b4f8a}
+.ft p{margin:0;font:500 21px/1.35 Inter,sans-serif;color:#5a6170;text-align:right;max-width:560px}
+.end{position:absolute;left:60px;right:60px;top:150px;background:#10131a;color:#fff;border-radius:28px;padding:40px 44px;opacity:0}
+.end.on{opacity:1}
+.end b{display:block;font:700 96px/1 Literata,Georgia,serif;letter-spacing:-.02em}
+.end span{display:block;font:600 34px/1.3 Inter,sans-serif;margin-top:12px}
+.end em{font-style:normal;color:#ff6670}
+</style></head>
+<body><div class="card">
+  <div class="hd"><h1>Dengue in Bohol, 2026</h1><span>by town</span></div>
+  <div class="mo"><b id="m">January</b><em id="n"></em><small>cases</small></div>
+  <div class="map"><svg id="svg"></svg></div>
+  <div class="bars" id="bars"></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="ft"><b>bantaydengue.com</b><p>Province totals: Bohol PHO-PESU. Town-by-month split is an estimate fitted to those totals.</p></div>
+  <div class="end" id="end"><b>__TOTAL__</b><span>dengue cases in Bohol, Jan 1 – __THROUGH__</span><span><em>__DEATHS__ deaths</em> · __CHANGE__ vs 2025</span></div>
+</div>
+<script>
+const D = __DATA__;
+const MN = ["January","February","March","April","May","June","July","August","September","October","November"];
+const C = ["#f6f0df","#f9d3c8","#f3a594","#e8705f","#d23a3c","#a8101c","#650912"];
+const names = Object.keys(D.cases);
+let mx = 1; names.forEach(n => D.cases[n].slice(0, 11).forEach(v => mx = Math.max(mx, v)));
+const bin = v => v <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.sqrt(v / mx) * 5.999));
+const svg = document.getElementById("svg");
+svg.setAttribute("viewBox", `-10 -10 1020 ${D.H + 20}`);
+svg.innerHTML = D.shapes.map((s, i) => `<path id="p${i}" d="${s.d}"/>`).join("") + `<g id="lbl"></g>`;
+const tot = [...Array(11)].map((_, k) => names.reduce((a, n) => a + D.cases[n][k], 0));
+const bm = Math.max(...tot);
+window.setMonth = (k, end) => {
+  document.getElementById("m").textContent = MN[k];
+  document.getElementById("n").textContent = tot[k].toLocaleString("en-US");
+  D.shapes.forEach((s, i) => document.getElementById("p" + i).style.fill = C[bin(D.cases[s.n][k])]);
+  const top = names.map(n => [n, D.cases[n][k]]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  document.getElementById("lbl").innerHTML = top.map(([n]) => D.shapes.find(s => s.n === n)).map(s => `<text x="${s.x}" y="${s.y}" text-anchor="middle">${s.n}</text>`).join("");
+  document.getElementById("bars").innerHTML = tot.map((v, j) => `<i class="${j === k ? "on" : ""}" style="height:${j <= k ? v / bm * 100 : 0}%"></i>`).join("");
+  document.getElementById("ticks").innerHTML = MN.map((m, j) => `<span class="${j === k ? "on" : ""}">${m[0]}</span>`).join("");
+  document.getElementById("end").classList.toggle("on", !!end);
+};
+setMonth(0);
+</script></body></html>
