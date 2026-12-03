@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -170,6 +170,27 @@
       "source": "Zamboanga City Health Office, via GMA",
       "published": "2026-08",
       "url": "https://www.gmanetwork.com/regionaltv/news/115192/dengue-cases-in-zamboanga-city-surpass-1600/story/"
+    },
+    {
+      "name": "Ilocos Norte",
+      "kind": "province",
+      "cases": 3229,
+      "start": "2026-01-01",
+      "through": "2026-11-21",
+      "source": "Ilocos Norte Provincial Epidemiology and Surveillance Unit, via Inquirer",
+      "published": "2026-12-01",
+      "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount"
+    },
+    {
+      "name": "Misamis Oriental",
+      "kind": "province",
+      "cases": 2268,
+      "start": "2026-01-01",
+      "through": "2026-12-01",
+      "note": "No outbreak declared, per the Provincial Health Office",
+      "source": "Misamis Oriental Provincial Health Office, via Bombo Radyo CDO",
+      "published": "2026-12-04",
+      "url": "https://cdo.bomboradyo.com/mga-kaso-sa-dengue-sa-misamis-oriental-miabot-na-sa-2268/"
     }
   ]
 }
