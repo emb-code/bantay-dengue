@@ -31,8 +31,9 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px}
-.top h1{font:700 19px/1.2 Literata,Georgia,serif;margin:0;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 8px}
+.top h1{font:700 18px/1.2 Literata,Georgia,serif;margin:0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 span{font:500 14px Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .upd{flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
 h1,h2{font-family:Literata,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:24px;margin-bottom:10px}
@@ -43,6 +44,7 @@ h2{font-size:24px;margin-bottom:10px}
 .tag{position:absolute;left:12px;bottom:12px;background:#fff;color:#10131a;border:1px solid #e3e6ec;border-radius:12px;padding:8px 12px;box-shadow:0 4px 16px rgb(0 0 0/.15);pointer-events:none;max-width:70%}
 .tag span{display:block;font-size:13px;color:#5a6170;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag b{font:700 30px/1.05 Literata,Georgia,serif}
+.tag em{display:block;font:600 15px Inter,sans-serif;font-style:normal;color:#c8102e;margin-top:2px}
 .tag small{font-size:13px;color:#5a6170;margin-left:4px}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .sb{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--red);color:#fff;cursor:pointer}
@@ -131,7 +133,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>Dengue in the Philippines, 2026</h1><span class="upd">Updated __ASOFS__</span></div>
+  <div class="top"><h1>Bantay Dengue <span>· PH 2026</span></h1><span class="upd">Updated __ASOFS__</span></div>
 
   <div class="grid">
     <div class="findrow">
@@ -329,7 +331,7 @@ function show(sel, user) {
   if (document.activeElement !== $("q")) $("q").value = sel.t === "nat" ? "" : sel.n;
   { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
-  $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}`;
+  $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}${tp.d != null ? `<em>${fmt(tp.d)} ${tp.d === 1 ? "death" : "deaths"}</em>` : ""}`;
   try { const hs = sel.t === "nat" ? "" : slug(sel.t === "city" ? sel.n : sel.n); history.replaceState(null, "", hs ? "#" + hs : location.pathname + location.search); } catch (_) {}
   closeShare && $("scrim") && ($("sheet").hidden = true, $("scrim").hidden = true);
   if (user) { try { localStorage.setItem("dph-sel", JSON.stringify(sel)); } catch (_) {} }
@@ -337,10 +339,10 @@ function show(sel, user) {
 }
 
 function tagInfo(sel) {
-  if (sel.t === "nat") return { name: "Philippines", n: D.national.cases };
-  if (sel.t === "region") { const r = regionBy.get(low(sel.n)); return { name: r.name, n: r.cases }; }
+  if (sel.t === "nat") return { name: "Philippines", n: D.national.cases, d: D.national.deaths };
+  if (sel.t === "region") { const r = regionBy.get(low(sel.n)); return { name: r.name, n: r.cases, d: r.deaths }; }
   const p = placeBy.get(low(sel.n));
-  return { name: sel.n, n: p && p.cases ? p.cases : null };
+  return { name: sel.n, n: p && p.cases ? p.cases : null, d: p ? p.deaths : null };
 }
 function shareText() {
   const s = current, ti = tagInfo(s);
