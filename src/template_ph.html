@@ -24,7 +24,7 @@
    TYPE Literata for the big number and titles, Inter for everything else
    LAYOUT phone: title, search, your-place card, map, warning signs, list; laptop: card + signs left, map right */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eceef3);--mute:light-dark(#5a6170,#9ba3b2);--rule:light-dark(#e4e6eb,#272c36);--soft:light-dark(#f5f6f8,#171b23);--blue:light-dark(#0b4f8a,#86bdf0);--red:light-dark(#b3121e,#ff6670);
---k0:light-dark(#e6e8ec,#2a2f39);--k1:light-dark(#f4b8ae,#6a3238);--k2:light-dark(#f0a032,#d58a22);--k3:light-dark(#b3121e,#ff4f5a)}
+--k0:light-dark(#f4efe2,#3a4150);--sea:light-dark(#cfe6f5,#0d2236);--sea2:light-dark(#a9d2ee,#0a1a2b);--k1:light-dark(#f4b8ae,#b0606a);--k2:light-dark(#f0a032,#d58a22);--k3:light-dark(#b3121e,#ff4f5a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -80,9 +80,9 @@ h2{font-size:24px;margin-bottom:10px}
 .none{color:var(--mute);margin:4px 0 0}
 .also{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:15px}
 .also p{margin:4px 0}
-.mapbox{position:relative;background:var(--soft);border-radius:14px;padding:8px}
+.mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,var(--sea),var(--sea2));border-radius:14px;padding:8px}
 .mapbox svg{display:block;width:100%;touch-action:manipulation}
-.mapbox path{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.mapbox path{stroke:light-dark(#b9a98a,#566072);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
 .mapbox path.sel{stroke:var(--ink);stroke-width:2.2}
 .mapbox circle{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
 .whole{position:absolute;right:14px;top:14px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
         <span><i style="background:var(--k3)"></i>Outbreak or calamity declared</span>
         <span><i style="background:var(--k2)"></i>Flagged by DOH for rising cases</span>
         <span><i style="background:var(--k1)"></i>2026 count published</span>
-        <span><i style="background:var(--k0)"></i>No public count found yet</span>
+        <span><i style="background:var(--k0);outline:1px solid light-dark(#b9a98a,#566072)"></i>No public count found yet</span>
       </div>
       <p class="small">Tap a province to see its numbers. Dots are cities with their own counts.</p>
     </div>
