@@ -19,8 +19,8 @@
    COLOUR white sea-paper, ink, carmine for cases, prussian blue for the sea edge and controls
    TYPE Literata for titles and big figures, Inter for labels and numbers
    LAYOUT laptop: map 60% left with month stamp, controls + monthly bars + ranking right; phone: title, map, controls, lists */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e3e6ec,#262b35);--sea:light-dark(#eef4fa,#141b26);--blue:light-dark(#0b4f8a,#7fb6ea);--red:light-dark(#c1121f,#ff5a63);
---c0:light-dark(#f6f1ef,#1d2129);--c1:light-dark(#f9d9d3,#3a2226);--c2:light-dark(#f3aa9f,#5c252b);--c3:light-dark(#e8726a,#8a2a31);--c4:light-dark(#d23a3c,#c1323a);--c5:light-dark(#a8101c,#ee5a5f);--c6:light-dark(#650912,#ffb0ae)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e3e6ec,#262b35);--sea:#d3ecfa;--blue:light-dark(#0b4f8a,#7fb6ea);--red:light-dark(#c1121f,#ff5a63);
+--c0:#f6f0df;--c1:#f9d3c8;--c2:#f3a594;--c3:#e8705f;--c4:#d23a3c;--c5:#a8101c;--c6:#650912}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -28,21 +28,25 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 .band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4.4vw,50px)}
+.top{display:flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.top a{font-weight:600;color:var(--blue);white-space:nowrap;text-decoration:none;min-height:40px;display:flex;align-items:center}
+.top h1{font:700 18px/1.2 Literata,Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 span{font:500 14px Inter,sans-serif;color:var(--mute)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 h2{font-size:24px;margin-bottom:12px}
 .lede{max-width:68ch;margin:14px 0 0;font-size:17px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin-top:22px;border-top:1px solid var(--ink);padding-top:14px}
-.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Literata,Georgia,serif;white-space:nowrap}
-.figs span{font-size:14px;color:var(--mute)}
-.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
-.mapbox{position:relative;background:var(--sea);border-radius:6px;padding:12px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.figs b{display:block;font:700 24px/1.1 Literata,Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 28px;margin-top:10px;align-items:start}
+.mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,#d3ecfa,#9fd0f0);border-radius:14px;padding:10px}
 .mapbox svg{display:block;width:100%;height:auto}
-.mapbox path{stroke:var(--bg);stroke-width:1.3;cursor:pointer;transition:fill .55s ease}
-.mapbox path.sel{stroke:var(--ink);stroke-width:2.6}
-.mapbox path:hover{stroke:var(--ink)}
-.mapbox text{font:600 20px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
-.stamp{position:absolute;left:18px;top:14px;pointer-events:none}
-.stamp b{display:block;font:700 clamp(34px,5vw,60px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
+.mapbox path{stroke:#fff;stroke-width:1.3;cursor:pointer;transition:fill .55s ease}
+.mapbox path.sel{stroke:#10131a;stroke-width:2.6}
+.mapbox path:hover{stroke:#10131a}
+.mapbox text{font:700 30px Inter,sans-serif;fill:#10131a;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.stamp{pointer-events:none}
+.stamp b{display:block;font:700 clamp(30px,8vw,48px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
 .stamp span{font-size:15px;color:var(--mute)}
 .stamp em{font-style:normal;color:var(--red);font-weight:600}
 .legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
@@ -86,38 +90,38 @@ textarea{width:100%;min-height:150px;font:14px/1.4 ui-monospace,Menlo,monospace;
 .err{color:var(--red);font-size:14px;min-height:1.4em}
 a{color:var(--blue)}
 @media(max-width:860px){.main,.notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mapbox text{font-size:22px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mapbox text{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.mapbox path,.rank .tr i{transition:none}}
 </style>
 </head>
 <body>
-<section class="band"><div class="wrap">
-  <p style="margin:0 0 14px"><a href="../index.html" style="color:var(--blue);font-weight:600">&larr; All of the Philippines</a></p>
-  <h1>Bohol's 2026 dengue year: a quiet spring, then a surge that hasn't let up</h1>
-  <p class="lede">Each town and Tagbilaran City, month by month. The north coast (Talibon, Ubay, Getafe) led through the August outbreak declaration; by November Tagbilaran had the most cases.</p>
-  <div class="figs">__FIGS__</div>
+<section class="band" style="padding-top:10px"><div class="wrap">
+  <div class="top"><a href="../index.html">&larr; Philippines</a><h1>Bohol by town <span>· 2026</span></h1></div>
 
   <div class="main">
     <div>
-      <div class="mapbox">
+      <div class="mhead">
         <div class="stamp"><b id="mname">January</b><span id="msub"></span></div>
+        <div class="ctl">
+          <button id="play" type="button">Pause</button>
+          <div class="seg" role="group" aria-label="Count">
+            <button id="mMon" type="button" aria-pressed="true">Month</button>
+            <button id="mCum" type="button" aria-pressed="false">Since Jan</button>
+          </div>
+        </div>
+      </div>
+      <div class="mapbox">
         <svg id="map" role="img" aria-label="Map of Bohol municipalities shaded by dengue cases"></svg>
       </div>
       <div class="legend"><span class="lo" id="lmin">0</span><div class="ramp" id="ramp"></div><span id="lmax"></span><span id="lunit">cases in the month</span></div>
     </div>
     <div class="side">
-      <div class="ctl">
-        <button id="play" type="button">Pause</button>
-        <div class="seg" role="group" aria-label="Count">
-          <button id="mMon" type="button" aria-pressed="true">This month</button>
-          <button id="mCum" type="button" aria-pressed="false">Since Jan</button>
-        </div>
-      </div>
       <input id="slider" type="range" min="0" max="11" step="1" value="0" aria-label="Month">
       <div class="ticks" id="ticks"></div>
       <div class="bars" id="bars" aria-label="Province cases per month"></div>
       <div class="ticks" id="ticks2"></div>
       <p class="small" style="margin:6px 0 0">* December is a projection; the month is only days old.</p>
+      <div class="figs">__FIGS__</div>
       <h3>Most cases, <b id="rlabel">January</b></h3>
       <div class="rank" id="rank"></div>
       <div class="town" id="town"></div>
@@ -127,6 +131,7 @@ a{color:var(--blue)}
 
 <section class="band"><div class="wrap notes">
   <div>
+    <p style="margin:0 0 18px;font-size:17px">A quiet first half, then a surge from August. The north coast (Talibon, Ubay, Getafe) led through the outbreak declaration; by November Tagbilaran City had the most cases.</p>
     <h2>Town totals are published; monthly splits are estimated</h2>
     <p>The Provincial Health Office releases provincial running totals and a handful of top-town counts, not a town-by-month table. This map is fitted to every published figure below: monthly provincial totals match the cumulative counts, and town shares match the reported rankings (Talibon, Tagbilaran, Ubay, Getafe, Tubigon to August; Tagbilaran first by November). Smaller towns are spread by population. December is a projection that assumes late-November weekly counts hold. Read the shading as the shape of the season, not as an official count for any one town.</p>
     <p>Have the PESU line list or a weekly town table? Paste it below and the map redraws with real numbers.</p>
