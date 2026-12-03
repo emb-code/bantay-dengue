@@ -68,7 +68,7 @@ def fmt_date(s):
 rows = sorted([p for p in cfg["places"] if p.get("cases")], key=lambda p: -p["cases"])
 rows_html = "".join(
     f'<tr><td>{esc(p["name"])}</td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
-    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "bohol/"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
+    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "bohol/index.html"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
     for p in rows)
 reg_html = "".join(
     f'<tr><td>{esc(r["name"])}</td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'

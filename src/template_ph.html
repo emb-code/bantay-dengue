@@ -49,6 +49,9 @@ h2{font-size:24px;margin-bottom:10px}
 .share .chips{margin-top:0}
 .mshare{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;font:700 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#c8102e;color:#fff;box-shadow:0 4px 14px rgb(200 16 46/.35);cursor:pointer}
 .sb{display:inline-flex;align-items:center;gap:8px}
+.watch{position:absolute;left:14px;top:66px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:#0b4f8a;color:#fff;font:700 14px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgb(11 79 138/.35)}
+.watch[hidden]{display:none}
+.tag{max-width:70%}
 .scrim{position:fixed;inset:0;background:rgb(0 0 0/.4);z-index:20}
 .scrim[hidden]{display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:18px 18px 0 0;padding:16px max(16px,4vw) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgb(0 0 0/.25);max-width:640px;margin:0 auto}
@@ -141,6 +144,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
         <button class="mshare" id="shareMap" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
         <button class="whole" id="whole" type="button" hidden>Whole country</button>
         <div class="tag" id="tag" aria-hidden="true"></div>
+        <a class="watch" id="watch" href="bohol/index.html" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Watch town by town</a>
       </div>
       <div class="legend">
         <span><i style="background:var(--k3)"></i>Outbreak or calamity declared</span>
@@ -194,7 +198,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
       <thead><tr><th>Region</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
       <tbody>__REGROWS__</tbody>
     </table></div>
-    <p class="small" style="margin-top:16px">Bohol has a town-by-town map: <a href="bohol/">dengue in Bohol by town</a>.</p>
+    <p class="small" style="margin-top:16px">Bohol has a town-by-town map: <a href="bohol/index.html">dengue in Bohol by town</a>.</p>
   </section>
 
   <footer>
@@ -254,8 +258,10 @@ function zoom(name) {
   if (!hit.length) { svg.setAttribute("viewBox", FULL); $("whole").hidden = true; return; }
   let [x0, y0, x1, y1] = [1e9, 1e9, -1e9, -1e9];
   hit.forEach(s => { x0 = Math.min(x0, s.b[0]); y0 = Math.min(y0, s.b[1]); x1 = Math.max(x1, s.b[2]); y1 = Math.max(y1, s.b[3]); });
-  const pad = Math.max(x1 - x0, y1 - y0) * 0.9 + 40;
-  const w = x1 - x0 + pad * 2, h = Math.max(y1 - y0 + pad * 2, w * 1.1);
+  const pad = Math.max(x1 - x0, y1 - y0) * 0.18 + 12;
+  const asp = (svg.clientHeight || 500) / (svg.clientWidth || 360);
+  let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
+  if (h / w < asp) h = w * asp; else w = h / asp;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
   $("whole").hidden = false;
@@ -314,6 +320,8 @@ function show(sel, user) {
   }
   $("card").innerHTML = h;
   current = sel;
+  { const pk = $("pick"), v = sel.t === "nat" ? "nat|" : (sel.t === "city" ? "city|" + sel.n : sel.t === "region" ? "" : "prov|" + sel.n); pk.value = [...pk.options].some(o => o.value === v) ? v : ""; }
+  { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
   $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}`;
   try { const hs = sel.t === "nat" ? "" : slug(sel.t === "city" ? sel.n : sel.n); history.replaceState(null, "", hs ? "#" + hs : location.pathname + location.search); } catch (_) {}
@@ -365,7 +373,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeShare()
     D.places.filter(c => c.kind === "city" && byReg[r].has(c.map)).forEach(c => items.push(opt("city|" + c.name, c.name)));
     return `<optgroup label="${esc(r)}">${items.join("")}</optgroup>`;
   }).join("");
-  $("pick").addEventListener("change", e => { const [t, n] = e.target.value.split("|"); if (t) show(t === "nat" ? { t: "nat" } : { t, n }, true); e.target.value = ""; });
+  $("pick").addEventListener("change", e => { const [t, n] = e.target.value.split("|"); if (t) show(t === "nat" ? { t: "nat" } : { t, n }, true); });
 }
 
 // search
