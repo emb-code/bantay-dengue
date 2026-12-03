@@ -24,7 +24,7 @@
    TYPE Literata for the big number and titles, Inter for everything else
    LAYOUT phone: title, search, your-place card, map, warning signs, list; laptop: card + signs left, map right */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eceef3);--mute:light-dark(#5a6170,#9ba3b2);--rule:light-dark(#e4e6eb,#272c36);--soft:light-dark(#f5f6f8,#171b23);--blue:light-dark(#0b4f8a,#86bdf0);--red:light-dark(#b3121e,#ff6670);
---k0:light-dark(#f4efe2,#3a4150);--sea:light-dark(#cfe6f5,#0d2236);--sea2:light-dark(#a9d2ee,#0a1a2b);--k1:light-dark(#f4b8ae,#b0606a);--k2:light-dark(#f0a032,#d58a22);--k3:light-dark(#b3121e,#ff4f5a)}
+--k0:#f6f0df;--sea:#d3ecfa;--sea2:#9fd0f0;--k1:#f4b2a6;--k2:#f29a1f;--k3:#c8102e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -33,17 +33,17 @@ a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 10px}
 .top h1{font:700 19px/1.2 Literata,Georgia,serif;margin:0;letter-spacing:-.01em}
-.upd{font-size:13px;color:var(--mute);white-space:nowrap}
+.upd{flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
 h1,h2{font-family:Literata,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:24px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}
 .grid{gap:12px;margin-top:4px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"f m" "a m" "s m";gap:16px 24px;align-items:start}.findrow{grid-area:f}.grid>.left{grid-area:a}.mapcol{grid-area:m;position:sticky;top:12px}.grid>.signs{grid-area:s;margin-top:0}}
 .mapbox svg{height:min(62svh,640px)}
-.tag{position:absolute;left:12px;bottom:12px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:8px 12px;box-shadow:0 4px 16px rgb(0 0 0/.15);pointer-events:none;max-width:70%}
-.tag span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:absolute;left:12px;bottom:12px;background:#fff;color:#10131a;border:1px solid #e3e6ec;border-radius:12px;padding:8px 12px;box-shadow:0 4px 16px rgb(0 0 0/.15);pointer-events:none;max-width:70%}
+.tag span{display:block;font-size:13px;color:#5a6170;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag b{font:700 30px/1.05 Literata,Georgia,serif}
-.tag small{font-size:13px;color:var(--mute);margin-left:4px}
+.tag small{font-size:13px;color:#5a6170;margin-left:4px}
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .sb{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--red);color:#fff;cursor:pointer}
 .share .chips{margin-top:0}
@@ -82,10 +82,10 @@ h2{font-size:24px;margin-bottom:10px}
 .also p{margin:4px 0}
 .mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,var(--sea),var(--sea2));border-radius:14px;padding:8px}
 .mapbox svg{display:block;width:100%;touch-action:manipulation}
-.mapbox path{stroke:light-dark(#b9a98a,#566072);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
-.mapbox path.sel{stroke:var(--ink);stroke-width:2.2}
-.mapbox circle{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
-.whole{position:absolute;right:14px;top:14px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.mapbox path{stroke:#c2b08c;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
+.mapbox path.sel{stroke:#10131a;stroke-width:2.2}
+.mapbox circle{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+.whole{position:absolute;right:14px;top:14px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #e3e6ec;background:#fff;color:#10131a;cursor:pointer}
 .whole[hidden]{display:none}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px;font-size:14px}
 .legend span{display:flex;align-items:center;gap:8px}
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
         <span><i style="background:var(--k3)"></i>Outbreak or calamity declared</span>
         <span><i style="background:var(--k2)"></i>Flagged by DOH for rising cases</span>
         <span><i style="background:var(--k1)"></i>2026 count published</span>
-        <span><i style="background:var(--k0);outline:1px solid light-dark(#b9a98a,#566072)"></i>No public count found yet</span>
+        <span><i style="background:var(--k0);outline:1px solid #c2b08c"></i>No public count found yet</span>
       </div>
       <p class="small">Tap a province to see its numbers. Dots are cities with their own counts.</p>
     </div>
