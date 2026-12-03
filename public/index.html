@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohol Dengue 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a provincial surveillance bulletin, calm and exact
+   IDEA the PESU morbidity map pinned on the health office wall, one sheet per month
+   PICTURE Bohol's 48 towns and city as a choropleth that fills month by month, Jan to Dec
+   COLOUR white sea-paper, ink, carmine for cases, prussian blue for the sea edge and controls
+   TYPE Literata for titles and big figures, Inter for labels and numbers
+   LAYOUT laptop: map 60% left with month stamp, controls + monthly bars + ranking right; phone: title, map, controls, lists */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e3e6ec,#262b35);--sea:light-dark(#eef4fa,#141b26);--blue:light-dark(#0b4f8a,#7fb6ea);--red:light-dark(#c1121f,#ff5a63);
+--c0:light-dark(#f6f1ef,#1d2129);--c1:light-dark(#f9d9d3,#3a2226);--c2:light-dark(#f3aa9f,#5c252b);--c3:light-dark(#e8726a,#8a2a31);--c4:light-dark(#d23a3c,#c1323a);--c5:light-dark(#a8101c,#ee5a5f);--c6:light-dark(#650912,#ffb0ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:24px;margin-bottom:12px}
+.lede{max-width:68ch;margin:14px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin-top:22px;border-top:1px solid var(--ink);padding-top:14px}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Literata,Georgia,serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.mapbox{position:relative;background:var(--sea);border-radius:6px;padding:12px}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox path{stroke:var(--bg);stroke-width:1.3;cursor:pointer;transition:fill .55s ease}
+.mapbox path.sel{stroke:var(--ink);stroke-width:2.6}
+.mapbox path:hover{stroke:var(--ink)}
+.mapbox text{font:600 20px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.stamp{position:absolute;left:18px;top:14px;pointer-events:none}
+.stamp b{display:block;font:700 clamp(34px,5vw,60px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
+.stamp span{font-size:15px;color:var(--mute)}
+.stamp em{font-style:normal;color:var(--red);font-weight:600}
+.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.ramp{display:flex;flex:1 1 220px;max-width:360px}
+.ramp i{flex:1;height:12px}
+.ramp+span,.legend .lo{white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+button[aria-pressed=true],#play{background:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,path:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:6px 0 0}
+.ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);text-align:center}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:16px;border-bottom:1px solid var(--ink)}
+.bars i{display:block;background:var(--c2);border-radius:2px 2px 0 0;cursor:pointer;position:relative}
+.bars i.on{background:var(--red)}
+.bars i.proj{background:repeating-linear-gradient(135deg,var(--c2) 0 4px,transparent 4px 8px)}
+.bars i.proj.on{background:repeating-linear-gradient(135deg,var(--red) 0 4px,transparent 4px 8px)}
+.side h3{font:600 15px Inter,sans-serif;margin:22px 0 8px;color:var(--mute)}
+.side h3 b{color:var(--ink)}
+.rank{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:5px 10px;align-items:center;font-size:15px}
+.rank .nm{cursor:pointer;white-space:nowrap}
+.rank .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.rank .tr i{display:block;height:100%;background:var(--red);transition:width .55s ease}
+.rank .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank .nm.me{font-weight:600;color:var(--blue)}
+.town{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+.town b{font:600 22px Literata,Georgia,serif}
+.town p{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.spark{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:56px}
+.spark i{display:block;background:var(--c2);min-height:1px}.spark i.on{background:var(--red)}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;border-top:1px solid var(--rule)}
+.notes p,.notes li{font-size:16px;max-width:66ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+details{margin-top:18px;border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+textarea{width:100%;min-height:150px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink)}
+.err{color:var(--red);font-size:14px;min-height:1.4em}
+a{color:var(--blue)}
+@media(max-width:860px){.main,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mapbox text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.mapbox path,.rank .tr i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Bohol's 2026 dengue year: a quiet spring, then a surge that hasn't let up</h1>
+  <p class="lede">Each town and Tagbilaran City, month by month. The north coast (Talibon, Ubay, Getafe) led through the August outbreak declaration; by November Tagbilaran had the most cases.</p>
+  <div class="figs"><div><b>7,361</b><span>cases Jan 1 – Nov 28, PHO-PESU</span></div><div><b>+207%</b><span>vs same period of 2025</span></div><div><b>54</b><span>deaths, Jan 1 – Nov 28</span></div><div><b>Aug 25</b><span>province-wide outbreak declared (EO 40)</span></div></div>
+
+  <div class="main">
+    <div>
+      <div class="mapbox">
+        <div class="stamp"><b id="mname">January</b><span id="msub"></span></div>
+        <svg id="map" role="img" aria-label="Map of Bohol municipalities shaded by dengue cases"></svg>
+      </div>
+      <div class="legend"><span class="lo" id="lmin">0</span><div class="ramp" id="ramp"></div><span id="lmax"></span><span id="lunit">cases in the month</span></div>
+    </div>
+    <div class="side">
+      <div class="ctl">
+        <button id="play" type="button">Pause</button>
+        <div class="seg" role="group" aria-label="Count">
+          <button id="mMon" type="button" aria-pressed="true">This month</button>
+          <button id="mCum" type="button" aria-pressed="false">Since Jan</button>
+        </div>
+      </div>
+      <input id="slider" type="range" min="0" max="11" step="1" value="0" aria-label="Month">
+      <div class="ticks" id="ticks"></div>
+      <div class="bars" id="bars" aria-label="Province cases per month"></div>
+      <div class="ticks" id="ticks2"></div>
+      <p class="small" style="margin:6px 0 0">* December is a projection; the month is only days old.</p>
+      <h3>Most cases, <b id="rlabel">January</b></h3>
+      <div class="rank" id="rank"></div>
+      <div class="town" id="town"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap notes">
+  <div>
+    <h2>Town totals are published; monthly splits are estimated</h2>
+    <p>The Provincial Health Office releases provincial running totals and a handful of top-town counts, not a town-by-month table. This map is fitted to every published figure below: monthly provincial totals match the cumulative counts, and town shares match the reported rankings (Talibon, Tagbilaran, Ubay, Getafe, Tubigon to August; Tagbilaran first by November). Smaller towns are spread by population. December is a projection that assumes late-November weekly counts hold. Read the shading as the shape of the season, not as an official count for any one town.</p>
+    <p>Have the PESU line list or a weekly town table? Paste it below and the map redraws with real numbers.</p>
+    <details>
+      <summary>Use your own numbers</summary>
+      <p class="small">One row per town: name, then Jan to Dec cases, comma separated. Town names as in the copy below.</p>
+      <textarea id="csv" spellcheck="false" aria-label="Town by month CSV"></textarea>
+      <div class="err" id="err"></div>
+      <div class="ctl"><button id="apply" type="button">Redraw map</button><button id="copy" type="button">Copy current table</button><button id="reset" type="button">Back to estimates</button></div>
+    </details>
+  </div>
+  <div>
+    <h2>Published figures the estimates are fitted to</h2>
+    <table>
+      <thead><tr><th>Figure</th><th>Period</th><th class="n">Cases</th></tr></thead>
+      <tbody>
+        <tr><td>Bohol total</td><td>Jan 4 – Aug 22</td><td class="n">1,883</td></tr>
+        <tr><td>Talibon</td><td>to Aug 22</td><td class="n">188</td></tr>
+        <tr><td>Tagbilaran City</td><td>to Aug 22</td><td class="n">172</td></tr>
+        <tr><td>Ubay</td><td>to Aug 22</td><td class="n">146</td></tr>
+        <tr><td>Getafe</td><td>to Aug 22</td><td class="n">108</td></tr>
+        <tr><td>Tubigon</td><td>to Aug 22</td><td class="n">99</td></tr>
+        <tr><td>Inabanga · Trinidad · Dauis</td><td>to Aug 22</td><td class="n">75 · 64 · 61</td></tr>
+        <tr><td>Mabini · Candijay</td><td>to Aug 22</td><td class="n">60 each</td></tr>
+        <tr><td>Bohol total (DOH-7)</td><td>to mid-Nov report</td><td class="n">5,623</td></tr>
+        <tr><td>Bohol total</td><td>Jan – Nov 21</td><td class="n">6,828</td></tr>
+        <tr><td>Bohol total</td><td>Jan 1 – Nov 28</td><td class="n">7,361</td></tr>
+        <tr><td>Tagbilaran City share</td><td>Jan – Nov 21</td><td class="n">11.82%</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Sources: Bohol PHO-PESU via BusinessMirror and Manila Bulletin (Aug 28, 2026); Inquirer (Nov 30, 2026); Daily Tribune (Nov 24, 2026); BusinessMirror (Dec 3, 2026). Town boundaries: PSA/NAMRIA via philippines-json-maps.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const D = {"H":764,"shapes":[{"n":"Alburquerque","d":"M292.6,631.3L266.5,618.7L246.9,617.4L250.5,632.3L244.4,659.1L233.7,685.5L268.2,700.1L276.9,698.1L287.0,646.1L292.6,631.3Z","x":265.9,"y":652.0},{"n":"Alicia","d":"M833.0,400.5L827.6,387.1L858.3,361.4L834.5,318.0L821.2,318.1L781.0,328.9L732.7,345.2L716.1,356.4L711.9,367.0L721.4,386.5L749.6,410.0L776.9,407.3L788.7,399.6L833.0,400.5Z","x":784.7,"y":370.5},{"n":"Anda","d":"M976.3,463.3L922.9,464.0L903.7,473.3L883.2,499.3L880.2,512.6L893.9,542.3L887.8,560.1L950.3,548.8L956.9,534.5L974.6,521.6L977.5,509.6L974.2,481.9L976.3,463.3Z","x":935.2,"y":505.7},{"n":"Antequera","d":"M205.1,434.5L181.4,441.2L145.4,471.6L149.9,490.8L161.6,495.7L193.8,525.8L195.1,538.0L211.2,539.0L226.8,525.7L250.6,496.8L260.4,471.3L232.2,450.7L213.1,445.6L205.1,434.5Z","x":202.3,"y":482.9},{"n":"Baclayon","d":"M250.5,632.3L233.1,634.3L178.1,616.7L172.4,647.8L172.0,671.9L208.8,676.4L233.7,685.5L244.4,659.1L250.5,632.3Z","x":215.9,"y":650.7},{"n":"Balilihan","d":"M381.5,458.2L351.8,457.5L320.6,479.8L298.5,460.9L289.6,461.6L270.6,440.8L268.1,462.0L260.4,471.3L250.6,496.8L226.8,525.7L239.4,555.4L256.7,567.8L257.3,578.3L266.9,583.3L329.2,545.3L335.6,509.6L368.2,508.4L374.3,497.8L379.0,484.7L381.5,458.2Z","x":305.3,"y":500.2},{"n":"Batuan","d":"M443.0,391.7L416.7,400.7L403.8,439.2L381.5,458.2L379.0,484.7L397.5,496.1L429.5,492.9L485.2,517.6L510.0,545.0L518.8,568.2L529.3,564.9L529.9,557.3L519.6,533.0L493.8,505.2L491.8,493.6L477.4,482.3L470.8,464.2L484.4,449.7L478.6,431.0L462.4,428.3L443.0,391.7Z","x":464.1,"y":480.7},{"n":"Bilar","d":"M518.8,568.2L510.0,545.0L485.2,517.6L429.5,492.9L397.5,496.1L379.0,484.7L374.3,497.8L380.8,538.3L389.7,542.4L387.1,568.9L390.5,614.3L403.6,636.3L389.7,651.6L386.0,675.4L391.0,702.1L417.2,703.5L434.2,680.1L426.5,665.4L441.9,656.6L436.6,647.4L463.5,628.1L467.0,614.0L488.7,592.1L505.8,586.1L518.8,568.2Z","x":432.5,"y":594.9},{"n":"Buenavista","d":"M453.4,118.8L411.7,153.3L412.3,166.7L396.6,169.9L414.0,179.2L423.1,193.5L444.1,198.7L468.7,229.2L527.9,259.3L533.0,235.3L547.9,216.3L557.8,224.9L566.7,213.3L564.8,188.5L550.8,171.2L517.2,157.8L455.2,126.2L453.4,118.8Z","x":483.2,"y":184.5},{"n":"Calape","d":"M241.9,369.0L199.5,321.1L190.7,337.0L179.0,342.4L170.2,332.4L151.4,343.6L158.7,361.6L137.0,369.2L119.9,386.3L171.5,423.1L181.4,441.2L205.1,434.5L205.4,418.9L218.5,392.4L199.6,369.1L215.4,362.1L225.8,378.0L241.9,369.0ZM102.8,343.0L85.2,347.7L98.1,366.6L116.2,372.5L118.8,352.7L102.8,343.0Z","x":168.2,"y":369.8},{"n":"Candijay","d":"M833.0,400.5L788.7,399.6L776.9,407.3L749.6,410.0L761.3,438.9L809.7,456.0L825.3,464.8L842.2,484.1L864.6,485.3L877.8,468.1L903.7,473.3L922.9,464.0L976.3,463.3L955.1,460.1L933.0,447.4L922.2,427.2L884.7,414.0L873.2,402.0L836.6,404.5L833.0,400.5Z","x":858.5,"y":438.5},{"n":"Carmen","d":"M507.8,341.0L495.9,350.6L490.3,322.0L464.8,333.2L459.3,355.8L443.5,360.0L443.0,391.7L462.4,428.3L478.6,431.0L484.4,449.7L470.8,464.2L477.4,482.3L491.8,493.6L493.8,505.2L519.6,533.0L529.9,557.3L566.3,532.7L570.9,495.7L593.1,452.8L608.8,444.7L621.4,412.2L625.6,397.6L606.2,398.9L582.2,375.8L542.6,348.9L536.3,356.1L507.8,341.0Z","x":521.3,"y":420.6},{"n":"Catigbian","d":"M353.2,361.8L336.2,351.7L314.0,365.3L286.3,369.3L276.5,387.3L282.2,413.1L270.6,440.8L289.6,461.6L298.5,460.9L320.6,479.8L351.8,457.5L381.5,458.2L403.8,439.2L416.7,400.7L366.5,377.1L353.2,361.8Z","x":331.3,"y":411.6},{"n":"Clarin","d":"M352.8,256.3L333.7,278.6L304.5,281.6L302.9,297.0L325.0,323.0L328.5,346.2L336.2,351.7L353.2,361.8L364.4,340.3L360.8,331.5L379.4,307.8L396.8,295.2L352.8,256.3Z","x":345.4,"y":309.8},{"n":"Corella","d":"M257.3,578.3L256.7,567.8L239.4,555.4L226.8,567.8L208.3,575.5L194.6,591.3L178.1,616.7L233.1,634.3L250.5,632.3L246.9,617.4L257.3,578.3Z","x":231.7,"y":592.3},{"n":"Cortes","d":"M239.4,555.4L226.8,525.7L211.2,539.0L195.1,538.0L181.2,552.1L159.2,553.7L149.6,567.5L146.5,586.5L177.9,594.2L194.6,591.3L208.3,575.5L226.8,567.8L239.4,555.4Z","x":196.6,"y":561.7},{"n":"Dagohoy","d":"M688.6,327.8L662.1,327.2L645.3,307.7L604.8,283.9L596.6,298.8L589.5,327.7L592.2,340.8L557.0,331.5L532.5,330.2L518.3,320.4L505.3,326.5L507.8,341.0L536.3,356.1L542.6,348.9L582.2,375.8L606.2,398.9L625.6,397.6L621.4,412.2L635.4,408.2L638.6,396.8L669.5,375.1L688.2,343.2L689.7,332.6L688.6,327.8Z","x":605.2,"y":347.4},{"n":"Danao","d":"M557.8,224.9L547.9,216.3L533.0,235.3L527.9,259.3L468.7,229.2L455.7,263.0L487.0,300.1L479.0,319.7L464.8,333.2L490.3,322.0L495.9,350.6L507.8,341.0L505.3,326.5L518.3,320.4L532.5,330.2L557.0,331.5L592.2,340.8L589.5,327.7L596.6,298.8L604.8,283.9L589.1,249.3L557.8,224.9Z","x":530.0,"y":292.2},{"n":"Dauis","d":"M95.5,735.2L120.9,716.5L136.3,714.0L155.0,694.7L156.8,675.8L129.0,654.3L113.2,650.6L82.5,670.2L62.5,673.7L76.4,708.2L95.5,735.2Z","x":111.2,"y":693.5},{"n":"Dimiao","d":"M510.8,690.1L503.1,655.6L513.0,631.2L509.1,615.5L529.3,564.9L518.8,568.2L505.8,586.1L488.7,592.1L467.0,614.0L463.5,628.1L436.6,647.4L441.9,656.6L456.6,683.8L457.2,702.2L510.8,690.1Z","x":487.5,"y":635.1},{"n":"Duero","d":"M793.9,561.7L797.3,554.2L769.3,507.8L750.6,520.0L736.8,508.9L740.6,483.1L698.5,492.4L680.6,506.7L706.7,541.6L709.9,557.4L730.2,586.9L731.3,601.7L749.1,601.2L758.1,609.2L757.3,595.5L766.1,573.5L793.9,561.7Z","x":745.3,"y":550.8},{"n":"Garcia Hernandez","d":"M689.7,670.5L670.6,640.2L623.8,544.8L611.7,549.9L592.8,547.2L575.6,551.5L584.5,587.7L585.0,609.2L596.4,640.4L586.5,653.6L586.4,669.6L576.4,703.5L624.5,695.9L658.4,675.6L689.7,670.5Z","x":616.8,"y":627.3},{"n":"Guindulman","d":"M903.7,473.3L877.8,468.1L864.6,485.3L842.2,484.1L825.3,464.8L809.7,456.0L761.3,438.9L740.6,483.1L736.8,508.9L750.6,520.0L769.3,507.8L797.3,554.2L793.9,561.7L807.7,562.2L851.8,516.0L865.8,514.1L874.8,547.4L887.8,560.1L893.9,542.3L880.2,512.6L883.2,499.3L903.7,473.3Z","x":832.8,"y":506.1},{"n":"Inabanga","d":"M396.6,169.9L395.8,156.3L373.1,163.2L366.3,203.7L352.3,248.2L352.8,256.3L396.8,295.2L414.1,306.3L444.1,291.6L452.2,293.2L479.0,319.7L487.0,300.1L455.7,263.0L468.7,229.2L444.1,198.7L423.1,193.5L414.0,179.2L396.6,169.9Z","x":417.3,"y":235.4},{"n":"Jagna","d":"M758.1,609.2L749.1,601.2L731.3,601.7L730.2,586.9L709.9,557.4L706.7,541.6L680.6,506.7L676.3,521.9L663.0,527.2L674.0,544.0L632.3,541.0L623.8,544.8L670.6,640.2L689.7,670.5L709.3,666.9L720.5,642.9L754.9,640.7L758.1,609.2Z","x":702.1,"y":586.3},{"n":"Getafe","d":"M502.3,0.0L477.5,5.2L472.2,20.5L509.9,13.1L502.3,0.0ZM519.3,40.9L493.3,41.1L485.4,56.1L500.2,62.0L519.3,40.9ZM555.5,54.9L538.2,55.6L526.8,69.0L504.6,73.2L487.3,64.8L469.7,69.2L453.5,99.9L452.0,115.1L453.2,118.4L453.4,118.8L455.2,126.2L517.2,157.8L550.8,171.2L555.2,131.9L555.5,54.9Z","x":500.4,"y":70.4},{"n":"Lila","d":"M457.2,702.2L456.6,683.8L441.9,656.6L426.5,665.4L434.2,680.1L417.2,703.5L391.0,702.1L386.0,675.4L379.1,690.5L380.9,714.1L421.5,712.7L457.2,702.2Z","x":420.8,"y":690.7},{"n":"Loay","d":"M379.1,690.5L363.6,696.5L330.5,684.4L314.9,674.3L287.0,646.1L276.9,698.1L301.5,696.0L306.0,704.0L380.9,714.1L379.1,690.5Z","x":332.0,"y":689.5},{"n":"Loboc","d":"M390.5,614.3L351.0,619.3L339.4,607.1L331.2,619.5L292.6,631.3L287.0,646.1L314.9,674.3L330.5,684.4L363.6,696.5L379.1,690.5L386.0,675.4L389.7,651.6L403.6,636.3L390.5,614.3Z","x":353.5,"y":647.2},{"n":"Loon","d":"M66.8,372.5L55.1,364.8L29.8,367.7L35.6,400.8L44.1,397.3L66.8,372.5ZM181.4,441.2L171.5,423.1L119.9,386.3L97.0,416.7L83.0,422.9L64.2,465.2L56.3,503.8L61.4,540.6L92.7,516.6L102.8,504.9L145.4,471.6L181.4,441.2ZM63.4,398.1L59.4,412.6L71.2,425.5L93.7,408.7L63.4,398.1Z","x":87.2,"y":428.4},{"n":"Mabini","d":"M922.1,283.3L870.0,294.1L834.5,318.0L858.3,361.4L827.6,387.1L833.0,400.5L836.6,404.5L873.2,402.0L884.7,414.0L926.9,387.8L937.9,386.6L948.9,372.5L947.4,347.8L927.4,322.8L928.5,296.2L922.1,283.3Z","x":892.4,"y":353.9},{"n":"Maribojoc","d":"M195.1,538.0L193.8,525.8L161.6,495.7L149.9,490.8L145.4,471.6L102.8,504.9L92.7,516.6L61.4,540.6L76.7,548.0L121.4,540.7L131.7,564.5L149.6,567.5L159.2,553.7L181.2,552.1L195.1,538.0Z","x":141.2,"y":529.9},{"n":"Panglao","d":"M62.5,673.7L43.7,681.5L21.0,707.1L0.0,718.8L18.3,732.7L17.4,749.1L28.5,764.4L80.0,752.9L95.5,735.2L76.4,708.2L62.5,673.7Z","x":46.0,"y":717.9},{"n":"Pilar","d":"M716.1,356.4L719.8,331.3L689.7,332.6L688.2,343.2L669.5,375.1L638.6,396.8L635.4,408.2L639.8,443.9L647.4,442.3L665.1,467.5L687.2,478.1L698.5,492.4L740.6,483.1L761.3,438.9L749.6,410.0L721.4,386.5L711.9,367.0L716.1,356.4Z","x":694.2,"y":406.1},{"n":"Pres. C. P. Garcia","d":"M1000.0,64.7L981.3,71.9L972.1,83.5L949.4,96.1L929.7,88.9L923.6,108.1L904.0,103.3L894.0,121.0L905.3,128.3L901.1,162.1L914.2,181.3L929.4,176.3L926.0,148.7L938.6,134.6L964.9,137.7L976.2,147.2L989.9,127.7L977.8,104.4L984.2,83.3L1000.0,75.4L1000.0,64.7Z","x":950.6,"y":114.7},{"n":"Sagbayan","d":"M479.0,319.7L452.2,293.2L444.1,291.6L414.1,306.3L396.8,295.2L379.4,307.8L360.8,331.5L364.4,340.3L353.2,361.8L366.5,377.1L416.7,400.7L443.0,391.7L443.5,360.0L459.3,355.8L464.8,333.2L479.0,319.7Z","x":419.8,"y":336.6},{"n":"San Isidro","d":"M286.3,369.3L275.1,354.3L250.8,353.9L241.9,369.0L225.8,378.0L215.4,362.1L199.6,369.1L218.5,392.4L205.4,418.9L205.1,434.5L213.1,445.6L232.2,450.7L260.4,471.3L268.1,462.0L270.6,440.8L282.2,413.1L276.5,387.3L286.3,369.3Z","x":245.2,"y":402.3},{"n":"San Miguel","d":"M718.1,298.4L733.2,284.2L735.1,269.4L765.1,263.2L751.6,210.1L726.2,214.1L696.2,224.3L635.8,236.3L589.1,249.3L604.8,283.9L645.3,307.7L662.1,327.2L688.6,327.8L693.5,309.6L697.6,292.9L718.1,298.4Z","x":691.3,"y":274.8},{"n":"Sevilla","d":"M374.3,497.8L368.2,508.4L335.6,509.6L329.2,545.3L325.1,559.9L331.8,597.9L339.4,607.1L351.0,619.3L390.5,614.3L387.1,568.9L389.7,542.4L380.8,538.3L374.3,497.8Z","x":359.8,"y":554.4},{"n":"Sierra Bullones","d":"M698.5,492.4L687.2,478.1L665.1,467.5L647.4,442.3L639.8,443.9L635.4,408.2L621.4,412.2L608.8,444.7L593.1,452.8L570.9,495.7L566.3,532.7L575.6,551.5L592.8,547.2L611.7,549.9L623.8,544.8L632.3,541.0L674.0,544.0L663.0,527.2L676.3,521.9L680.6,506.7L698.5,492.4Z","x":636.3,"y":495.1},{"n":"Sikatuna","d":"M339.4,607.1L331.8,597.9L325.1,559.9L329.2,545.3L266.9,583.3L257.3,578.3L246.9,617.4L266.5,618.7L292.6,631.3L331.2,619.5L339.4,607.1Z","x":302.4,"y":596.9},{"n":"Tagbilaran","d":"M146.5,586.5L125.6,623.8L137.7,658.0L157.3,669.4L172.0,671.9L172.4,647.8L178.1,616.7L194.6,591.3L177.9,594.2L146.5,586.5Z","x":160.9,"y":624.6},{"n":"Talibon","d":"M572.0,27.0L581.4,25.4L596.0,3.2L564.5,16.4L572.0,27.0ZM728.4,49.7L721.1,37.5L700.8,39.3L701.8,50.6L728.4,49.7ZM693.2,96.7L689.9,82.0L658.4,50.7L629.8,52.7L620.9,62.4L585.3,55.5L555.5,54.9L555.2,131.9L550.8,171.2L564.8,188.5L638.3,163.2L666.3,150.9L693.3,133.4L692.6,128.0L688.9,110.3L693.2,96.7Z","x":640.1,"y":79.0},{"n":"Trinidad","d":"M747.5,126.7L732.5,130.9L715.4,124.9L692.6,128.0L693.3,133.4L666.3,150.9L638.3,163.2L564.8,188.5L566.7,213.3L557.8,224.9L589.1,249.3L635.8,236.3L696.2,224.3L726.2,214.1L751.6,210.1L768.9,208.0L770.0,191.4L757.7,153.5L761.4,143.5L747.5,126.7Z","x":689.0,"y":177.1},{"n":"Tubigon","d":"M304.5,281.6L284.7,282.2L247.8,306.6L225.0,316.6L199.5,321.1L241.9,369.0L250.8,353.9L275.1,354.3L286.3,369.3L314.0,365.3L336.2,351.7L328.5,346.2L325.0,323.0L302.9,297.0L304.5,281.6Z","x":281.8,"y":328.0},{"n":"Ubay","d":"M922.1,283.3L918.9,272.8L948.8,267.9L947.5,244.7L929.5,225.9L931.3,208.9L922.6,193.8L906.5,191.9L885.8,160.0L848.5,176.6L827.9,169.0L802.9,143.2L779.6,135.8L774.0,123.8L745.9,123.4L747.5,126.7L761.4,143.5L757.7,153.5L770.0,191.4L768.9,208.0L751.6,210.1L765.1,263.2L735.1,269.4L733.2,284.2L718.1,298.4L693.5,309.6L688.6,327.8L689.7,332.6L719.8,331.3L716.1,356.4L732.7,345.2L781.0,328.9L821.2,318.1L834.5,318.0L870.0,294.1L922.1,283.3Z","x":807.5,"y":239.3},{"n":"Valencia","d":"M575.6,551.5L566.3,532.7L529.9,557.3L529.3,564.9L509.1,615.5L513.0,631.2L503.1,655.6L510.8,690.1L551.9,696.5L576.4,703.5L586.4,669.6L586.5,653.6L596.4,640.4L585.0,609.2L584.5,587.7L575.6,551.5Z","x":555.0,"y":619.4},{"n":"Bien Unido","d":"M728.4,49.7L746.4,37.4L729.6,29.3L721.1,37.5L728.4,49.7ZM745.9,123.4L746.7,90.6L733.0,82.2L718.6,64.4L713.4,84.9L693.2,96.7L688.9,110.3L692.6,128.0L715.4,124.9L732.5,130.9L747.5,126.7L745.9,123.4Z","x":725.1,"y":87.6}],"cases":{"Alburquerque":[1,1,0,0,0,1,3,5,11,7,11,8],"Alicia":[1,1,1,1,1,2,7,16,18,14,15,24],"Anda":[1,1,1,1,1,1,5,11,14,14,19,23],"Antequera":[1,1,1,0,1,2,3,6,14,11,11,11],"Baclayon":[2,1,1,1,2,2,4,9,16,20,14,27],"Balilihan":[1,1,1,1,1,2,4,13,15,17,14,19],"Batuan":[1,1,0,1,1,1,2,7,12,13,14,16],"Bien Unido":[2,1,1,1,2,4,5,16,29,27,20,32],"Bilar":[1,1,1,1,1,2,3,7,13,18,19,14],"Buenavista":[2,2,1,2,2,4,7,10,28,32,35,37],"Calape":[2,2,1,1,3,4,9,20,31,28,31,33],"Candijay":[4,3,3,2,4,7,15,28,38,39,41,41],"Carmen":[3,3,2,2,4,5,8,18,36,58,44,32],"Catigbian":[2,1,1,1,1,2,6,16,17,16,24,24],"Clarin":[1,1,1,1,1,2,5,12,12,22,24,21],"Corella":[1,0,0,1,1,1,2,6,5,9,9,8],"Cortes":[1,1,1,1,1,1,5,6,9,10,17,12],"Dagohoy":[2,1,1,1,1,3,6,13,18,22,13,18],"Danao":[1,1,1,1,2,2,4,7,13,22,14,17],"Dauis":[4,4,3,3,4,6,15,35,46,57,54,68],"Dimiao":[2,1,1,1,1,2,3,8,9,16,17,10],"Duero":[1,1,1,1,1,2,4,8,17,19,14,21],"Garcia Hernandez":[2,1,2,1,2,2,8,13,25,16,24,30],"Getafe":[7,6,6,5,6,12,26,57,69,75,67,76],"Guindulman":[2,2,2,1,1,4,6,15,23,30,21,44],"Inabanga":[5,4,4,3,4,9,17,55,137,176,158,193],"Jagna":[2,2,1,2,3,3,8,18,23,37,35,44],"Lila":[1,0,1,1,1,1,2,5,8,12,11,9],"Loay":[1,1,1,1,1,1,3,6,10,16,17,15],"Loboc":[1,1,1,1,1,2,4,7,14,20,14,16],"Loon":[3,2,2,2,4,6,11,16,29,44,40,59],"Mabini":[4,3,3,3,4,6,12,27,40,43,42,47],"Maribojoc":[2,1,1,1,1,2,5,10,23,16,19,20],"Panglao":[2,2,1,2,3,5,9,18,33,24,27,38],"Pilar":[1,1,1,1,1,4,4,18,19,19,33,24],"Pres. C. P. Garcia":[1,2,1,1,1,3,5,11,27,21,18,17],"Sagbayan":[2,1,1,1,2,3,6,12,16,15,29,17],"San Isidro":[1,0,0,0,1,1,2,4,7,11,12,12],"San Miguel":[2,1,1,1,2,3,4,12,14,25,16,23],"Sevilla":[1,1,1,1,1,2,4,4,9,12,11,17],"Sierra Bullones":[2,1,1,1,1,3,7,11,20,25,29,21],"Sikatuna":[0,0,0,0,0,1,2,2,5,7,8,6],"Tagbilaran":[13,9,8,8,12,18,35,114,197,237,241,268],"Talibon":[14,11,9,9,11,22,41,104,166,163,180,193],"Trinidad":[4,4,3,3,4,7,13,31,44,60,53,61],"Tubigon":[7,6,5,4,6,12,24,59,102,128,137,150],"Ubay":[11,7,8,6,9,18,32,83,99,122,117,150],"Valencia":[2,1,2,1,2,2,5,11,20,25,27,34]},"month":[130,100,90,85,120,210,420,1000,1600,1870,1860,2100]};
+const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS = MN.map(m => m.slice(0,3));
+const ORIG = JSON.parse(JSON.stringify(D.cases));
+let cases = D.cases, m = 0, cum = false, sel = "Tagbilaran", timer = null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt = n => n.toLocaleString("en-US");
+const names = () => Object.keys(cases);
+const val = (n, k) => cum ? cases[n].slice(0, k + 1).reduce((a, b) => a + b, 0) : cases[n][k];
+const maxOf = () => { let mx = 1; for (const n of names()) for (let k = 0; k < 12; k++) mx = Math.max(mx, val(n, k)); return mx; };
+const bin = (v, mx) => v <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.sqrt(v / mx) * 5.999));
+
+const svg = $("map");
+svg.setAttribute("viewBox", `0 0 1000 ${D.H}`);
+svg.innerHTML = D.shapes.map((s, i) => `<path id="p${i}" tabindex="0" d="${s.d}"><title>${esc(s.n)}</title></path>`).join("") + `<g id="lbl"></g>`;
+const paths = D.shapes.map((s, i) => $("p" + i));
+$("ramp").innerHTML = [0,1,2,3,4,5,6].map(i => `<i style="background:var(--c${i})"></i>`).join("");
+$("ticks").innerHTML = MS.map(s => `<span>${s[0]}</span>`).join("");
+$("ticks2").innerHTML = MS.map((s, i) => `<span>${s}${i === 11 ? "*" : ""}</span>`).join("");
+
+function render() {
+  const mx = maxOf();
+  const tot = names().reduce((a, n) => a + val(n, m), 0);
+  $("mname").textContent = MN[m];
+  $("msub").innerHTML = `${fmt(tot)} cases ${cum ? "since January" : "in the month"}${m === 11 && cases === D.cases && sameAsOrig() ? ' · <em>projected</em>' : ""}`;
+  $("rlabel").textContent = cum ? `Jan – ${MS[m]}` : MN[m];
+  $("lmax").textContent = fmt(mx);
+  $("lunit").textContent = cum ? "cases since January" : "cases in the month";
+  D.shapes.forEach((s, i) => {
+    const v = val(s.n, m);
+    paths[i].style.fill = `var(--c${bin(v, mx)})`;
+    paths[i].classList.toggle("sel", s.n === sel);
+    paths[i].querySelector("title").textContent = `${s.n}: ${fmt(v)}`;
+  });
+  const top = names().map(n => [n, val(n, m)]).sort((a, b) => b[1] - a[1]);
+  const lab = top.slice(0, 4).map(t => D.shapes.find(s => s.n === t[0])).filter(Boolean);
+  $("lbl").innerHTML = lab.map(s => `<text x="${s.x}" y="${s.y}" text-anchor="middle">${esc(s.n)}</text>`).join("");
+  const rm = Math.max(1, top[0][1]);
+  $("rank").innerHTML = top.slice(0, 10).map(([n, v]) =>
+    `<span class="nm${n === sel ? " me" : ""}" data-n="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${(v / rm * 100).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span>`).join("");
+  const pm = MS.map((_, k) => names().reduce((a, n) => a + cases[n][k], 0));
+  const bm = Math.max(...pm, 1);
+  $("bars").innerHTML = pm.map((v, k) => `<i data-k="${k}" class="${k === m ? "on" : ""}${k === 11 && sameAsOrig() ? " proj" : ""}" style="height:${(v / bm * 100).toFixed(1)}%" title="${MN[k]}: ${fmt(v)}"></i>`).join("");
+  const c = cases[sel] || [];
+  const sm = Math.max(...c, 1), sc = c.slice(0, m + 1).reduce((a, b) => a + b, 0);
+  $("town").innerHTML = `<b>${esc(sel)}</b><p>${fmt(c[m] || 0)} in ${MN[m]} · ${fmt(sc)} since January · ${fmt(c.reduce((a, b) => a + b, 0))} for the year</p><div class="spark">${c.map((v, k) => `<i class="${k === m ? "on" : ""}" style="height:${(v / sm * 100).toFixed(1)}%"></i>`).join("")}</div>`;
+  $("slider").value = m;
+}
+function sameAsOrig() { return JSON.stringify(cases) === JSON.stringify(ORIG); }
+function go(k) { m = (k + 12) % 12; render(); }
+function play(on) {
+  clearInterval(timer); timer = null;
+  if (on) timer = setInterval(() => go(m + 1), 1300);
+  $("play").textContent = on ? "Pause" : "Play";
+}
+function pick(n) { if (n && cases[n]) { sel = n; render(); } }
+function mode(c) { cum = c; $("mMon").setAttribute("aria-pressed", !c); $("mCum").setAttribute("aria-pressed", c); render(); }
+
+$("play").addEventListener("click", () => play(!timer));
+$("slider").addEventListener("input", e => { play(false); go(+e.target.value); });
+$("mMon").addEventListener("click", () => mode(false));
+$("mCum").addEventListener("click", () => mode(true));
+$("bars").addEventListener("click", e => { const k = e.target.dataset.k; if (k != null) { play(false); go(+k); } });
+$("rank").addEventListener("click", e => pick(e.target.dataset.n));
+paths.forEach((p, i) => {
+  p.addEventListener("click", () => pick(D.shapes[i].n));
+  p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(D.shapes[i].n); } });
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") { play(false); go(m + 1); }
+  if (e.key === "ArrowLeft") { play(false); go(m - 1); }
+});
+
+const toCsv = () => "town," + MS.join(",") + "\n" + names().sort().map(n => [n, ...cases[n]].join(",")).join("\n");
+$("csv").value = toCsv();
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(toCsv()); $("err").textContent = "Copied."; } catch (_) { $("err").textContent = "Copy was blocked; select the text above instead."; }
+});
+$("reset").addEventListener("click", () => { cases = D.cases = JSON.parse(JSON.stringify(ORIG)); $("csv").value = toCsv(); $("err").textContent = ""; render(); });
+$("apply").addEventListener("click", () => {
+  const next = JSON.parse(JSON.stringify(ORIG)), bad = [];
+  const rows = $("csv").value.trim().split(/\r?\n/).filter(r => r.trim() && !/^town\s*,/i.test(r));
+  for (const r of rows) {
+    const p = r.split(",").map(x => x.trim()), n = p[0];
+    const key = Object.keys(next).find(k => k.toLowerCase() === n.toLowerCase());
+    const nums = p.slice(1, 13).map(Number);
+    if (!key || nums.length !== 12 || nums.some(x => !Number.isFinite(x) || x < 0)) { bad.push(n || "(blank)"); continue; }
+    next[key] = nums;
+  }
+  if (bad.length) { $("err").textContent = "Couldn't read: " + bad.slice(0, 5).join(", ") + (bad.length > 5 ? "…" : ""); return; }
+  cases = D.cases = next; $("err").textContent = "Map redrawn with your numbers."; render();
+});
+
+render();
+if (!reduce) play(true); else play(false);
+}
+</script>
+</body>
+</html>

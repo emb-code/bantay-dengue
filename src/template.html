@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohol Dengue 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a provincial surveillance bulletin, calm and exact
+   IDEA the PESU morbidity map pinned on the health office wall, one sheet per month
+   PICTURE Bohol's 48 towns and city as a choropleth that fills month by month, Jan to Dec
+   COLOUR white sea-paper, ink, carmine for cases, prussian blue for the sea edge and controls
+   TYPE Literata for titles and big figures, Inter for labels and numbers
+   LAYOUT laptop: map 60% left with month stamp, controls + monthly bars + ranking right; phone: title, map, controls, lists */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#5b6270,#9aa2b1);--rule:light-dark(#e3e6ec,#262b35);--sea:light-dark(#eef4fa,#141b26);--blue:light-dark(#0b4f8a,#7fb6ea);--red:light-dark(#c1121f,#ff5a63);
+--c0:light-dark(#f6f1ef,#1d2129);--c1:light-dark(#f9d9d3,#3a2226);--c2:light-dark(#f3aa9f,#5c252b);--c3:light-dark(#e8726a,#8a2a31);--c4:light-dark(#d23a3c,#c1323a);--c5:light-dark(#a8101c,#ee5a5f);--c6:light-dark(#650912,#ffb0ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:24px;margin-bottom:12px}
+.lede{max-width:68ch;margin:14px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin-top:22px;border-top:1px solid var(--ink);padding-top:14px}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Literata,Georgia,serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.mapbox{position:relative;background:var(--sea);border-radius:6px;padding:12px}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox path{stroke:var(--bg);stroke-width:1.3;cursor:pointer;transition:fill .55s ease}
+.mapbox path.sel{stroke:var(--ink);stroke-width:2.6}
+.mapbox path:hover{stroke:var(--ink)}
+.mapbox text{font:600 20px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.stamp{position:absolute;left:18px;top:14px;pointer-events:none}
+.stamp b{display:block;font:700 clamp(34px,5vw,60px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
+.stamp span{font-size:15px;color:var(--mute)}
+.stamp em{font-style:normal;color:var(--red);font-weight:600}
+.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.ramp{display:flex;flex:1 1 220px;max-width:360px}
+.ramp i{flex:1;height:12px}
+.ramp+span,.legend .lo{white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+button[aria-pressed=true],#play{background:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,path:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:6px 0 0}
+.ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);text-align:center}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:16px;border-bottom:1px solid var(--ink)}
+.bars i{display:block;background:var(--c2);border-radius:2px 2px 0 0;cursor:pointer;position:relative}
+.bars i.on{background:var(--red)}
+.bars i.proj{background:repeating-linear-gradient(135deg,var(--c2) 0 4px,transparent 4px 8px)}
+.bars i.proj.on{background:repeating-linear-gradient(135deg,var(--red) 0 4px,transparent 4px 8px)}
+.side h3{font:600 15px Inter,sans-serif;margin:22px 0 8px;color:var(--mute)}
+.side h3 b{color:var(--ink)}
+.rank{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:5px 10px;align-items:center;font-size:15px}
+.rank .nm{cursor:pointer;white-space:nowrap}
+.rank .tr{height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.rank .tr i{display:block;height:100%;background:var(--red);transition:width .55s ease}
+.rank .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank .nm.me{font-weight:600;color:var(--blue)}
+.town{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+.town b{font:600 22px Literata,Georgia,serif}
+.town p{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.spark{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:56px}
+.spark i{display:block;background:var(--c2);min-height:1px}.spark i.on{background:var(--red)}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;border-top:1px solid var(--rule)}
+.notes p,.notes li{font-size:16px;max-width:66ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+details{margin-top:18px;border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+textarea{width:100%;min-height:150px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink)}
+.err{color:var(--red);font-size:14px;min-height:1.4em}
+a{color:var(--blue)}
+@media(max-width:860px){.main,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.mapbox text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.mapbox path,.rank .tr i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>Bohol's 2026 dengue year: a quiet spring, then a surge that hasn't let up</h1>
+  <p class="lede">Each town and Tagbilaran City, month by month. The north coast (Talibon, Ubay, Getafe) led through the August outbreak declaration; by November Tagbilaran had the most cases.</p>
+  <div class="figs">__FIGS__</div>
+
+  <div class="main">
+    <div>
+      <div class="mapbox">
+        <div class="stamp"><b id="mname">January</b><span id="msub"></span></div>
+        <svg id="map" role="img" aria-label="Map of Bohol municipalities shaded by dengue cases"></svg>
+      </div>
+      <div class="legend"><span class="lo" id="lmin">0</span><div class="ramp" id="ramp"></div><span id="lmax"></span><span id="lunit">cases in the month</span></div>
+    </div>
+    <div class="side">
+      <div class="ctl">
+        <button id="play" type="button">Pause</button>
+        <div class="seg" role="group" aria-label="Count">
+          <button id="mMon" type="button" aria-pressed="true">This month</button>
+          <button id="mCum" type="button" aria-pressed="false">Since Jan</button>
+        </div>
+      </div>
+      <input id="slider" type="range" min="0" max="11" step="1" value="0" aria-label="Month">
+      <div class="ticks" id="ticks"></div>
+      <div class="bars" id="bars" aria-label="Province cases per month"></div>
+      <div class="ticks" id="ticks2"></div>
+      <p class="small" style="margin:6px 0 0">* December is a projection; the month is only days old.</p>
+      <h3>Most cases, <b id="rlabel">January</b></h3>
+      <div class="rank" id="rank"></div>
+      <div class="town" id="town"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap notes">
+  <div>
+    <h2>Town totals are published; monthly splits are estimated</h2>
+    <p>The Provincial Health Office releases provincial running totals and a handful of top-town counts, not a town-by-month table. This map is fitted to every published figure below: monthly provincial totals match the cumulative counts, and town shares match the reported rankings (Talibon, Tagbilaran, Ubay, Getafe, Tubigon to August; Tagbilaran first by November). Smaller towns are spread by population. December is a projection that assumes late-November weekly counts hold. Read the shading as the shape of the season, not as an official count for any one town.</p>
+    <p>Have the PESU line list or a weekly town table? Paste it below and the map redraws with real numbers.</p>
+    <details>
+      <summary>Use your own numbers</summary>
+      <p class="small">One row per town: name, then Jan to Dec cases, comma separated. Town names as in the copy below.</p>
+      <textarea id="csv" spellcheck="false" aria-label="Town by month CSV"></textarea>
+      <div class="err" id="err"></div>
+      <div class="ctl"><button id="apply" type="button">Redraw map</button><button id="copy" type="button">Copy current table</button><button id="reset" type="button">Back to estimates</button></div>
+    </details>
+  </div>
+  <div>
+    <h2>Published figures the estimates are fitted to</h2>
+    <table>
+      <thead><tr><th>Figure</th><th>Period</th><th class="n">Cases</th></tr></thead>
+      <tbody>
+        <tr><td>Bohol total</td><td>Jan 4 – Aug 22</td><td class="n">1,883</td></tr>
+        <tr><td>Talibon</td><td>to Aug 22</td><td class="n">188</td></tr>
+        <tr><td>Tagbilaran City</td><td>to Aug 22</td><td class="n">172</td></tr>
+        <tr><td>Ubay</td><td>to Aug 22</td><td class="n">146</td></tr>
+        <tr><td>Getafe</td><td>to Aug 22</td><td class="n">108</td></tr>
+        <tr><td>Tubigon</td><td>to Aug 22</td><td class="n">99</td></tr>
+        <tr><td>Inabanga · Trinidad · Dauis</td><td>to Aug 22</td><td class="n">75 · 64 · 61</td></tr>
+        <tr><td>Mabini · Candijay</td><td>to Aug 22</td><td class="n">60 each</td></tr>
+        <tr><td>Bohol total (DOH-7)</td><td>to mid-Nov report</td><td class="n">5,623</td></tr>
+        <tr><td>Bohol total</td><td>Jan – Nov 21</td><td class="n">6,828</td></tr>
+        <tr><td>Bohol total</td><td>Jan 1 – Nov 28</td><td class="n">7,361</td></tr>
+        <tr><td>Tagbilaran City share</td><td>Jan – Nov 21</td><td class="n">11.82%</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Sources: Bohol PHO-PESU via BusinessMirror and Manila Bulletin (Aug 28, 2026); Inquirer (Nov 30, 2026); Daily Tribune (Nov 24, 2026); BusinessMirror (Dec 3, 2026). Town boundaries: PSA/NAMRIA via philippines-json-maps.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const D = __DATA__;
+const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS = MN.map(m => m.slice(0,3));
+const ORIG = JSON.parse(JSON.stringify(D.cases));
+let cases = D.cases, m = 0, cum = false, sel = "Tagbilaran", timer = null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt = n => n.toLocaleString("en-US");
+const names = () => Object.keys(cases);
+const val = (n, k) => cum ? cases[n].slice(0, k + 1).reduce((a, b) => a + b, 0) : cases[n][k];
+const maxOf = () => { let mx = 1; for (const n of names()) for (let k = 0; k < 12; k++) mx = Math.max(mx, val(n, k)); return mx; };
+const bin = (v, mx) => v <= 0 ? 0 : Math.min(6, 1 + Math.floor(Math.sqrt(v / mx) * 5.999));
+
+const svg = $("map");
+svg.setAttribute("viewBox", `0 0 1000 ${D.H}`);
+svg.innerHTML = D.shapes.map((s, i) => `<path id="p${i}" tabindex="0" d="${s.d}"><title>${esc(s.n)}</title></path>`).join("") + `<g id="lbl"></g>`;
+const paths = D.shapes.map((s, i) => $("p" + i));
+$("ramp").innerHTML = [0,1,2,3,4,5,6].map(i => `<i style="background:var(--c${i})"></i>`).join("");
+$("ticks").innerHTML = MS.map(s => `<span>${s[0]}</span>`).join("");
+$("ticks2").innerHTML = MS.map((s, i) => `<span>${s}${i === 11 ? "*" : ""}</span>`).join("");
+
+function render() {
+  const mx = maxOf();
+  const tot = names().reduce((a, n) => a + val(n, m), 0);
+  $("mname").textContent = MN[m];
+  $("msub").innerHTML = `${fmt(tot)} cases ${cum ? "since January" : "in the month"}${m === 11 && cases === D.cases && sameAsOrig() ? ' · <em>projected</em>' : ""}`;
+  $("rlabel").textContent = cum ? `Jan – ${MS[m]}` : MN[m];
+  $("lmax").textContent = fmt(mx);
+  $("lunit").textContent = cum ? "cases since January" : "cases in the month";
+  D.shapes.forEach((s, i) => {
+    const v = val(s.n, m);
+    paths[i].style.fill = `var(--c${bin(v, mx)})`;
+    paths[i].classList.toggle("sel", s.n === sel);
+    paths[i].querySelector("title").textContent = `${s.n}: ${fmt(v)}`;
+  });
+  const top = names().map(n => [n, val(n, m)]).sort((a, b) => b[1] - a[1]);
+  const lab = top.slice(0, 4).map(t => D.shapes.find(s => s.n === t[0])).filter(Boolean);
+  $("lbl").innerHTML = lab.map(s => `<text x="${s.x}" y="${s.y}" text-anchor="middle">${esc(s.n)}</text>`).join("");
+  const rm = Math.max(1, top[0][1]);
+  $("rank").innerHTML = top.slice(0, 10).map(([n, v]) =>
+    `<span class="nm${n === sel ? " me" : ""}" data-n="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${(v / rm * 100).toFixed(1)}%"></i></span><span class="v">${fmt(v)}</span>`).join("");
+  const pm = MS.map((_, k) => names().reduce((a, n) => a + cases[n][k], 0));
+  const bm = Math.max(...pm, 1);
+  $("bars").innerHTML = pm.map((v, k) => `<i data-k="${k}" class="${k === m ? "on" : ""}${k === 11 && sameAsOrig() ? " proj" : ""}" style="height:${(v / bm * 100).toFixed(1)}%" title="${MN[k]}: ${fmt(v)}"></i>`).join("");
+  const c = cases[sel] || [];
+  const sm = Math.max(...c, 1), sc = c.slice(0, m + 1).reduce((a, b) => a + b, 0);
+  $("town").innerHTML = `<b>${esc(sel)}</b><p>${fmt(c[m] || 0)} in ${MN[m]} · ${fmt(sc)} since January · ${fmt(c.reduce((a, b) => a + b, 0))} for the year</p><div class="spark">${c.map((v, k) => `<i class="${k === m ? "on" : ""}" style="height:${(v / sm * 100).toFixed(1)}%"></i>`).join("")}</div>`;
+  $("slider").value = m;
+}
+function sameAsOrig() { return JSON.stringify(cases) === JSON.stringify(ORIG); }
+function go(k) { m = (k + 12) % 12; render(); }
+function play(on) {
+  clearInterval(timer); timer = null;
+  if (on) timer = setInterval(() => go(m + 1), 1300);
+  $("play").textContent = on ? "Pause" : "Play";
+}
+function pick(n) { if (n && cases[n]) { sel = n; render(); } }
+function mode(c) { cum = c; $("mMon").setAttribute("aria-pressed", !c); $("mCum").setAttribute("aria-pressed", c); render(); }
+
+$("play").addEventListener("click", () => play(!timer));
+$("slider").addEventListener("input", e => { play(false); go(+e.target.value); });
+$("mMon").addEventListener("click", () => mode(false));
+$("mCum").addEventListener("click", () => mode(true));
+$("bars").addEventListener("click", e => { const k = e.target.dataset.k; if (k != null) { play(false); go(+k); } });
+$("rank").addEventListener("click", e => pick(e.target.dataset.n));
+paths.forEach((p, i) => {
+  p.addEventListener("click", () => pick(D.shapes[i].n));
+  p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(D.shapes[i].n); } });
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") { play(false); go(m + 1); }
+  if (e.key === "ArrowLeft") { play(false); go(m - 1); }
+});
+
+const toCsv = () => "town," + MS.join(",") + "\n" + names().sort().map(n => [n, ...cases[n]].join(",")).join("\n");
+$("csv").value = toCsv();
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(toCsv()); $("err").textContent = "Copied."; } catch (_) { $("err").textContent = "Copy was blocked; select the text above instead."; }
+});
+$("reset").addEventListener("click", () => { cases = D.cases = JSON.parse(JSON.stringify(ORIG)); $("csv").value = toCsv(); $("err").textContent = ""; render(); });
+$("apply").addEventListener("click", () => {
+  const next = JSON.parse(JSON.stringify(ORIG)), bad = [];
+  const rows = $("csv").value.trim().split(/\r?\n/).filter(r => r.trim() && !/^town\s*,/i.test(r));
+  for (const r of rows) {
+    const p = r.split(",").map(x => x.trim()), n = p[0];
+    const key = Object.keys(next).find(k => k.toLowerCase() === n.toLowerCase());
+    const nums = p.slice(1, 13).map(Number);
+    if (!key || nums.length !== 12 || nums.some(x => !Number.isFinite(x) || x < 0)) { bad.push(n || "(blank)"); continue; }
+    next[key] = nums;
+  }
+  if (bad.length) { $("err").textContent = "Couldn't read: " + bad.slice(0, 5).join(", ") + (bad.length > 5 ? "…" : ""); return; }
+  cases = D.cases = next; $("err").textContent = "Map redrawn with your numbers."; render();
+});
+
+render();
+if (!reduce) play(true); else play(false);
+}
+</script>
+</body>
+</html>
