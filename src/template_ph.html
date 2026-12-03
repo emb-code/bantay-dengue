@@ -64,7 +64,6 @@ h2{font-size:24px;margin-bottom:10px}
 .shbtns a,.shbtns button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .find{position:relative}
 .find label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#pick{width:100%;margin-top:8px;font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);color:var(--ink)}
 .lochint{font-size:13px;color:var(--mute);margin:6px 0 0}
 #q{width:100%;font:16px Inter,sans-serif;min-height:48px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
 #q:focus{outline:3px solid var(--blue);outline-offset:1px}
@@ -73,6 +72,13 @@ h2{font-size:24px;margin-bottom:10px}
 #sug li{padding:12px 14px;min-height:48px;cursor:pointer;border-bottom:1px solid var(--rule)}
 #sug li:last-child{border-bottom:0}
 #sug li small{color:var(--mute);margin-left:6px}
+#sug li.hd{min-height:0;padding:10px 14px 6px;font-size:13px;font-weight:600;color:var(--mute);background:var(--soft);cursor:default;position:sticky;top:0}
+#sug mark{background:none;color:inherit;font-weight:700;text-decoration:underline}
+#sug .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+#sug{max-height:min(60svh,420px)}
+#q{padding-right:44px}
+.qx{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer}
+.qx[hidden]{display:none}
 #sug li[aria-selected=true],#sug li:hover{background:var(--soft)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
@@ -131,10 +137,10 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
     <div class="findrow">
       <div class="find">
         <label for="q" id="qlabel">Search your province, city or town</label>
-        <input id="q" type="search" autocomplete="off" placeholder="Search province, city or town" aria-controls="sug" aria-autocomplete="list">
+        <input id="q" type="text" role="combobox" aria-expanded="false" autocomplete="off" enterkeyhint="search" placeholder="Tap to choose or type a place" aria-controls="sug" aria-autocomplete="list">
+        <button type="button" id="qx" class="qx" aria-label="Clear" hidden>&times;</button>
         <ul id="sug" role="listbox" hidden></ul>
-        <select id="pick" aria-label="Or choose a province from the list"><option value="">Or choose from the list</option></select>
-        <p class="lochint" id="lochint" hidden>Showing your area from your connection. Not right? Search above.</p>
+        <p class="lochint" id="lochint" hidden>Showing your area from your connection. Not right? Tap the box above.</p>
       </div>
 
     </div>
@@ -320,7 +326,7 @@ function show(sel, user) {
   }
   $("card").innerHTML = h;
   current = sel;
-  { const pk = $("pick"), v = sel.t === "nat" ? "nat|" : (sel.t === "city" ? "city|" + sel.n : sel.t === "region" ? "" : "prov|" + sel.n); pk.value = [...pk.options].some(o => o.value === v) ? v : ""; }
+  if (document.activeElement !== $("q")) $("q").value = sel.t === "nat" ? "" : sel.n;
   { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
   $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}`;
@@ -363,19 +369,6 @@ $("shClose").addEventListener("click", closeShare);
 $("scrim").addEventListener("click", closeShare);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeShare(); });
 
-// dropdown grouped by region
-{
-  const byReg = {};
-  D.shapes.forEach(x => { (byReg[x.r] = byReg[x.r] || new Set()).add(x.n); });
-  const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
-  $("pick").innerHTML += opt("nat|", "Whole country") + Object.keys(byReg).sort().map(r => {
-    const items = [...byReg[r]].sort().map(n => opt("prov|" + n, n));
-    D.places.filter(c => c.kind === "city" && byReg[r].has(c.map)).forEach(c => items.push(opt("city|" + c.name, c.name)));
-    return `<optgroup label="${esc(r)}">${items.join("")}</optgroup>`;
-  }).join("");
-  $("pick").addEventListener("change", e => { const [t, n] = e.target.value.split("|"); if (t) show(t === "nat" ? { t: "nat" } : { t, n }, true); });
-}
-
 // search
 const index = [
   ...provinces.map(n => ({ label: n, sub: "Province", sel: { t: "prov", n } })),
@@ -385,26 +378,66 @@ const index = [
   { label: "Philippines", sub: "Whole country", sel: { t: "nat" } }
 ];
 const q = $("q"), sug = $("sug");
-let hits = [], cur = -1;
-function search() {
-  const v = low(q.value);
-  if (!v) { sug.hidden = true; return; }
-  hits = index.filter(x => low(x.label).startsWith(v)).concat(index.filter(x => !low(x.label).startsWith(v) && low(x.label).includes(v)));
-  hits = hits.slice(0, 8); cur = -1;
-  sug.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="o${i}" data-i="${i}">${esc(x.label)}<small>${esc(x.sub)}</small></li>`).join("") : `<li>No match. Try the province name.</li>`;
-  sug.hidden = false;
+let hits = [], cur = -1, nearby = null;
+const dotOf = sel => {
+  const n = sel.t === "city" ? sel.n : sel.t === "prov" ? sel.n : null;
+  if (!n) return "";
+  const p = placeBy.get(low(n)); const c = sel.t === "city" ? (p && p.status === "outbreak" ? 3 : flagged.has(low(n)) ? 2 : 1) : cat(n);
+  return `<span class="dot" style="background:var(--k${c})"></span>`;
+};
+const mark = (label, v) => { const i = low(label).indexOf(v); return i < 0 || !v ? esc(label) : esc(label.slice(0, i)) + "<mark>" + esc(label.slice(i, i + v.length)) + "</mark>" + esc(label.slice(i + v.length)); };
+function renderList(groups, v) {
+  hits = []; let h = "";
+  groups.forEach(([title, items]) => {
+    if (!items.length) return;
+    if (title) h += `<li class="hd" role="presentation">${esc(title)}</li>`;
+    items.forEach(x => { h += `<li role="option" id="o${hits.length}" data-i="${hits.length}">${dotOf(x.sel)}${mark(x.label, v)}<small>${esc(x.sub)}</small></li>`; hits.push(x); });
+  });
+  sug.innerHTML = h || `<li class="hd" role="presentation">No match. Try the province name.</li>`;
+  cur = -1; sug.hidden = false; q.setAttribute("aria-expanded", "true"); sug.scrollTop = 0;
 }
-function pick(i) { const x = hits[i]; if (!x) return; q.value = ""; sug.hidden = true; show(x.sel, true); $("card").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-q.addEventListener("input", search);
+function openList() {
+  const v = low(q.value);
+  $("qx").hidden = !q.value;
+  if (!v) {
+    const quick = [{ label: "Whole country", sub: "Philippines", sel: { t: "nat" } }];
+    if (nearby) quick.unshift({ label: nearby.n || "Philippines", sub: "Near you", sel: nearby });
+    const withData = D.places.filter(p => p.cases).sort((a, b) => b.cases - a.cases).map(p => ({ label: p.name, sub: p.kind === "city" ? `City, ${p.map}` : "Province", sel: { t: p.kind === "city" ? "city" : "prov", n: p.name } }));
+    const byReg = {};
+    D.shapes.forEach(x => { (byReg[x.r] = byReg[x.r] || new Set()).add(x.n); });
+    const groups = [["", quick], ["Places with 2026 counts", withData]];
+    Object.keys(byReg).sort().forEach(r => groups.push([r, [...byReg[r]].sort().map(n => ({ label: n, sub: "Province", sel: { t: "prov", n } }))]));
+    renderList(groups, "");
+    return;
+  }
+  const starts = index.filter(x => low(x.label).startsWith(v));
+  const inside = index.filter(x => !low(x.label).startsWith(v) && low(x.label).includes(v));
+  const rank = x => ({ prov: 0, city: 1, region: 2, nat: 3 }[x.sel.via ? "town" : x.sel.t] ?? 4);
+  renderList([["", [...starts, ...inside].sort((a, b) => rank(a) - rank(b)).slice(0, 12)]], v);
+}
+function closeList() { sug.hidden = true; q.setAttribute("aria-expanded", "false"); }
+function pick(i) {
+  const x = hits[i]; if (!x) return;
+  closeList(); q.blur(); show(x.sel, true);
+  q.value = x.sel.t === "nat" ? "" : x.sel.n; $("qx").hidden = !q.value;
+  $("mapcol") && 0;
+}
+q.addEventListener("focus", () => { q.select(); openList(); });
+q.addEventListener("input", openList);
 q.addEventListener("keydown", e => {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault(); cur = Math.max(0, Math.min(hits.length - 1, cur + (e.key === "ArrowDown" ? 1 : -1)));
-    [...sug.children].forEach((li, i) => li.setAttribute("aria-selected", i === cur));
+    e.preventDefault(); if (sug.hidden) openList();
+    cur = Math.max(0, Math.min(hits.length - 1, cur + (e.key === "ArrowDown" ? 1 : -1)));
+    [...sug.querySelectorAll("li[data-i]")].forEach((li, i) => li.setAttribute("aria-selected", i === cur));
+    const el = $("o" + cur); if (el) { el.scrollIntoView({ block: "nearest" }); q.setAttribute("aria-activedescendant", el.id); }
   } else if (e.key === "Enter") { e.preventDefault(); pick(cur < 0 ? 0 : cur); }
-  else if (e.key === "Escape") { sug.hidden = true; }
+  else if (e.key === "Escape") { closeList(); q.blur(); }
 });
+q.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== q) { closeList(); q.value = current.t === "nat" ? "" : current.n; $("qx").hidden = !q.value; } }, 150));
+sug.addEventListener("pointerdown", e => e.preventDefault());
 sug.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i); });
-document.addEventListener("click", e => { if (!e.target.closest(".find")) sug.hidden = true; });
+$("qx").addEventListener("pointerdown", e => e.preventDefault());
+$("qx").addEventListener("click", () => { q.value = ""; q.focus(); openList(); });
 
 function renderChips(sel) {
   const picks = ["Bohol", "Cebu", "Albay", "Metro Manila"].filter(n => !(sel.n === n));
@@ -470,7 +503,7 @@ if (!saved && !linked) {
   const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
   fetch("/api/where", { signal: ctl.signal }).then(r => r.ok ? r.json() : null).then(w => {
     const sel = fromLocation(w);
-    if (sel) { show(sel, false); $("lochint").hidden = false; }
+    if (sel) { nearby = sel; show(sel, false); $("lochint").hidden = false; }
   }).catch(() => {});
 }
 }
