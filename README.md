@@ -1,18 +1,21 @@
-# Bohol dengue 2026 — animated town map
+# Dengue PH: public dengue tracker
 
-Static page: `public/index.html`, served by Cloudflare Pages (build output dir `public`, no build command).
+Static site on Cloudflare Pages (output dir `public`, no build command, Functions in `functions/`).
+
+- `/` the whole country: province map, search (province, city or town), location default, warning signs in English, Bisaya and Tagalog
+- `/bohol/` Bohol town-by-town animated map
+- `/api/where` Cloudflare Function that returns the visitor's approximate country, region and city from their IP (nothing stored); the home page uses it to open on the visitor's province, else the whole country
 
 ## Rebuild
-    python3 src/build.py src/bohol-municities.geojson src/template.html public/index.html data.json
+    ./build.sh
 
-## Updating with a new PHO-PESU report
-1. Add the report to `data.json` → `reports` (through-date, cumulative cases, deaths, source).
-2. Adjust `month_totals` so the cumulative sum up to each report date matches it
-   (prorate the partial month by days). Make December (or the current month) a projection
-   from the latest weekly pace. Update `headline` and `as_of`.
-3. Rebuild, check `public/index.html` opens with no console errors, commit.
+## Data (only figures a health office published; each with a source link)
+- `data/ph.json`: national total, region totals, province/city counts, DOH flagged list, `as_of`, `site_url`
+- `data/bohol.json`: Bohol PHO-PESU reports and the fitted Jan–Dec monthly totals for the Bohol animation
+  (town-by-month splits there are estimates fitted to published totals; the page says so)
 
-Town-by-month splits are estimates fitted to published provincial totals and published
-top-town counts (see `src/build.py`, dicts A and B). Replace them if PESU shares a real table.
-
-Boundaries: PSA/NAMRIA via github.com/faeldon/philippines-json-maps.
+## Updating
+1. Add the newer figure to the right file (date it covers, cases, deaths, source name, URL).
+   For Bohol: add to `reports`, refit `month_totals` so cumulative sums match each report date
+   (prorate partial months by day; project the current month from the latest weekly pace), update `headline`.
+2. Set `as_of` in data/ph.json to today. Run ./build.sh. Commit and push; Cloudflare deploys.

@@ -1,6 +1,10 @@
 import json, math, random, sys
 
-GEO, TPL, OUT, DATA = sys.argv[1:5]
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GEO = os.path.join(ROOT, "src", "bohol-municities.geojson"); TPL = os.path.join(ROOT, "src", "template.html")
+OUT = os.path.join(ROOT, "public", "bohol", "index.html"); DATA = os.path.join(ROOT, "data", "bohol.json")
+SITE = json.load(open(os.path.join(ROOT, "data", "ph.json")))["site_url"].rstrip("/")
 g = json.load(open(GEO))
 cfg = json.load(open(DATA))
 
@@ -80,6 +84,8 @@ assert all(s["n"] in POP for s in shapes), [s["n"] for s in shapes if s["n"] not
 out = {"H": H, "shapes": shapes, "cases": data, "month": MONTH}
 import html as H_
 figs = "".join(f'<div><b>{H_.escape(f["value"])}</b><span>{H_.escape(f["label"])}</span></div>' for f in cfg["headline"])
-tpl = open(TPL).read().replace("__FIGS__", figs)
+last = cfg["reports"][-1]
+bdesc = H_.escape(f"Dengue in Bohol 2026: {last['cases']:,} cases and {last.get('deaths', 0)} deaths from January to {last['through']}. Animated map of every town and Tagbilaran City, month by month.")
+tpl = open(TPL).read().replace("__FIGS__", figs).replace("__BDESC__", bdesc).replace("__SITE__", SITE)
 open(OUT, "w").write(tpl.replace("__DATA__", json.dumps(out, separators=(",", ":"))))
 print("H", H, "bytes", len(json.dumps(out)))

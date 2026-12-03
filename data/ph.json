@@ -1,0 +1,175 @@
+{
+  "site_url": "https://dengue-ph.pages.dev",
+  "as_of": "2026-12-03",
+  "national": {
+    "cases": 254090,
+    "through": "2026-11-07",
+    "start": "2026-01-04",
+    "compare": "9% lower than the same period of 2025 (280,643)",
+    "source": "DOH via PNA, compiled by UniteDengue",
+    "published": "2026-11-20",
+    "url": "https://unitedengue.org/regionaldengue.html"
+  },
+  "flagged": {
+    "date": "2026-10-07",
+    "note": "DOH flagged these areas for local increases in cases",
+    "source": "DOH, via PNA",
+    "url": "https://www.pna.gov.ph/article/dengue-cases-down-24-13-areas-flagged-for-localized-increases",
+    "places": [
+      "Ilocos Norte",
+      "Aurora",
+      "Abra",
+      "Albay",
+      "Camarines Sur",
+      "Bohol",
+      "Lapu-Lapu City",
+      "Zamboanga Sibugay",
+      "Zamboanga City",
+      "South Cotabato",
+      "Agusan del Sur",
+      "Basilan",
+      "Sulu"
+    ]
+  },
+  "regions": [
+    {
+      "name": "Central Visayas",
+      "cases": 21357,
+      "deaths": 119,
+      "start": "2026-01-04",
+      "through": "2026-11-14",
+      "compare": "nearly double the 10,881 cases in all of 2025",
+      "source": "DOH-7, via Manila Times",
+      "published": "2026-11-25",
+      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+    },
+    {
+      "name": "Eastern Visayas",
+      "cases": 6710,
+      "deaths": 12,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "compare": "more than double last year",
+      "source": "DOH, via Daily Tribune",
+      "published": "2026-11-17",
+      "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead"
+    },
+    {
+      "name": "Davao Region",
+      "cases": 10808,
+      "start": "2026-01-04",
+      "through": "2026-09-05",
+      "compare": "1.2% lower than the same period of 2025",
+      "source": "DOH-Davao, via SunStar",
+      "published": "2026-09",
+      "url": "https://www.sunstar.com.ph/davao/doh-davao-logs-slight-dengue-cases-drop-public-urged-not-to-be-complacent"
+    }
+  ],
+  "places": [
+    {
+      "name": "Bohol",
+      "kind": "province",
+      "from_bohol_data": true,
+      "status": "outbreak",
+      "status_text": "Province-wide outbreak declared Aug 25; state of calamity",
+      "detail": "/bohol/"
+    },
+    {
+      "name": "Cebu",
+      "kind": "province",
+      "cases": 7816,
+      "deaths": 40,
+      "start": "2026-01-04",
+      "through": "2026-11-14",
+      "note": "Cebu province, not counting Cebu City, Lapu-Lapu and Mandaue",
+      "source": "DOH-7, via Daily Tribune",
+      "published": "2026-11-24",
+      "url": "https://tribune.net.ph/2026/11/24/central-visayas-dengue-deaths-hit-119"
+    },
+    {
+      "name": "Cebu City",
+      "kind": "city",
+      "map": "Cebu",
+      "cases": 4732,
+      "deaths": 22,
+      "start": "2026-01-04",
+      "through": "2026-11-14",
+      "source": "DOH-7, via Manila Times",
+      "published": "2026-11-25",
+      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+    },
+    {
+      "name": "Lapu-Lapu City",
+      "kind": "city",
+      "map": "Cebu",
+      "cases": 1968,
+      "deaths": 8,
+      "start": "2026-01-04",
+      "through": "2026-11-14",
+      "source": "DOH-7, via Manila Times",
+      "published": "2026-11-25",
+      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+    },
+    {
+      "name": "Mandaue City",
+      "kind": "city",
+      "map": "Cebu",
+      "cases": 1218,
+      "deaths": 7,
+      "start": "2026-01-04",
+      "through": "2026-11-14",
+      "source": "DOH-7, via Manila Times",
+      "published": "2026-11-25",
+      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+    },
+    {
+      "name": "Eastern Samar",
+      "kind": "province",
+      "cases": 730,
+      "deaths": 6,
+      "start": "2026-01-01",
+      "through": "2026-11-27",
+      "source": "Eastern Samar PHO, via Inquirer",
+      "published": "2026-12-01",
+      "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount"
+    },
+    {
+      "name": "Albay",
+      "kind": "province",
+      "cases": 2179,
+      "deaths": 14,
+      "start": "2026-01-01",
+      "through": "2026-09-12",
+      "compare": "84% more than the same period of 2025",
+      "status": "outbreak",
+      "status_text": "State of calamity declared Sep 10",
+      "source": "Albay PIO, via Daily Tribune",
+      "published": "2026-09-18",
+      "url": "https://tribune.net.ph/2026/09/18/albay-suffers-alarming-dengue-surge"
+    },
+    {
+      "name": "Camarines Sur",
+      "kind": "province",
+      "cases": 1233,
+      "deaths": 18,
+      "start": "2026-01-01",
+      "through": "2026-09-24",
+      "source": "Gov. Villafuerte, via Daily Tribune",
+      "published": "2026-09-27",
+      "url": "https://tribune.net.ph/2026/09/27/dengue-cases-in-cam-sur-hit-over-1200-18-dead"
+    },
+    {
+      "name": "Zamboanga City",
+      "kind": "city",
+      "map": "Zamboanga del Sur",
+      "cases": 1609,
+      "start": "2026-01-01",
+      "through": "2026-08-08",
+      "status": "outbreak",
+      "status_text": "City-wide dengue epidemic declared Aug 4",
+      "source": "Zamboanga City Health Office, via GMA",
+      "published": "2026-08",
+      "url": "https://www.gmanetwork.com/regionaltv/news/115192/dengue-cases-in-zamboanga-city-surpass-1600/story/"
+    }
+  ]
+}

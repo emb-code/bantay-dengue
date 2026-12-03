@@ -1,0 +1,102 @@
+"""Build the national page: public/index.html, sitemap.xml, robots.txt."""
+import json, math, html, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+cfg = json.load(open(P("data", "ph.json")))
+bohol = json.load(open(P("data", "bohol.json")))
+geo = json.load(open(P("src", "ph-provinces.geojson")))
+towns = json.load(open(P("src", "towns.json")))
+SITE = cfg["site_url"].rstrip("/")
+esc = html.escape
+
+def group(n):
+    return "Metro Manila" if n.startswith("Metro Manila") else n
+
+# fill Bohol from its own data file so both pages agree
+last = bohol["reports"][-1]
+for p in cfg["places"]:
+    if p.get("from_bohol_data"):
+        p.update({"cases": last["cases"], "deaths": last.get("deaths"), "start": "2026-01-01",
+                  "through": last["through"], "source": "Bohol PHO-PESU, via " + last["source"].split(",")[0], "url": last.get("url"),
+                  "published": last["through"]})
+        for h in bohol["headline"]:
+            if h["value"].startswith(("+", "-")) and "%" in h["value"]:
+                p["compare"] = h["value"].lstrip("+") + " more than the same period of 2025" if h["value"].startswith("+") else h["value"]
+
+# projection into a 1000-wide plane
+lat0 = math.radians(12)
+def pr(lon, lat): return lon * math.cos(lat0), -lat
+xs, ys = [], []
+for f in geo["features"]:
+    for poly in f["geometry"]["coordinates"]:
+        for x, y in (pr(*c) for c in poly[0]): xs.append(x); ys.append(y)
+minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
+k = 1000 / (maxx - minx); H = round((maxy - miny) * k)
+def xy(lon, lat):
+    x, y = pr(lon, lat); return round((x - minx) * k, 1), round((y - miny) * k, 1)
+
+shapes = []
+for f in geo["features"]:
+    d, bx = [], [1e9, 1e9, -1e9, -1e9]
+    for poly in f["geometry"]["coordinates"]:
+        pts = [xy(*c) for c in poly[0]]
+        d.append("M" + "L".join(f"{x},{y}" for x, y in pts) + "Z")
+        for x, y in pts:
+            bx = [min(bx[0], x), min(bx[1], y), max(bx[2], x), max(bx[3], y)]
+    shapes.append({"n": group(f["properties"]["name"]), "r": f["properties"]["region"], "d": "".join(d), "b": [round(v, 1) for v in bx]})
+
+CITY_XY = {"Cebu City": (123.8854, 10.3157), "Lapu-Lapu City": (123.9494, 10.3103),
+           "Mandaue City": (123.9223, 10.3236), "Zamboanga City": (122.0790, 6.9214)}
+for p in cfg["places"]:
+    if p["name"] in CITY_XY: p["xy"] = xy(*CITY_XY[p["name"]])
+
+provinces = sorted({s["n"] for s in shapes})
+region_of = {s["n"]: s["r"] for s in shapes}
+towns = {t: group(v) for t, v in towns.items()}
+towns["quezon city"] = "Metro Manila"; towns["manila"] = "Metro Manila"
+
+payload = {"H": H, "shapes": shapes, "places": cfg["places"], "regions": cfg["regions"],
+           "national": cfg["national"], "flagged": cfg["flagged"], "towns": towns, "regionOf": region_of}
+
+def fmt_date(s):
+    import datetime
+    try: d = datetime.date.fromisoformat(s); return d.strftime("%b %-d, %Y")
+    except Exception: return s
+
+# static, crawlable list of published counts (also the no-JS fallback)
+rows = sorted([p for p in cfg["places"] if p.get("cases")], key=lambda p: -p["cases"])
+rows_html = "".join(
+    f'<tr><td>{esc(p["name"])}</td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
+    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "/bohol/"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
+    for p in rows)
+reg_html = "".join(
+    f'<tr><td>{esc(r["name"])}</td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'
+    f'<td>{esc(fmt_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{esc(r["source"])}</a></td></tr>'
+    for r in cfg["regions"])
+nat = cfg["national"]
+desc = (f"Dengue cases in the Philippines by province and city, 2026. {nat['cases']:,} cases nationwide "
+        f"(Jan 4 – {fmt_date(nat['through'])}). Bohol: {last['cases']:,} cases. Warning signs and when to see a doctor.")
+jsonld = {"@context": "https://schema.org", "@type": "Dataset",
+          "name": "Dengue cases in the Philippines by province, 2026",
+          "description": desc, "url": SITE + "/", "dateModified": cfg["as_of"],
+          "temporalCoverage": "2026-01-01/" + cfg["as_of"], "spatialCoverage": "Philippines",
+          "isAccessibleForFree": True, "inLanguage": ["en", "ceb", "tl"],
+          "creator": {"@type": "Organization", "name": "Embento"},
+          "citation": sorted({p["url"] for p in cfg["places"] if p.get("url")} | {r["url"] for r in cfg["regions"]})}
+
+tpl = open(P("src", "template_ph.html")).read()
+out = (tpl.replace("__DATA__", json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
+          .replace("__ROWS__", rows_html).replace("__REGROWS__", reg_html)
+          .replace("__DESC__", esc(desc)).replace("__SITE__", SITE)
+          .replace("__ASOF__", esc(fmt_date(cfg["as_of"])))
+          .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATTHROUGH__", esc(fmt_date(nat["through"])))
+          .replace("__NATCOMPARE__", esc(nat["compare"]))
+          .replace("__JSONLD__", json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")))
+open(P("public", "index.html"), "w").write(out)
+open(P("public", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(P("public", "sitemap.xml"), "w").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod><changefreq>daily</changefreq></url>\n" for u in ["/", "/bohol/"])
+    + "</urlset>\n")
+print("national page:", len(out) // 1024, "KB;", len(shapes), "shapes;", len(rows), "places with counts")

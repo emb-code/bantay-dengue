@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dengue Cases Philippines 2026 – By Province and City</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__SITE__/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dengue cases near you – Philippines 2026">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:image" content="__SITE__/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">__JSONLD__</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE public health notice, calm and plain, for a parent on a phone
+   IDEA the barangay health bulletin board: your place first, the warning signs always visible
+   PICTURE the Philippine archipelago, provinces shaded by what health offices have reported, zooming to your province
+   COLOUR white, ink, dengue carmine for declared outbreaks, amber for DOH-flagged rises, rose for published counts, grey for none
+   TYPE Literata for the big number and titles, Inter for everything else
+   LAYOUT phone: title, search, your-place card, map, warning signs, list; laptop: card + signs left, map right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eceef3);--mute:light-dark(#5a6170,#9ba3b2);--rule:light-dark(#e4e6eb,#272c36);--soft:light-dark(#f5f6f8,#171b23);--blue:light-dark(#0b4f8a,#86bdf0);--red:light-dark(#b3121e,#ff6670);
+--k0:light-dark(#e6e8ec,#2a2f39);--k1:light-dark(#f4b8ae,#6a3238);--k2:light-dark(#f0a032,#d58a22);--k3:light-dark(#b3121e,#ff4f5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule)}
+.top b{color:var(--ink);font-weight:600}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,46px);margin-top:18px}
+h2{font-size:24px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:16px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"a m" "s m";align-items:start}.grid>.left{grid-area:a}.mapcol{grid-area:m;position:sticky;top:12px}.grid>.signs{grid-area:s;margin-top:0}}
+.find{position:relative}
+.find label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+#q{width:100%;font:16px Inter,sans-serif;min-height:52px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:3px solid var(--blue);outline-offset:1px}
+#sug{list-style:none;margin:4px 0 0;padding:0;border:1px solid var(--rule);border-radius:10px;background:var(--bg);position:absolute;left:0;right:0;z-index:5;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgb(0 0 0/.12)}
+#sug[hidden]{display:none}
+#sug li{padding:12px 14px;min-height:48px;cursor:pointer;border-bottom:1px solid var(--rule)}
+#sug li:last-child{border-bottom:0}
+#sug li small{color:var(--mute);margin-left:6px}
+#sug li[aria-selected=true],#sug li:hover{background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
+.card{border:1px solid var(--rule);border-radius:14px;padding:18px;margin-top:14px;background:var(--bg)}
+.card .where{font-size:14px;color:var(--mute)}
+.card h2{font-size:clamp(26px,6vw,34px);margin:2px 0 10px}
+.big{font:700 clamp(44px,12vw,64px)/1 Literata,Georgia,serif;letter-spacing:-.02em}
+.big+p{margin:6px 0 0;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.facts b{font-weight:600}
+.badge{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--k3) 14%,transparent);color:var(--red)}
+.badge.f{background:color-mix(in srgb,var(--k2) 18%,transparent);color:light-dark(#8a4b00,#ffc46b)}
+.src{font-size:14px;color:var(--mute);margin:12px 0 0}
+.go{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:48px;border-radius:10px;background:var(--blue);color:var(--bg);font-weight:600;text-decoration:none}
+.none{color:var(--mute);margin:4px 0 0}
+.also{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:15px}
+.also p{margin:4px 0}
+.mapbox{position:relative;background:var(--soft);border-radius:14px;padding:8px}
+.mapbox svg{display:block;width:100%;height:auto;max-height:78svh;touch-action:manipulation}
+.mapbox path{stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.mapbox path.sel{stroke:var(--ink);stroke-width:2.2}
+.mapbox circle{stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+.whole{position:absolute;right:14px;top:14px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.whole[hidden]{display:none}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px;flex:none}
+.signs{background:light-dark(#fff4f2,#22161a);border-radius:14px;padding:18px;margin-top:20px}
+.signs h2{font-size:22px}
+.lang{display:flex;gap:6px;margin-bottom:12px}
+.lang button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.signs ul{margin:0;padding-left:20px}
+.signs li{margin:4px 0}
+.signs .tip{margin:12px 0 0;font-size:15px}
+.signs .call{font-weight:600;margin-top:12px}
+.nat{margin-top:20px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.nat b{font:700 28px Literata,Georgia,serif}
+section.more{padding:28px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+footer{padding:20px 0 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>Dengue PH</b> · public tracker</span><span>Updated __ASOF__</span></div>
+  <h1>Dengue cases near you</h1>
+
+  <div class="grid">
+    <div class="left">
+      <div class="find">
+        <label for="q" id="qlabel">Search your province, city or town</label>
+        <input id="q" type="search" autocomplete="off" placeholder="e.g. Bohol, Cebu City, Talibon" aria-controls="sug" aria-autocomplete="list">
+        <ul id="sug" role="listbox" hidden></ul>
+      </div>
+      <div class="chips" id="chips"></div>
+
+      <div class="card" id="card" aria-live="polite">
+        <div class="where">Philippines</div>
+        <h2>Whole country</h2>
+        <div class="big">__NATCASES__</div>
+        <p>cases, Jan 4 – __NATTHROUGH__ · __NATCOMPARE__</p>
+      </div>
+    </div>
+
+    <div class="mapcol">
+      <div class="mapbox">
+        <svg id="map" role="img" aria-label="Map of Philippine provinces shaded by dengue reports"></svg>
+        <button class="whole" id="whole" type="button" hidden>Whole country</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--k3)"></i>Outbreak or calamity declared</span>
+        <span><i style="background:var(--k2)"></i>Flagged by DOH for rising cases</span>
+        <span><i style="background:var(--k1)"></i>2026 count published</span>
+        <span><i style="background:var(--k0)"></i>No public count found yet</span>
+      </div>
+      <p class="small">Tap a province to see its numbers. Dots are cities with their own counts.</p>
+    </div>
+    <div class="signs" id="signs">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-l="en" aria-pressed="true">English</button>
+          <button type="button" data-l="ceb" aria-pressed="false">Bisaya</button>
+          <button type="button" data-l="tl" aria-pressed="false">Tagalog</button>
+        </div>
+        <h2 id="sTitle">Go to a doctor right away if someone with fever has any of these</h2>
+        <ul id="sList">
+          <li>Fever for 2 days or more</li><li>Severe stomach pain</li><li>Vomiting that will not stop</li>
+          <li>Bleeding gums or nose, or black stool</li><li>Very sleepy, restless or confused</li>
+          <li>Cold, clammy hands and feet</li><li>Hard or fast breathing</li>
+        </ul>
+        <p class="tip" id="sTip">For fever, give paracetamol only. Do not give aspirin or ibuprofen. Drink plenty of water.</p>
+        <p class="tip" id="sPrev">Prevent: empty and scrub water containers every week, cover stored water, use mosquito repellent.</p>
+        <p class="call" id="sCall">Emergency: call 911 or go to the nearest hospital.</p>
+      </div>
+  </div>
+
+  <div class="nat">
+    <b>__NATCASES__</b> dengue cases nationwide, Jan 4 – __NATTHROUGH__ (__NATCOMPARE__). The national total is down, but several provinces are surging well above last year.
+  </div>
+
+  <section class="more">
+    <h2>Every published 2026 count</h2>
+    <p class="small">Cumulative cases since early January, as reported by health offices. Dates differ by place, so compare with care.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Place</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
+      <tbody>__ROWS__</tbody>
+    </table></div>
+    <h2 style="margin-top:28px">Regions</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Region</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
+      <tbody>__REGROWS__</tbody>
+    </table></div>
+    <p class="small" style="margin-top:16px">Bohol has a town-by-town map: <a href="/bohol/">dengue in Bohol by town</a>.</p>
+  </section>
+
+  <footer>
+    <p>Numbers come only from health offices (DOH, regional offices, provincial health offices) as published by them or by news outlets; each links to its source. A grey province means we have not found a public 2026 count, not that it has no dengue. This site is independent and not run by the Department of Health. It is for information, not medical advice.</p>
+    <p>Map boundaries: PSA/NAMRIA via philippines-json-maps.</p>
+  </footer>
+</div>
+
+<script>
+{
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt = n => Number(n).toLocaleString("en-US");
+const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const day = s => { const p = String(s).split("-").map(Number); return p.length === 3 ? `${MN[p[1]-1]} ${p[2]}` : String(s); };
+const low = s => String(s).toLowerCase().trim();
+
+const flagged = new Set(D.flagged.places.map(low));
+const placeBy = new Map(D.places.map(p => [low(p.name), p]));
+const regionBy = new Map(D.regions.map(r => [low(r.name), r]));
+const provinces = [...new Set(D.shapes.map(s => s.n))].sort();
+
+function cat(name) {
+  const p = placeBy.get(low(name));
+  if (p && p.kind === "province" && p.status === "outbreak") return 3;
+  if (flagged.has(low(name))) return 2;
+  if (p && p.cases) return 1;
+  return 0;
+}
+
+// map
+const svg = $("map");
+const FULL = `0 0 1000 ${D.H}`;
+svg.setAttribute("viewBox", FULL);
+svg.innerHTML = D.shapes.map((s, i) => `<path id="s${i}" tabindex="-1" d="${s.d}" style="fill:var(--k${cat(s.n)})"><title>${esc(s.n)}</title></path>`).join("")
+  + D.places.filter(p => p.xy).map(p => `<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="6" data-c="${esc(p.name)}" style="fill:var(--k${p.status === "outbreak" ? 3 : flagged.has(low(p.name)) ? 2 : 1})"><title>${esc(p.name)}</title></circle>`).join("");
+const paths = D.shapes.map((s, i) => $("s" + i));
+svg.addEventListener("click", e => {
+  const c = e.target.closest("circle");
+  if (c) return show({ t: "city", n: c.dataset.c }, true);
+  const p = e.target.closest("path");
+  if (p) show({ t: "prov", n: D.shapes[+p.id.slice(1)].n }, true);
+});
+function zoom(name) {
+  const hit = D.shapes.filter(s => s.n === name);
+  paths.forEach((p, i) => p.classList.toggle("sel", D.shapes[i].n === name));
+  if (!hit.length) { svg.setAttribute("viewBox", FULL); $("whole").hidden = true; return; }
+  let [x0, y0, x1, y1] = [1e9, 1e9, -1e9, -1e9];
+  hit.forEach(s => { x0 = Math.min(x0, s.b[0]); y0 = Math.min(y0, s.b[1]); x1 = Math.max(x1, s.b[2]); y1 = Math.max(y1, s.b[3]); });
+  const pad = Math.max(x1 - x0, y1 - y0) * 0.9 + 40;
+  const w = x1 - x0 + pad * 2, h = Math.max(y1 - y0 + pad * 2, w * 1.1);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  $("whole").hidden = false;
+}
+$("whole").addEventListener("click", () => show({ t: "nat" }, true));
+
+// card
+function line(p) {
+  const bits = [];
+  if (p.deaths != null) bits.push(`<li><b>${fmt(p.deaths)}</b> deaths</li>`);
+  if (p.compare) bits.push(`<li>${esc(p.compare)}</li>`);
+  return bits.length ? `<ul class="facts">${bits.join("")}</ul>` : "";
+}
+function src(p) { return `<p class="src">Source: ${p.url ? `<a href="${esc(p.url)}" rel="noopener">${esc(p.source)}</a>` : esc(p.source)}</p>`; }
+function countBlock(p) {
+  return `<div class="big">${fmt(p.cases)}</div><p>dengue cases, ${day(p.start)} – ${day(p.through)}, 2026</p>${line(p)}`;
+}
+function regionNote(region) {
+  const r = regionBy.get(low(region));
+  return r ? `<p><b>${esc(r.name)}:</b> ${fmt(r.cases)} cases to ${day(r.through)}${r.compare ? `, ${esc(r.compare)}` : ""}.</p>` : "";
+}
+function nationalNote() {
+  const n = D.national;
+  return `<p><b>Philippines:</b> ${fmt(n.cases)} cases to ${day(n.through)}, ${esc(n.compare)}.</p>`;
+}
+function show(sel, user) {
+  let h = "";
+  if (sel.t === "nat") {
+    const n = D.national;
+    h = `<div class="where">Philippines</div><h2>Whole country</h2>${countBlock(n)}${src(n)}`;
+    zoom(null);
+  } else if (sel.t === "region") {
+    const r = regionBy.get(low(sel.n));
+    h = `<div class="where">Region</div><h2>${esc(r.name)}</h2>${countBlock(r)}${src(r)}<div class="also">${nationalNote()}</div>`;
+    zoom(null);
+  } else {
+    const p = placeBy.get(low(sel.n));
+    const prov = sel.t === "city" ? (p && p.map) || sel.n : sel.n;
+    const region = D.regionOf[prov] || "";
+    const kind = sel.t === "city" ? `City in ${prov}` : `Province · ${region}`;
+    h = `<div class="where">${esc(sel.via ? `${sel.via} is in ${prov}` : kind)}</div><h2>${esc(sel.t === "city" ? sel.n : prov)}</h2>`;
+    const pp = sel.t === "city" ? p : placeBy.get(low(prov));
+    if (pp && pp.cases) {
+      h += countBlock(pp);
+      if (pp.note) h += `<p class="src">${esc(pp.note)}</p>`;
+    } else {
+      h += `<p class="none">No public 2026 dengue count found for ${esc(prov)} yet. Ask your rural health unit or provincial health office.</p>`;
+    }
+    if (pp && pp.status_text) h += `<div class="badge">${esc(pp.status_text)}</div>`;
+    else if (flagged.has(low(sel.t === "city" ? sel.n : prov))) h += `<div class="badge f">Flagged by DOH for rising cases (${day(D.flagged.date)})</div>`;
+    if (pp && pp.cases) h += src(pp);
+    if (pp && pp.detail) h += `<a class="go" href="${esc(pp.detail)}">See every town in ${esc(pp.name)}</a>`;
+    const cities = D.places.filter(c => c.kind === "city" && c.map === prov && c.name !== sel.n && c.cases);
+    h += `<div class="also">${cities.map(c => `<p><b>${esc(c.name)}:</b> ${fmt(c.cases)} cases to ${day(c.through)}.</p>`).join("")}${regionNote(region)}${nationalNote()}</div>`;
+    zoom(prov);
+  }
+  $("card").innerHTML = h;
+  if (user) { try { localStorage.setItem("dph-sel", JSON.stringify(sel)); } catch (_) {} }
+  renderChips(sel);
+}
+
+// search
+const index = [
+  ...provinces.map(n => ({ label: n, sub: "Province", sel: { t: "prov", n } })),
+  ...D.places.filter(p => p.kind === "city").map(p => ({ label: p.name, sub: `City, ${p.map}`, sel: { t: "city", n: p.name } })),
+  ...D.regions.map(r => ({ label: r.name, sub: "Region", sel: { t: "region", n: r.name } })),
+  ...Object.entries(D.towns).map(([t, pv]) => ({ label: t.replace(/\b\w/g, c => c.toUpperCase()), sub: `Town, ${pv}`, sel: { t: "prov", n: pv, via: t.replace(/\b\w/g, c => c.toUpperCase()) } })),
+  { label: "Philippines", sub: "Whole country", sel: { t: "nat" } }
+];
+const q = $("q"), sug = $("sug");
+let hits = [], cur = -1;
+function search() {
+  const v = low(q.value);
+  if (!v) { sug.hidden = true; return; }
+  hits = index.filter(x => low(x.label).startsWith(v)).concat(index.filter(x => !low(x.label).startsWith(v) && low(x.label).includes(v)));
+  hits = hits.slice(0, 8); cur = -1;
+  sug.innerHTML = hits.length ? hits.map((x, i) => `<li role="option" id="o${i}" data-i="${i}">${esc(x.label)}<small>${esc(x.sub)}</small></li>`).join("") : `<li>No match. Try the province name.</li>`;
+  sug.hidden = false;
+}
+function pick(i) { const x = hits[i]; if (!x) return; q.value = ""; sug.hidden = true; show(x.sel, true); $("card").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+q.addEventListener("input", search);
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); cur = Math.max(0, Math.min(hits.length - 1, cur + (e.key === "ArrowDown" ? 1 : -1)));
+    [...sug.children].forEach((li, i) => li.setAttribute("aria-selected", i === cur));
+  } else if (e.key === "Enter") { e.preventDefault(); pick(cur < 0 ? 0 : cur); }
+  else if (e.key === "Escape") { sug.hidden = true; }
+});
+sug.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) pick(+li.dataset.i); });
+document.addEventListener("click", e => { if (!e.target.closest(".find")) sug.hidden = true; });
+
+function renderChips(sel) {
+  const picks = ["Bohol", "Cebu", "Albay", "Metro Manila"].filter(n => !(sel.n === n));
+  $("chips").innerHTML = (sel.t !== "nat" ? `<button type="button" data-n="">Whole country</button>` : "") + picks.slice(0, 3).map(n => `<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(b.dataset.n ? { t: "prov", n: b.dataset.n } : { t: "nat" }, true); });
+
+// warning signs in three languages
+const L = {
+  en: ["Go to a doctor right away if someone with fever has any of these",
+    ["Fever for 2 days or more","Severe stomach pain","Vomiting that will not stop","Bleeding gums or nose, or black stool","Very sleepy, restless or confused","Cold, clammy hands and feet","Hard or fast breathing"],
+    "For fever, give paracetamol only. Do not give aspirin or ibuprofen. Drink plenty of water.",
+    "Prevent: empty and scrub water containers every week, cover stored water, use mosquito repellent.",
+    "Emergency: call 911 or go to the nearest hospital."],
+  ceb: ["Dad-a dayon sa doktor kung ang naghilanat adunay bisan usa niini",
+    ["Hilanat nga 2 ka adlaw o labaw pa","Grabe nga sakit sa tiyan","Pagsuka nga dili mohunong","Pagdugo sa lagos o ilong, o itom nga tae","Hilabihang katulgon, dili mapahimutang o naglibog","Bugnaw ug umog nga kamot ug tiil","Lisod o paspas nga pagginhawa"],
+    "Sa hilanat, paracetamol lang. Ayaw paghatag og aspirin o ibuprofen. Pag-inom og daghang tubig.",
+    "Paglikay: habwa ug kuskosa ang mga sudlanan sa tubig kada semana, taboni ang gitipigang tubig, gamit og mosquito repellent.",
+    "Emerhensya: tawag sa 911 o adto sa pinakaduol nga ospital."],
+  tl: ["Dalhin agad sa doktor kung ang may lagnat ay may alinman dito",
+    ["Lagnat na 2 araw o higit pa","Matinding sakit ng tiyan","Pagsusuka na hindi tumitigil","Pagdurugo ng gilagid o ilong, o maitim na dumi","Sobrang antok, hindi mapakali o nalilito","Malamig at basang kamay at paa","Hirap o mabilis na paghinga"],
+    "Sa lagnat, paracetamol lang. Huwag magbigay ng aspirin o ibuprofen. Uminom ng maraming tubig.",
+    "Pag-iwas: itapon at kuskusin ang mga lalagyan ng tubig linggo-linggo, takpan ang inipong tubig, gumamit ng mosquito repellent.",
+    "Emergency: tumawag sa 911 o pumunta sa pinakamalapit na ospital."]
+};
+function lang(k) {
+  const t = L[k] || L.en;
+  $("sTitle").textContent = t[0];
+  $("sList").innerHTML = t[1].map(x => `<li>${esc(x)}</li>`).join("");
+  $("sTip").textContent = t[2]; $("sPrev").textContent = t[3]; $("sCall").textContent = t[4];
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === k));
+  try { localStorage.setItem("dph-lang", k); } catch (_) {}
+}
+document.querySelector(".lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) lang(b.dataset.l); });
+
+// start: saved choice, then location from the server, else whole country
+function fromLocation(w) {
+  if (!w || w.country !== "PH") return null;
+  const c = low(w.city || "").replace(/^city of /, "");
+  for (const v of [c, c + " city"]) if (placeBy.get(v) && placeBy.get(v).kind === "city") return { t: "city", n: placeBy.get(v).name };
+  const t = D.towns[c] || D.towns[c.replace(/ city$/, "")];
+  if (t) return { t: "prov", n: t, via: (w.city || "").replace(/^City of /, "") };
+  const r = low(w.region || "");
+  const pv = provinces.find(n => low(n) === r);
+  if (pv) return { t: "prov", n: pv };
+  const rg = D.regions.find(x => low(x.name) === r);
+  if (rg) return { t: "region", n: rg.name };
+  return null;
+}
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem("dph-sel") || "null"); } catch (_) {}
+try { const l = localStorage.getItem("dph-lang"); if (l) lang(l); } catch (_) {}
+show(saved || { t: "nat" }, false);
+if (!saved) {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 2500);
+  fetch("/api/where", { signal: ctl.signal }).then(r => r.ok ? r.json() : null).then(w => {
+    const sel = fromLocation(w);
+    if (sel) { show(sel, false); $("qlabel").textContent = "Showing your area from your connection. Not right? Search here"; }
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
