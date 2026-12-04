@@ -9,6 +9,8 @@ Static site on Cloudflare Pages (output dir `public`, no build command, Function
 ## Rebuild
     ./build.sh
 
+Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (needs playwright + Pillow) to regenerate favicon.ico/.svg, apple-touch-icon, icon-192/512, site.webmanifest and og.png in `public/`.
+
 ## Data (only figures a health office published; each with a source link)
 - `data/ph.json`: national total, region totals, province/city counts, DOH flagged list, `as_of`, `site_url`
 - `data/bohol.json`: Bohol PHO-PESU reports and the fitted Jan–Dec monthly totals for the Bohol animation
