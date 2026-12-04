@@ -202,6 +202,28 @@
       "source": "Misamis Oriental Provincial Health Office, via Bombo Radyo CDO",
       "published": "2026-12-04",
       "url": "https://cdo.bomboradyo.com/mga-kaso-sa-dengue-sa-misamis-oriental-miabot-na-sa-2268/"
+    },
+    {
+      "name": "Quezon City",
+      "kind": "city",
+      "map": "Metro Manila",
+      "cases": 7340,
+      "start": "2026-01-01",
+      "through": "2026-11-05",
+      "compare": "29% lower than the same period of 2025 (10,369)",
+      "source": "Quezon City Epidemiology and Surveillance Division, via Daily Tribune",
+      "published": "2026-11-07",
+      "url": "https://tribune.net.ph/2026/11/07/qc-records-over-7k-dengue-cases-holds-3-day-activities-to-dengue-clustering-area"
+    },
+    {
+      "name": "Sorsogon",
+      "kind": "province",
+      "cases": 3326,
+      "start": "2026-01-01",
+      "through": "2026-10-03",
+      "source": "Sorsogon Provincial Health Office, via Daily Tribune",
+      "published": "2026-11-08",
+      "url": "https://tribune.net.ph/2026/11/08/dengue-cases-in-sorsogon-rise-to-over-3000"
     }
   ]
 }

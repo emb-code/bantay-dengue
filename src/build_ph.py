@@ -47,7 +47,8 @@ for f in geo["features"]:
     shapes.append({"n": group(f["properties"]["name"]), "r": f["properties"]["region"], "d": "".join(d), "b": [round(v, 1) for v in bx]})
 
 CITY_XY = {"Cebu City": (123.8854, 10.3157), "Lapu-Lapu City": (123.9494, 10.3103),
-           "Mandaue City": (123.9223, 10.3236), "Zamboanga City": (122.0790, 6.9214)}
+           "Mandaue City": (123.9223, 10.3236), "Zamboanga City": (122.0790, 6.9214),
+           "Quezon City": (121.0437, 14.6760)}
 for p in cfg["places"]:
     if p["name"] in CITY_XY: p["xy"] = xy(*CITY_XY[p["name"]])
 
