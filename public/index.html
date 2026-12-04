@@ -109,6 +109,20 @@ h2{font-size:24px;margin-bottom:10px}
 #map path{stroke:#c2b08c;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
 #map path.sel{stroke:#10131a;stroke-width:2.2}
 #map circle{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+#map circle.ring{fill:none;stroke:var(--k3);stroke-width:3.5;pointer-events:none;opacity:0;transform-box:fill-box;transform-origin:center}
+#map.zoomed .ring{display:none}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k3);margin-right:6px;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){
+#map path{transition:fill .9s ease}
+#map.intro path{opacity:0;animation:land .55s ease-out forwards;animation-delay:var(--d)}
+#map.intro circle:not(.ring){transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.3,1.6,.5,1) 1.5s forwards}
+#map circle.ring{animation:ring 2.6s ease-out infinite;animation-delay:var(--d)}
+.live{animation:live 2s ease-in-out infinite}
+}
+@keyframes land{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes ring{0%{opacity:1;transform:scale(.8)}70%{opacity:.25}100%{opacity:0;transform:scale(4.2)}}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.25}}
 .whole{position:absolute;right:14px;top:14px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #e3e6ec;background:#fff;color:#10131a;cursor:pointer}
 .whole[hidden]{display:none}
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px;font-size:14px}
@@ -139,7 +153,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1><img class="logo" src="/favicon.svg" alt="">Bantay Dengue <span>· PH 2026</span></h1><span class="upd">Updated Dec 4</span></div>
+  <div class="top"><h1><img class="logo" src="/favicon.svg" alt="">Bantay Dengue <span>· PH 2026</span></h1><span class="upd"><span class="live" aria-hidden="true"></span>Updated Dec 4</span></div>
 
   <div class="grid">
     <div class="findrow">
@@ -257,9 +271,46 @@ function cat(name) {
 const svg = $("map");
 const FULL = `0 0 1000 ${D.H}`;
 svg.setAttribute("viewBox", FULL);
-svg.innerHTML = D.shapes.map((s, i) => `<path id="s${i}" tabindex="-1" d="${s.d}" style="fill:var(--k${cat(s.n)})"><title>${esc(s.n)}</title></path>`).join("")
+const MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+// rings around declared outbreaks: outbreak provinces (centre of all their pieces) and outbreak city dots
+const ringXY = [];
+new Set(D.shapes.filter(s => cat(s.n) === 3).map(s => s.n)).forEach(n => {
+  const b = D.shapes.filter(s => s.n === n).reduce((a, s) => [Math.min(a[0], s.b[0]), Math.min(a[1], s.b[1]), Math.max(a[2], s.b[2]), Math.max(a[3], s.b[3])], [1e9, 1e9, -1e9, -1e9]);
+  ringXY.push([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]);
+});
+D.places.filter(p => p.xy && p.status === "outbreak").forEach(p => ringXY.push(p.xy));
+// intro: islands land north to south in neutral, then reported areas bloom into their colour
+svg.innerHTML = D.shapes.map((s, i) => `<path id="s${i}" tabindex="-1" d="${s.d}" style="--d:${(s.b[1] / D.H * 0.9).toFixed(2)}s;fill:var(--k${MOTION ? 0 : cat(s.n)})"><title>${esc(s.n)}</title></path>`).join("")
+  + (MOTION ? ringXY.map((xy, i) => [0, 1.3].map(o => `<circle class="ring" cx="${xy[0]}" cy="${xy[1]}" r="9" style="--d:${(2.2 + i * 0.4 + o).toFixed(1)}s"/>`).join("")).join("") : "")
   + D.places.filter(p => p.xy).map(p => `<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="6" data-c="${esc(p.name)}" style="fill:var(--k${p.status === "outbreak" ? 3 : flagged.has(low(p.name)) ? 2 : 1})"><title>${esc(p.name)}</title></circle>`).join("");
 const paths = D.shapes.map((s, i) => $("s" + i));
+if (MOTION) {
+  svg.classList.add("intro");
+  [1, 2, 3].forEach(k => setTimeout(() => paths.forEach((p, i) => { if (cat(D.shapes[i].n) === k) p.style.fill = `var(--k${k})`; }), 900 + k * 220));
+  setTimeout(() => svg.classList.remove("intro"), 2200);
+}
+// glide between views instead of jumping
+let vbNow = [0, 0, 1000, D.H], vbAnim = 0;
+function setVB(t) {
+  cancelAnimationFrame(vbAnim);
+  const from = vbNow.slice(), t0 = performance.now(), dur = 750;
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const step = now => {
+    const k = MOTION ? Math.min(1, (now - t0) / dur) : 1, e = ease(k);
+    vbNow = from.map((v, i) => v + (t[i] - v) * e);
+    svg.setAttribute("viewBox", vbNow.map(v => v.toFixed(1)).join(" "));
+    if (k < 1) vbAnim = requestAnimationFrame(step);
+  };
+  step(t0);
+}
+// numbers tick up to their value
+function countUp(el, n, ms) {
+  if (!el || !MOTION) return;
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = "0"; requestAnimationFrame(step);
+}
+let firstShow = true;
 svg.addEventListener("click", e => {
   const c = e.target.closest("circle");
   if (c) return show({ t: "city", n: c.dataset.c }, true);
@@ -269,7 +320,8 @@ svg.addEventListener("click", e => {
 function zoom(name) {
   const hit = D.shapes.filter(s => s.n === name);
   paths.forEach((p, i) => p.classList.toggle("sel", D.shapes[i].n === name));
-  if (!hit.length) { svg.setAttribute("viewBox", FULL); $("whole").hidden = true; return; }
+  svg.classList.toggle("zoomed", hit.length > 0);
+  if (!hit.length) { setVB([0, 0, 1000, D.H]); $("whole").hidden = true; return; }
   let [x0, y0, x1, y1] = [1e9, 1e9, -1e9, -1e9];
   hit.forEach(s => { x0 = Math.min(x0, s.b[0]); y0 = Math.min(y0, s.b[1]); x1 = Math.max(x1, s.b[2]); y1 = Math.max(y1, s.b[3]); });
   const pad = Math.max(x1 - x0, y1 - y0) * 0.18 + 12;
@@ -277,7 +329,7 @@ function zoom(name) {
   let w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
   if (h / w < asp) h = w * asp; else w = h / asp;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  svg.setAttribute("viewBox", `${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  setVB([cx - w / 2, cy - h / 2, w, h]);
   $("whole").hidden = false;
 }
 $("whole").addEventListener("click", () => show({ t: "nat" }, true));
@@ -338,6 +390,7 @@ function show(sel, user) {
   { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
   $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}${tp.d != null ? `<em>${fmt(tp.d)} ${tp.d === 1 ? "death" : "deaths"}</em>` : ""}`;
+  { const ms = firstShow ? 1800 : 600; countUp($("tag").querySelector("b"), tp.n, ms); const cb = $("card").querySelector(".big"); if (cb) countUp(cb, Number(cb.textContent.replace(/,/g, "")), ms); firstShow = false; }
   try { const hs = sel.t === "nat" ? "" : slug(sel.t === "city" ? sel.n : sel.n); history.replaceState(null, "", hs ? "#" + hs : location.pathname + location.search); } catch (_) {}
   closeShare && $("scrim") && ($("sheet").hidden = true, $("scrim").hidden = true);
   if (user) { try { localStorage.setItem("dph-sel", JSON.stringify(sel)); } catch (_) {} }
