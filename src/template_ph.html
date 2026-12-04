@@ -113,9 +113,9 @@ h2{font-size:24px;margin-bottom:10px}
 #map.zoomed .ring{display:none}
 .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k3);margin-right:6px;vertical-align:1px}
 @media (prefers-reduced-motion:no-preference){
-#map path{transition:fill .9s ease}
-#map.intro path{opacity:0;animation:land .55s ease-out forwards;animation-delay:var(--d)}
-#map.intro circle:not(.ring){transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.3,1.6,.5,1) 1.5s forwards}
+#map path{transition:fill 1.2s ease}
+#map.intro path{opacity:0;animation:land .8s ease-out forwards;animation-delay:var(--d)}
+#map.intro circle:not(.ring){transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) 3.8s forwards}
 #map circle.ring{animation:ring 2.6s ease-out infinite;animation-delay:var(--d)}
 .live{animation:live 2s ease-in-out infinite}
 }
@@ -280,15 +280,34 @@ new Set(D.shapes.filter(s => cat(s.n) === 3).map(s => s.n)).forEach(n => {
 });
 D.places.filter(p => p.xy && p.status === "outbreak").forEach(p => ringXY.push(p.xy));
 // intro: islands land north to south in neutral, then reported areas bloom into their colour
-svg.innerHTML = D.shapes.map((s, i) => `<path id="s${i}" tabindex="-1" d="${s.d}" style="--d:${(s.b[1] / D.H * 0.9).toFixed(2)}s;fill:var(--k${MOTION ? 0 : cat(s.n)})"><title>${esc(s.n)}</title></path>`).join("")
-  + (MOTION ? ringXY.map((xy, i) => [0, 1.3].map(o => `<circle class="ring" cx="${xy[0]}" cy="${xy[1]}" r="9" style="--d:${(2.2 + i * 0.4 + o).toFixed(1)}s"/>`).join("")).join("") : "")
+svg.innerHTML = D.shapes.map((s, i) => `<path id="s${i}" tabindex="-1" d="${s.d}" style="--d:${(s.b[1] / D.H * 2).toFixed(2)}s;fill:var(--k${MOTION ? 0 : cat(s.n)})"><title>${esc(s.n)}</title></path>`).join("")
+  + (MOTION ? ringXY.map((xy, i) => [0, 1.3].map(o => `<circle class="ring" cx="${xy[0]}" cy="${xy[1]}" r="9" style="--d:${(4.8 + i * 0.4 + o).toFixed(1)}s"/>`).join("")).join("") : "")
   + D.places.filter(p => p.xy).map(p => `<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="6" data-c="${esc(p.name)}" style="fill:var(--k${p.status === "outbreak" ? 3 : flagged.has(low(p.name)) ? 2 : 1})"><title>${esc(p.name)}</title></circle>`).join("");
 const paths = D.shapes.map((s, i) => $("s" + i));
 if (MOTION) {
   svg.classList.add("intro");
-  [1, 2, 3].forEach(k => setTimeout(() => paths.forEach((p, i) => { if (cat(D.shapes[i].n) === k) p.style.fill = `var(--k${k})`; }), 900 + k * 220));
-  setTimeout(() => svg.classList.remove("intro"), 2200);
+  [1, 2, 3].forEach(k => setTimeout(() => paths.forEach((p, i) => { if (cat(D.shapes[i].n) === k) p.style.fill = `var(--k${k})`; }), 1800 + k * 600));
+  setTimeout(() => svg.classList.remove("intro"), 5000);
 }
+// repeat on the whole-country view: colours fade back, then sweep in again north to south while the count rises
+let loopT = [], looping = false;
+function stopLoop() {
+  if (!looping) return;
+  loopT.forEach(clearTimeout); loopT = []; looping = false;
+  paths.forEach((p, i) => { p.style.fill = `var(--k${cat(D.shapes[i].n)})`; });
+}
+function cycle() {
+  if (current.t !== "nat" || document.hidden || document.activeElement === $("q") || !$("sheet").hidden) return;
+  looping = true;
+  const lit = paths.map((p, i) => [p, cat(D.shapes[i].n), D.shapes[i].b[1] / D.H]).filter(x => x[1] > 0);
+  lit.forEach(([p]) => { p.style.fill = "var(--k0)"; });
+  loopT.push(setTimeout(() => {
+    lit.forEach(([p, k, y]) => loopT.push(setTimeout(() => { p.style.fill = `var(--k${k})`; }, y * 2200)));
+    countUp($("tag").querySelector("b"), D.national.cases, 3000);
+    loopT.push(setTimeout(() => { looping = false; loopT = []; }, 3600));
+  }, 1400));
+}
+if (MOTION) setTimeout(() => setInterval(cycle, 12000), 1000);
 // glide between views instead of jumping
 let vbNow = [0, 0, 1000, D.H], vbAnim = 0;
 function setVB(t) {
@@ -307,7 +326,7 @@ function setVB(t) {
 function countUp(el, n, ms) {
   if (!el || !MOTION) return;
   const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  const step = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, ms > 2000 ? 2 : 3)))); if (k < 1) requestAnimationFrame(step); };
   el.textContent = "0"; requestAnimationFrame(step);
 }
 let firstShow = true;
@@ -354,6 +373,7 @@ function nationalNote() {
   return `<p><b>Philippines:</b> ${fmt(n.cases)} cases to ${day(n.through)}, ${esc(n.compare)}.</p>`;
 }
 function show(sel, user) {
+  stopLoop();
   let h = "";
   if (sel.t === "nat") {
     const n = D.national;
@@ -390,7 +410,7 @@ function show(sel, user) {
   { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
   $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}${tp.d != null ? `<em>${fmt(tp.d)} ${tp.d === 1 ? "death" : "deaths"}</em>` : ""}`;
-  { const ms = firstShow ? 1800 : 600; countUp($("tag").querySelector("b"), tp.n, ms); const cb = $("card").querySelector(".big"); if (cb) countUp(cb, Number(cb.textContent.replace(/,/g, "")), ms); firstShow = false; }
+  { const ms = firstShow ? 4200 : 700; countUp($("tag").querySelector("b"), tp.n, ms); const cb = $("card").querySelector(".big"); if (cb) countUp(cb, Number(cb.textContent.replace(/,/g, "")), ms); firstShow = false; }
   try { const hs = sel.t === "nat" ? "" : slug(sel.t === "city" ? sel.n : sel.n); history.replaceState(null, "", hs ? "#" + hs : location.pathname + location.search); } catch (_) {}
   closeShare && $("scrim") && ($("sheet").hidden = true, $("scrim").hidden = true);
   if (user) { try { localStorage.setItem("dph-sel", JSON.stringify(sel)); } catch (_) {} }
