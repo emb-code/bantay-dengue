@@ -8,6 +8,8 @@ body{background:#ffffff;color:#10131a;font-family:Inter,system-ui,sans-serif}
 .card{position:relative;width:1080px;height:1350px;padding:56px 60px 44px;display:flex;flex-direction:column}
 .hd{display:flex;justify-content:space-between;align-items:baseline}
 .hd h1{font:700 54px/1.05 Literata,Georgia,serif;margin:0;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:20px}.brand svg{width:72px;height:72px;flex:none}
+.hd{align-items:center}
 .hd span{font:600 26px Inter,sans-serif;color:#5a6170}
 .mo{display:flex;align-items:baseline;gap:26px;margin-top:26px}
 .mo b{font:700 118px/1 Literata,Georgia,serif;letter-spacing:-.03em}
@@ -23,7 +25,7 @@ body{background:#ffffff;color:#10131a;font-family:Inter,system-ui,sans-serif}
 .ticks{display:grid;grid-template-columns:repeat(11,1fr);gap:10px;text-align:center;font:600 24px Inter,sans-serif;color:#5a6170;margin-top:8px}
 .ticks span.on{color:#10131a}
 .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;gap:20px}
-.ft b{font:700 36px Inter,sans-serif;color:#0b4f8a}
+.ft b{font:700 32px Inter,sans-serif;color:#c8102e;white-space:nowrap}
 .ft p{margin:0;font:500 21px/1.35 Inter,sans-serif;color:#5a6170;text-align:right;max-width:560px}
 .end{position:absolute;left:60px;right:60px;top:150px;background:#10131a;color:#fff;border-radius:28px;padding:40px 44px;opacity:0}
 .end.on{opacity:1}
@@ -32,12 +34,12 @@ body{background:#ffffff;color:#10131a;font-family:Inter,system-ui,sans-serif}
 .end em{font-style:normal;color:#ff6670}
 </style></head>
 <body><div class="card">
-  <div class="hd"><h1>Dengue in Bohol, 2026</h1><span>by town</span></div>
+  <div class="hd"><div class="brand">__LOGO__<h1>Dengue in Bohol, 2026</h1></div><span>by town</span></div>
   <div class="mo"><b id="m">January</b><em id="n"></em><small>cases</small></div>
   <div class="map"><svg id="svg"></svg></div>
   <div class="bars" id="bars"></div>
   <div class="ticks" id="ticks"></div>
-  <div class="ft"><b>bantaydengue.com</b><p>Province totals: Bohol PHO-PESU. Town-by-month split is an estimate fitted to those totals.</p></div>
+  <div class="ft"><b>Bantay Dengue · bantaydengue.com</b><p>Province totals: Bohol PHO-PESU. Town-by-month split is an estimate fitted to those totals.</p></div>
   <div class="end" id="end"><b>__TOTAL__</b><span>dengue cases in Bohol, Jan 1 – __THROUGH__</span><span><em>__DEATHS__ deaths</em> · __CHANGE__ vs 2025</span></div>
 </div>
 <script>

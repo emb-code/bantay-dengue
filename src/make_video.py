@@ -14,7 +14,7 @@ cfg = json.load(open(P("data", "bohol.json")))
 last = cfg["reports"][-1]
 d = datetime.date.fromisoformat(last["through"])
 change = next((h["value"] for h in cfg["headline"] if "%" in h["value"]), "")
-html = (open(P("src", "card.html")).read().replace("__DATA__", data)
+html = (open(P("src", "card.html")).read().replace("__DATA__", data).replace("__LOGO__", open(P("src", "icon.svg")).read())
         .replace("__TOTAL__", f"{last['cases']:,}").replace("__THROUGH__", d.strftime("%b %-d"))
         .replace("__DEATHS__", str(last.get("deaths", ""))).replace("__CHANGE__", change))
 

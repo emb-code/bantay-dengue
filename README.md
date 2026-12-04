@@ -9,6 +9,8 @@ Static site on Cloudflare Workers (project `bantay-dengue`, Workers Builds from 
 ## Rebuild
     ./build.sh
 
+Shareable animations (logo + bantaydengue.com on every frame): `./build.sh` also renders the national map to `public/bantay-dengue-ph-2026.mp4/.gif` (src/card_ph.html, src/make_ph_video.py; needs playwright + ffmpeg). The Bohol one is `python3 src/make_video.py`.
+
 Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (needs playwright + Pillow) to regenerate favicon.ico/.svg, apple-touch-icon, icon-192/512, site.webmanifest and og.png in `public/`.
 
 ## Data (only figures a health office published; each with a source link)
