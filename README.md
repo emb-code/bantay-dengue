@@ -1,6 +1,6 @@
 # Bantay Dengue (bantaydengue.com): public dengue tracker
 
-Static site on Cloudflare Workers (project `bantay-dengue`, Workers Builds from GitHub `emb-code/bantay-dengue` main: no build command, deploy command `npx wrangler deploy`, static files in `public`, Worker `src/worker.js` for /api/where, config in `wrangler.jsonc`). If deploys stop after a repo rename, reconnect Git under Settings → Builds.
+Static site on Cloudflare Workers (project `bantay-dengue`, Workers Builds from GitHub `emb-code/bantay-dengue` main: no build command, deploy command `npx wrangler deploy`, static files in `public`, Worker `src/worker.js` for /api/where, config in `wrangler.jsonc`). If deploys stop after a repo rename, reconnect Git under Settings → Builds and give the Cloudflare Workers and Pages GitHub app access to the repo (Manage); a good build reads 14+ files from public/.
 
 - `/` the whole country: province map, search (province, city or town), location default, warning signs in English, Bisaya and Tagalog
 - `/bohol/` Bohol town-by-town animated map
