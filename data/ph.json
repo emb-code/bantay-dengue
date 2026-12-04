@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -63,6 +63,16 @@
       "source": "DOH-Davao, via SunStar",
       "published": "2026-09",
       "url": "https://www.sunstar.com.ph/davao/doh-davao-logs-slight-dengue-cases-drop-public-urged-not-to-be-complacent"
+    },
+    {
+      "name": "Negros Island Region",
+      "cases": 8870,
+      "start": "2026-01-01",
+      "through": "2026-11-14",
+      "compare": "5.8% more than the same period of 2025",
+      "source": "DOH-NIR, via The Negros Chronicle",
+      "published": "2026-12-02",
+      "url": "https://thechronicle.com.ph/authorities-ramp-up-preventive-measures-as-dengue-hfmd-cases-surge/"
     }
   ],
   "places": [
@@ -77,14 +87,15 @@
     {
       "name": "Cebu",
       "kind": "province",
-      "cases": 7816,
-      "deaths": 40,
-      "start": "2026-01-04",
-      "through": "2026-11-14",
+      "cases": 9991,
+      "deaths": 63,
+      "start": "2026-01-01",
+      "through": "2026-11-28",
       "note": "Cebu province, not counting Cebu City, Lapu-Lapu and Mandaue",
-      "source": "DOH-7, via Daily Tribune",
-      "published": "2026-11-24",
-      "url": "https://tribune.net.ph/2026/11/24/central-visayas-dengue-deaths-hit-119"
+      "source": "Cebu Provincial Epidemiology and Surveillance Unit, via SunStar",
+      "published": "2026-12-02",
+      "url": "https://www.sunstar.com.ph/cebu/weekly-dengue-cases-fall-but-deaths-reach-63",
+      "compare": "4,674 cases and 12 deaths in the same period of 2025"
     },
     {
       "name": "Cebu City",
