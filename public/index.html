@@ -303,7 +303,7 @@ function cycle() {
   lit.forEach(([p]) => { p.style.fill = "var(--k0)"; });
   loopT.push(setTimeout(() => {
     lit.forEach(([p, k, y]) => loopT.push(setTimeout(() => { p.style.fill = `var(--k${k})`; }, y * 2200)));
-    countUp($("tag").querySelector("b"), D.national.cases, 3000);
+    countUp($("tag").querySelector("b"), D.national.cases, 3500);
     loopT.push(setTimeout(() => { looping = false; loopT = []; }, 3600));
   }, 1400));
 }
@@ -325,9 +325,16 @@ function setVB(t) {
 // numbers tick up to their value
 function countUp(el, n, ms) {
   if (!el || !MOTION) return;
-  const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, ms > 2000 ? 2 : 3)))); if (k < 1) requestAnimationFrame(step); };
-  el.textContent = "0"; requestAnimationFrame(step);
+  // about 10 updates a second, in round steps (thousands for 254,090), easing in and out, exact value at the end
+  const t0 = performance.now(), unit = Math.pow(10, Math.max(0, String(Math.round(n)).length - 3));
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  clearInterval(el._cu);
+  el.textContent = "0";
+  el._cu = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    el.textContent = fmt(k < 1 ? Math.floor(n * ease(k) / unit) * unit : n);
+    if (k >= 1) clearInterval(el._cu);
+  }, 100);
 }
 let firstShow = true;
 svg.addEventListener("click", e => {
@@ -410,7 +417,7 @@ function show(sel, user) {
   { const dp = sel.t === "prov" ? placeBy.get(low(sel.n)) : null; const wb = $("watch"); if (dp && dp.detail) { wb.href = dp.detail; wb.hidden = false; } else wb.hidden = true; }
   const tp = tagInfo(sel);
   $("tag").innerHTML = `<span>${esc(tp.name)}</span>${tp.n != null ? `<b>${fmt(tp.n)}</b><small>cases</small>` : `<small style="margin:0">No public count yet</small>`}${tp.d != null ? `<em>${fmt(tp.d)} ${tp.d === 1 ? "death" : "deaths"}</em>` : ""}`;
-  { const ms = firstShow ? 4200 : 700; countUp($("tag").querySelector("b"), tp.n, ms); const cb = $("card").querySelector(".big"); if (cb) countUp(cb, Number(cb.textContent.replace(/,/g, "")), ms); firstShow = false; }
+  { const ms = firstShow ? 4500 : 1000; countUp($("tag").querySelector("b"), tp.n, ms); const cb = $("card").querySelector(".big"); if (cb) countUp(cb, Number(cb.textContent.replace(/,/g, "")), ms); firstShow = false; }
   try { const hs = sel.t === "nat" ? "" : slug(sel.t === "city" ? sel.n : sel.n); history.replaceState(null, "", hs ? "#" + hs : location.pathname + location.search); } catch (_) {}
   closeShare && $("scrim") && ($("sheet").hidden = true, $("scrim").hidden = true);
   if (user) { try { localStorage.setItem("dph-sel", JSON.stringify(sel)); } catch (_) {} }
