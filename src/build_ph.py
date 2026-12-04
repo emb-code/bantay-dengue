@@ -83,6 +83,7 @@ jsonld = {"@context": "https://schema.org", "@type": "Dataset",
           "temporalCoverage": "2026-01-01/" + cfg["as_of"], "spatialCoverage": "Philippines",
           "isAccessibleForFree": True, "inLanguage": ["en", "ceb", "tl"],
           "creator": {"@type": "Organization", "name": "Embento"},
+          "publisher": {"@type": "Organization", "name": "Bantay Dengue", "url": SITE, "logo": SITE + "/icon-512.png", "sameAs": ["https://www.facebook.com/bantaydengue/"]},
           "citation": sorted({p["url"] for p in cfg["places"] if p.get("url")} | {r["url"] for r in cfg["regions"]})}
 
 tpl = open(P("src", "template_ph.html")).read()

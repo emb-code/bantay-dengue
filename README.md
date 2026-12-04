@@ -9,6 +9,8 @@ Static site on Cloudflare Workers (project `bantay-dengue`, Workers Builds from 
 ## Rebuild
     ./build.sh
 
+Facebook: https://www.facebook.com/bantaydengue/ (Messenger: https://m.me/bantaydengue), linked from both pages. Page images: `python3 src/make_fb.py` writes brand/fb-profile.png and brand/fb-cover.png (cover uses the current map colours).
+
 Shareable animations (logo + bantaydengue.com on every frame): `./build.sh` also renders the national map to `public/bantay-dengue-ph-2026.mp4/.gif` (src/card_ph.html, src/make_ph_video.py; needs playwright + ffmpeg). The Bohol one is `python3 src/make_video.py`.
 
 Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (needs playwright + Pillow) to regenerate favicon.ico/.svg, apple-touch-icon, icon-192/512, site.webmanifest and og.png in `public/`.
