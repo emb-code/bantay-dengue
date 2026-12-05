@@ -1,4 +1,4 @@
-import json, math, random, sys
+import datetime, json, math, random, sys
 
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,7 +85,9 @@ out = {"H": H, "shapes": shapes, "cases": data, "month": MONTH}
 import html as H_
 figs = "".join(f'<div><b>{H_.escape(f["value"])}</b><span>{H_.escape(f["label"])}</span></div>' for f in cfg["headline"])
 last = cfg["reports"][-1]
-bdesc = H_.escape(f"Dengue in Bohol 2026: {last['cases']:,} cases and {last.get('deaths', 0)} deaths from January to {last['through']}. Animated map of every town and Tagbilaran City, month by month.")
+through = datetime.date.fromisoformat(last["through"]).strftime("%b %-d, %Y")
+bdesc = H_.escape(f"Bohol reported {last['cases']:,} dengue cases through {through}. "
+                 "Explore the published totals and estimated monthly figures by town and in Tagbilaran City.")
 tpl = open(TPL).read().replace("__FIGS__", figs).replace("__BDESC__", bdesc).replace("__SITE__", SITE)
 open(OUT, "w").write(tpl.replace("__DATA__", json.dumps(out, separators=(",", ":"))))
 print("H", H, "bytes", len(json.dumps(out)))

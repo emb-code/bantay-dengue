@@ -71,45 +71,48 @@ def fmt_date(s):
 rows = sorted([p for p in cfg["places"] if p.get("cases")], key=lambda p: -p["cases"])
 rows_html = "".join(
     f'<tr><td><a href="{build_places.page_url(p["name"])}">{esc(p["name"])}</a></td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
-    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "bohol/index.html"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
+    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "/bohol/"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
     for p in rows)
 reg_html = "".join(
     f'<tr><td><a href="{build_places.page_url(r["name"])}">{esc(r["name"])}</a></td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'
     f'<td>{esc(fmt_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{esc(r["source"])}</a></td></tr>'
     for r in cfg["regions"])
 nat = cfg["national"]
-desc = (f"Dengue cases in the Philippines by province and city, 2026. {nat['cases']:,} cases nationwide "
-        f"(Jan 4 – {fmt_date(nat['through'])}). Bohol: {last['cases']:,} cases. Warning signs and when to see a doctor.")
-jsonld = {"@context": "https://schema.org", "@type": "Dataset",
-          "name": "Dengue cases in the Philippines by province, 2026",
-          "description": desc, "url": SITE + "/", "dateModified": cfg["as_of"],
-          "temporalCoverage": "2026-01-01/" + cfg["as_of"], "spatialCoverage": "Philippines",
-          "isAccessibleForFree": True, "inLanguage": ["en", "ceb", "tl"],
-          "creator": {"@type": "Organization", "name": "Embento"},
-          "publisher": {"@type": "Organization", "name": "Bantay Dengue", "url": SITE, "logo": SITE + "/icon-512.png", "sameAs": ["https://www.facebook.com/bantaydengue/"]},
-          "citation": sorted({p["url"] for p in cfg["places"] if p.get("url")} | {r["url"] for r in cfg["regions"]})}
+national_period = build_places.period(nat)
+desc = (f"Track 2026 dengue cases by Philippine province, city and region. "
+        f"{nat['cases']:,} cases nationwide ({national_period}). See the map and reporting sources.")
+reports = [nat] + rows + cfg["regions"]
+coverage_start = min(report["start"] for report in reports)
+coverage_end = max(report["through"] for report in reports)
+jsonld = [
+    {"@context": "https://schema.org", "@type": "WebSite", "name": "Bantay Dengue", "url": SITE + "/"},
+    {"@context": "https://schema.org", "@type": "Dataset",
+     "name": "Dengue cases in the Philippines by province, city and region, 2026",
+     "description": desc, "url": SITE + "/", "dateModified": cfg["as_of"],
+     "temporalCoverage": f"{coverage_start}/{coverage_end}", "spatialCoverage": "Philippines",
+     "isAccessibleForFree": True, "inLanguage": ["en", "ceb", "tl"],
+     "creator": {"@type": "Organization", "name": "Embento"},
+     "publisher": {"@type": "Organization", "name": "Bantay Dengue", "url": SITE, "logo": SITE + "/icon-512.png", "sameAs": ["https://www.facebook.com/bantaydengue/"]},
+     "citation": sorted({report["url"] for report in reports if report.get("url")})},
+]
 
 tpl = open(P("src", "template_ph.html")).read()
 out = (tpl.replace("__DATA__", json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
           .replace("__ROWS__", rows_html).replace("__REGROWS__", reg_html)
           .replace("__DESC__", esc(desc)).replace("__SITE__", SITE)
           .replace("__ASOF__", esc(fmt_date(cfg["as_of"]))).replace("__ASOFS__", esc(fmt_date(cfg["as_of"]).rsplit(",", 1)[0]))
-          .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATTHROUGH__", esc(fmt_date(nat["through"])))
+          .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATPERIOD__", esc(national_period))
           .replace("__NATCOMPARE__", esc(nat["compare"]))
           .replace("__JSONLD__", json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")))
 open(P("public", "index.html"), "w").write(out)
 open(P("public", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-open(P("public", "sitemap.xml"), "w").write(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod><changefreq>daily</changefreq></url>\n" for u in ["/", "/bohol/"])
-    + "</urlset>\n")
 print("national page:", len(out) // 1024, "KB;", len(shapes), "shapes;", len(rows), "places with counts")
 
 # one page per province, city and region with a published count
 place_urls = build_places.run(cfg, shapes, ROOT, SITE)
 open(P("public", "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod><changefreq>daily</changefreq></url>\n"
-              for u in ["/", "/bohol/"] + place_urls)
+    + f"  <url><loc>{SITE}/</loc><lastmod>{cfg['as_of']}</lastmod></url>\n"
+    + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in ["/bohol/"] + place_urls)
     + "</urlset>\n")
 print("place pages:", len(place_urls), " ".join(place_urls))

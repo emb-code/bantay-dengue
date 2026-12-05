@@ -122,7 +122,7 @@ def run(cfg, shapes, root, site):
 
     def write(name, title, desc, h1, kicker, body, crumbs, temporal, citation, area, side=""):
         url = site + page_url(name)
-        ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": h1 + " (dengue cases)",
+        ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": h1,
                "description": desc, "url": url, "dateModified": as_of, "temporalCoverage": temporal,
                "spatialCoverage": {"@type": "Place", "name": area + ", Philippines"},
                "isAccessibleForFree": True, "inLanguage": ["en", "ceb", "tl"], "citation": citation,
@@ -178,7 +178,7 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="/"><h1 style="font:700 18px/1.2 Literata,Georgia,serif;margin:0"><img class="logo" src="/favicon.svg" alt="">Bantay Dengue <span>· PH 2026</span></h1></a><span class="upd">Updated {esc(d(as_of, False))}</span></div>
+  <div class="top"><a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">Bantay Dengue</a><span class="upd">Updated {esc(d(as_of, False))}</span></div>
   <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
   <h1 class="ph">{esc(h1)}</h1>
   <div class="pg">
@@ -250,7 +250,7 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
         desc = (f"{name} dengue cases 2026: {p['cases']:,}{deaths_txt} from {period(p)}, per {office}. "
                 f"Warning signs in English, Bisaya and Tagalog, and the source for every number.")
         crumbs = [("Philippines", "/")] + ([(region, page_url(r["name"]))] if r else []) + [(name, page_url(name))]
-        urls.append(write(name, title, desc, f"Dengue in {where}, 2026", "", card + ctx, crumbs,
+        urls.append(write(name, title, desc, f"2026 dengue cases in {where}", "", card + ctx, crumbs,
                           f"{p['start']}/{p['through']}", [p["url"]], where, side))
 
     for r in regions:
@@ -280,6 +280,6 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
         desc = (f"{name} dengue cases 2026: {r['cases']:,}{deaths_txt} from {period(r)}, per {office}. "
                 f"Province and city counts, warning signs and sources.")
         cites = [r["url"]] + [p["url"] for p in inside if p.get("url")]
-        urls.append(write(name, title, desc, f"Dengue in {name}, 2026", "", card + ctx,
+        urls.append(write(name, title, desc, f"2026 dengue cases in {name}", "", card + ctx,
                           [("Philippines", "/"), (name, page_url(name))], f"{r['start']}/{r['through']}", cites, name, side))
     return urls

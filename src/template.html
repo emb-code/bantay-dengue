@@ -37,8 +37,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 .top{display:flex;align-items:center;gap:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 .top a{font-weight:600;color:var(--blue);white-space:nowrap;text-decoration:none;min-height:40px;display:flex;align-items:center}
-.top h1{font:700 18px/1.2 Literata,Georgia,serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top h1 span{font:500 14px Inter,sans-serif;color:var(--mute)}
+h1{font-size:clamp(24px,4vw,36px);margin:14px 0}
 .mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 h2{font-size:24px;margin-bottom:12px}
 .lede{max-width:68ch;margin:14px 0 0;font-size:17px}
@@ -104,7 +103,8 @@ a{color:var(--blue)}
 </head>
 <body>
 <section class="band" style="padding-top:10px"><div class="wrap">
-  <div class="top"><a href="../index.html"><img class="logo" src="/favicon.svg" alt="Bantay Dengue">&larr; Philippines</a><h1>Bohol by town <span>· 2026</span></h1></div>
+  <div class="top"><a href="/"><img class="logo" src="/favicon.svg" alt="Bantay Dengue">&larr; Philippines</a></div>
+  <h1>2026 dengue cases in Bohol by town</h1>
 
   <div class="main">
     <div>
