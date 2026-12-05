@@ -1,5 +1,7 @@
 """Build the national page: public/index.html, sitemap.xml, robots.txt."""
 import json, math, html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_places
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -68,11 +70,11 @@ def fmt_date(s):
 # static, crawlable list of published counts (also the no-JS fallback)
 rows = sorted([p for p in cfg["places"] if p.get("cases")], key=lambda p: -p["cases"])
 rows_html = "".join(
-    f'<tr><td>{esc(p["name"])}</td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
+    f'<tr><td><a href="{build_places.page_url(p["name"])}">{esc(p["name"])}</a></td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
     f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "bohol/index.html"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
     for p in rows)
 reg_html = "".join(
-    f'<tr><td>{esc(r["name"])}</td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'
+    f'<tr><td><a href="{build_places.page_url(r["name"])}">{esc(r["name"])}</a></td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'
     f'<td>{esc(fmt_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{esc(r["source"])}</a></td></tr>'
     for r in cfg["regions"])
 nat = cfg["national"]
@@ -102,3 +104,12 @@ open(P("public", "sitemap.xml"), "w").write(
     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod><changefreq>daily</changefreq></url>\n" for u in ["/", "/bohol/"])
     + "</urlset>\n")
 print("national page:", len(out) // 1024, "KB;", len(shapes), "shapes;", len(rows), "places with counts")
+
+# one page per province, city and region with a published count
+place_urls = build_places.run(cfg, shapes, ROOT, SITE)
+open(P("public", "sitemap.xml"), "w").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod><changefreq>daily</changefreq></url>\n"
+              for u in ["/", "/bohol/"] + place_urls)
+    + "</urlset>\n")
+print("place pages:", len(place_urls), " ".join(place_urls))
