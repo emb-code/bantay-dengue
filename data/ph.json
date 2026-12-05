@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -224,6 +224,19 @@
       "source": "Sorsogon Provincial Health Office, via Daily Tribune",
       "published": "2026-11-08",
       "url": "https://tribune.net.ph/2026/11/08/dengue-cases-in-sorsogon-rise-to-over-3000"
+    },
+    {
+      "name": "Iloilo City",
+      "kind": "city",
+      "map": "Iloilo",
+      "cases": 785,
+      "deaths": 8,
+      "start": "2026-01-01",
+      "through": "2026-10-31",
+      "compare": "37.7% more than the same 10-month period of 2025",
+      "source": "Iloilo City Health Office, via Daily Tribune",
+      "published": "2026-11-15",
+      "url": "https://tribune.net.ph/2026/11/14/iloilo-city-intensifies-anti-dengue-drive"
     }
   ]
 }
