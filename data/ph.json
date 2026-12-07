@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -249,6 +249,42 @@
       "source": "Iloilo City Health Office, via Daily Tribune",
       "published": "2026-11-15",
       "url": "https://tribune.net.ph/2026/11/14/iloilo-city-intensifies-anti-dengue-drive"
+    },
+    {
+      "name": "Aklan",
+      "kind": "province",
+      "cases": 1920,
+      "deaths": 7,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "compare": "nearly double the 998 cases in the same period of 2025",
+      "source": "Aklan Provincial Health Office, via Panay News",
+      "published": "2026-11-25",
+      "url": "https://www.panaynews.net/aklan-dengue-cases-nearly-double-seven-children-teens-die/"
+    },
+    {
+      "name": "Capiz",
+      "kind": "province",
+      "cases": 1051,
+      "deaths": 5,
+      "start": "2026-01-04",
+      "through": "2026-10-03",
+      "compare": "14.76% fewer than the 1,233 cases in the same period of 2025",
+      "source": "Capiz Provincial Health Office, via Daily Guardian",
+      "published": "2026-10-13",
+      "url": "https://www.dailyguardian.com.ph/blog/dengue-kills-5-in-capiz-cases-reach-1051"
+    },
+    {
+      "name": "Negros Occidental",
+      "kind": "province",
+      "cases": 2889,
+      "deaths": 11,
+      "start": "2026-01-04",
+      "through": "2026-09-15",
+      "compare": "38.22% fewer than the same period of 2025",
+      "source": "Negros Occidental Provincial Health Office, via Manila Times",
+      "published": "2026-09-19",
+      "url": "https://www.manilatimes.net/2026/09/19/regions/negros-occidental-reports-nearly-3k-dengue-cases/2428247"
     }
   ]
 }
