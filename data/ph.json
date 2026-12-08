@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -285,6 +285,51 @@
       "source": "Negros Occidental Provincial Health Office, via Manila Times",
       "published": "2026-09-19",
       "url": "https://www.manilatimes.net/2026/09/19/regions/negros-occidental-reports-nearly-3k-dengue-cases/2428247"
+    },
+    {
+      "name": "Leyte",
+      "kind": "province",
+      "cases": 2142,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "source": "DOH Eastern Visayas, via Daily Tribune",
+      "published": "2026-11-17",
+      "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
+      "note": "DOH Eastern Visayas counts for \"this year\" as of 7 November; no per-province deaths given."
+    },
+    {
+      "name": "Northern Samar",
+      "kind": "province",
+      "cases": 1403,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "source": "DOH Eastern Visayas, via Daily Tribune",
+      "published": "2026-11-17",
+      "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
+      "note": "DOH Eastern Visayas counts for \"this year\" as of 7 November; no per-province deaths given."
+    },
+    {
+      "name": "Samar",
+      "kind": "province",
+      "cases": 861,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "source": "DOH Eastern Visayas, via Daily Tribune",
+      "published": "2026-11-17",
+      "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
+      "note": "DOH Eastern Visayas counts for \"this year\" as of 7 November; no per-province deaths given."
+    },
+    {
+      "name": "Tacloban City",
+      "kind": "city",
+      "map": "Leyte",
+      "cases": 790,
+      "start": "2026-01-01",
+      "through": "2026-11-07",
+      "source": "DOH Eastern Visayas, via Daily Tribune",
+      "published": "2026-11-17",
+      "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
+      "note": "DOH Eastern Visayas counts for \"this year\" as of 7 November; no per-province deaths given."
     }
   ]
 }
