@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "national": {
     "cases": 254090,
     "through": "2026-11-07",
@@ -66,13 +66,14 @@
     },
     {
       "name": "Negros Island Region",
-      "cases": 8870,
+      "cases": 10468,
       "start": "2026-01-01",
-      "through": "2026-11-14",
-      "compare": "5.8% more than the same period of 2025",
-      "source": "DOH-NIR, via The Negros Chronicle",
-      "published": "2026-12-02",
-      "url": "https://thechronicle.com.ph/authorities-ramp-up-preventive-measures-as-dengue-hfmd-cases-surge/"
+      "through": "2026-12-05",
+      "compare": "22.7% more than the same period of 2025 (8,528)",
+      "source": "DOH-NIR, via Digicast Negros",
+      "published": "2026-12-10",
+      "url": "https://digicastnegros.com/nir-dengue-cases-climb-22-7-death-toll-reaches-51/",
+      "deaths": 51
     }
   ],
   "places": [
@@ -136,13 +137,16 @@
     {
       "name": "Eastern Samar",
       "kind": "province",
-      "cases": 730,
-      "deaths": 6,
+      "cases": 818,
+      "deaths": 7,
       "start": "2026-01-01",
-      "through": "2026-11-27",
-      "source": "Eastern Samar PHO, via Inquirer",
-      "published": "2026-12-01",
-      "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount"
+      "through": "2026-12-02",
+      "source": "Eastern Samar PHO, via The Chronicle",
+      "published": "2026-12-09",
+      "url": "https://thechronicle.com.ph/eastern-samar-moves-to-form-task-force-as-dengue-cases-rise/",
+      "status": "outbreak",
+      "status_text": "Province-wide state of calamity declared by the provincial board (Dec 2026)",
+      "note": "More cases than in any of the previous five full years. Seven deaths as of Dec 2 per Provincial Health Officer Dr. Marian Isiderio (Daily Tribune, Dec 5), which also reported the state of calamity."
     },
     {
       "name": "Albay",
@@ -173,14 +177,16 @@
       "name": "Zamboanga City",
       "kind": "city",
       "map": "Zamboanga del Sur",
-      "cases": 1609,
+      "cases": 3030,
       "start": "2026-01-01",
-      "through": "2026-08-08",
+      "through": "2026-09-26",
       "status": "outbreak",
       "status_text": "City-wide dengue epidemic declared Aug 4",
-      "source": "Zamboanga City Health Office, via GMA",
-      "published": "2026-08",
-      "url": "https://www.gmanetwork.com/regionaltv/news/115192/dengue-cases-in-zamboanga-city-surpass-1600/story/"
+      "source": "Zamboanga City Health Office, via Manila Times",
+      "published": "2026-10-25",
+      "url": "https://www.manilatimes.net/2026/10/25/regions/dual-crisis-strikes-zamboanga-city/2453235",
+      "deaths": 18,
+      "compare": "157% more than the same period of 2025"
     },
     {
       "name": "Ilocos Norte",
@@ -207,13 +213,13 @@
       "name": "Quezon City",
       "kind": "city",
       "map": "Metro Manila",
-      "cases": 7340,
+      "cases": 7869,
       "start": "2026-01-01",
-      "through": "2026-11-05",
-      "compare": "29% lower than the same period of 2025 (10,369)",
-      "source": "Quezon City Epidemiology and Surveillance Division, via Daily Tribune",
-      "published": "2026-11-07",
-      "url": "https://tribune.net.ph/2026/11/07/qc-records-over-7k-dengue-cases-holds-3-day-activities-to-dengue-clustering-area"
+      "through": "2026-11-19",
+      "compare": "27% lower than the same period of 2025 (10,743)",
+      "source": "DOH, via Daily Tribune",
+      "published": "2026-11-25",
+      "url": "https://tribune.net.ph/2026/11/25/dengue-and-influenza-like-illness-cases-continue-to-rise-in-manila"
     },
     {
       "name": "Sorsogon",
@@ -330,6 +336,18 @@
       "published": "2026-11-17",
       "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
       "note": "DOH Eastern Visayas counts for \"this year\" as of 7 November; no per-province deaths given."
+    },
+    {
+      "name": "Manila",
+      "kind": "city",
+      "map": "Metro Manila",
+      "cases": 5305,
+      "start": "2026-01-01",
+      "through": "2026-11-26",
+      "note": "City of Manila",
+      "source": "Manila Health Department, via DZRH",
+      "published": "2026-11-26",
+      "url": "https://www.dzrh.com.ph/post/manila-records-52-new-dengue-cases-bringing-total-to-5305"
     }
   ]
 }
