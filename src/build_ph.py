@@ -51,7 +51,9 @@ for f in geo["features"]:
 CITY_XY = {"Cebu City": (123.8854, 10.3157), "Lapu-Lapu City": (123.9494, 10.3103),
            "Mandaue City": (123.9223, 10.3236), "Zamboanga City": (122.0790, 6.9214),
            "Quezon City": (121.0437, 14.6760), "Iloilo City": (122.5621, 10.7202),
-           "Tacloban City": (125.0036, 11.2444), "Manila": (120.9842, 14.5995)}
+           "Tacloban City": (125.0036, 11.2444), "Manila": (120.9842, 14.5995),
+           "Cagayan de Oro": (124.6319, 8.4542), "Iligan City": (124.2452, 8.2280),
+           "Bacolod City": (122.9511, 10.6765), "Taguig": (121.0509, 14.5176)}
 for p in cfg["places"]:
     if p["name"] in CITY_XY: p["xy"] = xy(*CITY_XY[p["name"]])
 

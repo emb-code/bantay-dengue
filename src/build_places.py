@@ -101,12 +101,12 @@ def run(cfg, shapes, root, site):
 
     def entry_line(e):
         office, outlet = split_source(e["source"])
-        deaths = "" if e.get("deaths") is None else f" and {e['deaths']:,} deaths"
+        deaths = "" if e.get("deaths") is None else f" and {e['deaths']:,} death{'' if e['deaths'] == 1 else 's'}"
         via = f" (reported by {esc(outlet)})" if outlet else ""
         return office, outlet, deaths, via
 
     def dline(e):
-        return "" if e.get("deaths") is None else f" · {e['deaths']:,} deaths"
+        return "" if e.get("deaths") is None else f" · {e['deaths']:,} death{'' if e['deaths'] == 1 else 's'}"
 
     def source_block(e):
         pub = f", published {esc(d(e['published']))}" if e.get("published") and len(e["published"]) == 10 else ""
@@ -245,7 +245,7 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
             what = f"{esc(name)}: white dot" if is_city else f"{esc(name)} in red"
             side = (f'<div class="side-map">{m}<p class="mapnote">{what}. Darker pink: outbreak or calamity declared. '
                     f'Pink: other provinces with a published 2026 count. Beige: none found yet.</p></div>')
-        deaths_txt = "" if p.get("deaths") is None else f", {p['deaths']:,} deaths"
+        deaths_txt = "" if p.get("deaths") is None else f", {p['deaths']:,} death{'' if p['deaths'] == 1 else 's'}"
         title = f"Dengue cases in {name} 2026: {p['cases']:,} as of {d(p['through'], False)} | Bantay Dengue"
         desc = (f"{name} dengue cases 2026: {p['cases']:,}{deaths_txt} from {period(p)}, per {office}. "
                 f"Warning signs in English, Bisaya and Tagalog, and the source for every number.")
@@ -275,7 +275,7 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
         m = svg_map(hl, name)
         side = (f'<div class="side-map">{m}<p class="mapnote">Red: provinces in {esc(name)} with a published 2026 count. '
                 f'Beige: none found yet.</p></div>') if m else ""
-        deaths_txt = "" if r.get("deaths") is None else f", {r['deaths']:,} deaths"
+        deaths_txt = "" if r.get("deaths") is None else f", {r['deaths']:,} death{'' if r['deaths'] == 1 else 's'}"
         title = f"Dengue cases in {name} 2026: {r['cases']:,} as of {d(r['through'], False)} | Bantay Dengue"
         desc = (f"{name} dengue cases 2026: {r['cases']:,}{deaths_txt} from {period(r)}, per {office}. "
                 f"Province and city counts, warning signs and sources.")

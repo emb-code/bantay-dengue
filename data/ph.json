@@ -74,6 +74,27 @@
       "published": "2026-12-10",
       "url": "https://digicastnegros.com/nir-dengue-cases-climb-22-7-death-toll-reaches-51/",
       "deaths": 51
+    },
+    {
+      "name": "Northern Mindanao",
+      "cases": 10157,
+      "deaths": 49,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "compare": "lower than the 12,378 infections recorded last year (DOH-10)",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Cordillera (CAR)",
+      "cases": 11941,
+      "start": "2026-01-04",
+      "through": "2026-11-07",
+      "compare": "53% more than the same period of 2025 (7,786)",
+      "source": "DOH-CAR, via GuruPress Cordillera",
+      "published": "2026-11-21",
+      "url": "https://www.gurupress-cordillera.com/post/dengue-tops-4-rising-diseases-in-cordillera-kalinga-records-237-surge"
     }
   ],
   "places": [
@@ -247,14 +268,14 @@
       "name": "Iloilo City",
       "kind": "city",
       "map": "Iloilo",
-      "cases": 785,
-      "deaths": 8,
-      "start": "2026-01-01",
-      "through": "2026-10-31",
-      "compare": "37.7% more than the same 10-month period of 2025",
-      "source": "Iloilo City Health Office, via Daily Tribune",
-      "published": "2026-11-15",
-      "url": "https://tribune.net.ph/2026/11/14/iloilo-city-intensifies-anti-dengue-drive"
+      "cases": 1200,
+      "deaths": 10,
+      "start": "2026-01-04",
+      "through": "2026-12-05",
+      "compare": "102.4% more than the same period of 2025",
+      "source": "Iloilo City Epidemiology and Surveillance Unit, via The Chronicle",
+      "published": "2026-12-10",
+      "url": "https://thechronicle.com.ph/city-health-office-calls-for-stronger-4-oclock-habit-to-combat-dengue/"
     },
     {
       "name": "Aklan",
@@ -283,14 +304,14 @@
     {
       "name": "Negros Occidental",
       "kind": "province",
-      "cases": 2889,
-      "deaths": 11,
+      "cases": 5771,
+      "deaths": 31,
       "start": "2026-01-04",
-      "through": "2026-09-15",
-      "compare": "38.22% fewer than the same period of 2025",
-      "source": "Negros Occidental Provincial Health Office, via Manila Times",
-      "published": "2026-09-19",
-      "url": "https://www.manilatimes.net/2026/09/19/regions/negros-occidental-reports-nearly-3k-dengue-cases/2428247"
+      "through": "2026-11-21",
+      "compare": "9.03% more than the same period of 2025 (5,293)",
+      "source": "Negros Occidental PESU, via Panay News",
+      "published": "2026-11-29",
+      "url": "https://www.panaynews.net/negocc-dengue-cases-rise-to-5771-death-toll-stays-at-31/"
     },
     {
       "name": "Leyte",
@@ -348,6 +369,119 @@
       "source": "Manila Health Department, via DZRH",
       "published": "2026-11-26",
       "url": "https://www.dzrh.com.ph/post/manila-records-52-new-dengue-cases-bringing-total-to-5305"
+    },
+    {
+      "name": "Bukidnon",
+      "kind": "province",
+      "cases": 2695,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Lanao del Norte",
+      "kind": "province",
+      "deaths": 15,
+      "cases": 2071,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Misamis Occidental",
+      "kind": "province",
+      "cases": 1065,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Camiguin",
+      "kind": "province",
+      "cases": 173,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Cagayan de Oro",
+      "kind": "city",
+      "map": "Misamis Oriental",
+      "cases": 1238,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Iligan City",
+      "kind": "city",
+      "map": "Lanao del Norte",
+      "cases": 852,
+      "start": "2026-01-01",
+      "through": "2026-12-05",
+      "source": "DOH-10, via Daily Tribune",
+      "published": "2026-12-11",
+      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+    },
+    {
+      "name": "Bacolod City",
+      "kind": "city",
+      "map": "Negros Occidental",
+      "cases": 1393,
+      "deaths": 8,
+      "start": "2026-01-01",
+      "through": "2026-11-21",
+      "compare": "41.3% more than the same period of 2025 (986 cases, 7 deaths)",
+      "source": "Bacolod City Health Office, via Digicast Negros",
+      "published": "2026-11-26",
+      "url": "https://digicastnegros.com/bacolod-records-2-more-dengue-deaths-bringing-total-to-8/"
+    },
+    {
+      "name": "Taguig",
+      "kind": "city",
+      "map": "Metro Manila",
+      "cases": 2109,
+      "deaths": 1,
+      "start": "2026-01-01",
+      "through": "2026-10-10",
+      "compare": "23% lower than the same period of 2025 (2,732)",
+      "source": "Taguig City Epidemiology and Disease Surveillance Unit, via BRABO News",
+      "published": "2026-10-27",
+      "url": "https://brabonewsph.com/2026/10/27/news/taguig-reports-23-drop-in-dengue-cases-urges-continued-vigilance/"
+    },
+    {
+      "name": "Kalinga",
+      "kind": "province",
+      "cases": 1869,
+      "deaths": 5,
+      "start": "2026-01-04",
+      "through": "2026-10-10",
+      "compare": "237% more than the same period of 2025 (553)",
+      "source": "Kalinga Provincial Health Office, via GuruPress Cordillera",
+      "published": "2026-11-21",
+      "url": "https://www.gurupress-cordillera.com/post/dengue-tops-4-rising-diseases-in-cordillera-kalinga-records-237-surge"
+    },
+    {
+      "name": "Iloilo",
+      "kind": "province",
+      "cases": 4215,
+      "deaths": 21,
+      "start": "2026-01-04",
+      "through": "2026-10-10",
+      "compare": "16% lower than the same period of 2025 (5,010)",
+      "source": "Iloilo Provincial Health Office, via Panay News",
+      "published": "2026-10-16",
+      "url": "https://www.panaynews.net/dengue-deaths-rise-in-iloilo-despite-16-drop-in-cases/"
     }
   ]
 }
