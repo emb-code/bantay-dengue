@@ -1,14 +1,14 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "national": {
-    "cases": 254090,
-    "through": "2026-11-07",
+    "cases": 286834,
+    "through": "2026-11-28",
     "start": "2026-01-04",
-    "compare": "9% lower than the same period of 2025 (280,643)",
-    "source": "DOH via PNA, compiled by UniteDengue",
-    "published": "2026-11-20",
-    "url": "https://unitedengue.org/regionaldengue.html"
+    "compare": "about 1% lower than the same period of 2025 (290,974)",
+    "source": "DOH surveillance report, via Manila Bulletin",
+    "published": "2026-12-11",
+    "url": "https://mb.com.ph/2026/12/11/dengue-cases-up-by-10-35-areas-breach-epidemic-thresholds-doh"
   },
   "flagged": {
     "date": "2026-10-07",
