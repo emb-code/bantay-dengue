@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-14",
   "national": {
     "cases": 286834,
     "through": "2026-11-28",
@@ -135,13 +135,15 @@
       "name": "Lapu-Lapu City",
       "kind": "city",
       "map": "Cebu",
-      "cases": 1968,
-      "deaths": 8,
-      "start": "2026-01-04",
-      "through": "2026-11-14",
-      "source": "DOH-7, via Manila Times",
-      "published": "2026-11-25",
-      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+      "cases": 2507,
+      "deaths": 17,
+      "start": "2026-01",
+      "through": "2026-11",
+      "note": "The source says only \"from January to November\"; no exact start or end day was given. Published Nov 28, so the count runs to late November.",
+      "compare": "more than three times the 692 cases recorded in 2025 (up 262.68%)",
+      "source": "Lapu-Lapu City Health Office, via The Freeman",
+      "published": "2026-11-28",
+      "url": "https://www.philstar.com/the-freeman/cebu-news/2026/11/28/2573248/lapu-lapu-dengue-cases-surge-263"
     },
     {
       "name": "Mandaue City",

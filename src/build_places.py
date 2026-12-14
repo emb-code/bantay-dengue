@@ -15,6 +15,9 @@ def slug(s):
 
 
 def d(s, year=True):
+    if re.fullmatch(r"\d{4}-\d{2}", s or ""):  # month-only date: the source gave no day
+        x = datetime.date.fromisoformat(s + "-01")
+        return x.strftime("%B %Y" if year else "%B")
     try:
         x = datetime.date.fromisoformat(s)
     except Exception:

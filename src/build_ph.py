@@ -67,6 +67,7 @@ payload = {"H": H, "shapes": shapes, "places": cfg["places"], "regions": cfg["re
 
 def fmt_date(s):
     import datetime
+    if len(s) == 7: return datetime.date.fromisoformat(s + "-01").strftime("%B %Y")  # month only: source gave no day
     try: d = datetime.date.fromisoformat(s); return d.strftime("%b %-d, %Y")
     except Exception: return s
 
