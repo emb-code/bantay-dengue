@@ -54,5 +54,15 @@
       "source": "BusinessMirror, Dec 3 2026",
       "url": "https://businessmirror.com.ph/2026/12/03/bohol-freezes-prices-amid-crisis-triple-threat/"
     }
-  ]
+  ],
+  "hospital_census": {
+    "date": "2026-12-14",
+    "dengue_patients": 173,
+    "hospitals": 10,
+    "bed_occupancy": "140%",
+    "busiest": "FDMH in Inabanga: 43 dengue patients, beds at 316%",
+    "note": "Patients in hospital that day, not new cases; covers only the 10 Capitol-run provincial and district hospitals.",
+    "source": "Bohol Provincial Health Office, Provincial Hospitals Daily Census (Facebook)",
+    "image": "bohol-pho-hospital-census-2026-12-14.jpg"
+  }
 }

@@ -44,6 +44,7 @@ h2{font-size:24px;margin-bottom:12px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
 .figs b{display:block;font:700 24px/1.1 Literata,Georgia,serif;white-space:nowrap}
 .figs span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.figs .hosp{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:10px}
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 28px;margin-top:10px;align-items:start}
 .mapbox{position:relative;background:radial-gradient(120% 90% at 30% 20%,#d3ecfa,#9fd0f0);border-radius:14px;padding:4px}
 .mapbox svg{display:block;width:100%;height:auto}
@@ -129,7 +130,7 @@ a{color:var(--blue)}
       <div class="bars" id="bars" aria-label="Province cases per month"></div>
       <div class="ticks" id="ticks2"></div>
       <p class="small" style="margin:6px 0 0">* December is a projection; the month is only days old.</p>
-      <div class="figs"><div><b>7,361</b><span>cases Jan 1 – Nov 28, PHO-PESU</span></div><div><b>+207%</b><span>vs same period of 2025</span></div><div><b>54</b><span>deaths, Jan 1 – Nov 28</span></div><div><b>Aug 25</b><span>province-wide outbreak declared (EO 40)</span></div></div>
+      <div class="figs"><div><b>7,361</b><span>cases Jan 1 – Nov 28, PHO-PESU</span></div><div><b>+207%</b><span>vs same period of 2025</span></div><div><b>54</b><span>deaths, Jan 1 – Nov 28</span></div><div><b>Aug 25</b><span>province-wide outbreak declared (EO 40)</span></div><div class="hosp"><b>173</b><span>dengue patients in the 10 Capitol-run hospitals on Dec 14; beds at 140% overall. FDMH in Inabanga: 43 dengue patients, beds at 316%. Patients in hospital that day, not new cases; covers only the 10 Capitol-run provincial and district hospitals. Source: <a href="bohol-pho-hospital-census-2026-12-14.jpg" rel="noopener">Bohol Provincial Health Office, Provincial Hospitals Daily Census (Facebook)</a></span></div></div>
       <p class="small" style="margin:10px 0 0">Share the animation: <a href="bohol-dengue-2026.mp4" download>video (MP4)</a> · <a href="bohol-dengue-2026.gif" download>GIF</a></p>
       <h3>Most cases, <b id="rlabel">January</b></h3>
       <div class="rank" id="rank"></div>

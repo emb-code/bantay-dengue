@@ -84,6 +84,12 @@ assert all(s["n"] in POP for s in shapes), [s["n"] for s in shapes if s["n"] not
 out = {"H": H, "shapes": shapes, "cases": data, "month": MONTH}
 import html as H_
 figs = "".join(f'<div><b>{H_.escape(f["value"])}</b><span>{H_.escape(f["label"])}</span></div>' for f in cfg["headline"])
+hc = cfg.get("hospital_census")
+if hc:  # same-day inpatient count from the PHO, shown apart from the cumulative totals
+    hday = datetime.date.fromisoformat(hc["date"]).strftime("%b %-d")
+    figs += (f'<div class="hosp"><b>{hc["dengue_patients"]:,}</b><span>dengue patients in the {hc["hospitals"]} Capitol-run hospitals on {hday}; '
+             f'beds at {H_.escape(hc["bed_occupancy"])} overall. {H_.escape(hc["busiest"])}. {H_.escape(hc["note"])} '
+             f'Source: <a href="{H_.escape(hc["image"])}" rel="noopener">{H_.escape(hc["source"])}</a></span></div>')
 last = cfg["reports"][-1]
 through = datetime.date.fromisoformat(last["through"]).strftime("%b %-d, %Y")
 bdesc = H_.escape(f"Bohol reported {last['cases']:,} dengue cases through {through}. "
