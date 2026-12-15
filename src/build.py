@@ -94,6 +94,6 @@ last = cfg["reports"][-1]
 through = datetime.date.fromisoformat(last["through"]).strftime("%b %-d, %Y")
 bdesc = H_.escape(f"Bohol reported {last['cases']:,} dengue cases through {through}. "
                  "Explore the published totals and estimated monthly figures by town and in Tagbilaran City.")
-tpl = open(TPL).read().replace("__FIGS__", figs).replace("__BDESC__", bdesc).replace("__SITE__", SITE)
+tpl = open(TPL).read().replace("__FIGS__", figs).replace("__BDESC__", bdesc).replace("__SITE__", SITE).replace("__CARDV__", "%s%s" % (last["through"].replace("-", ""), last["cases"]))
 open(OUT, "w").write(tpl.replace("__DATA__", json.dumps(out, separators=(",", ":"))))
 print("H", H, "bytes", len(json.dumps(out)))

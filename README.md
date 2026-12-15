@@ -12,6 +12,10 @@ Static site on Cloudflare Workers (project `bantay-dengue`, Workers Builds from 
 
 Facebook: https://www.facebook.com/bantaydengue/ (Messenger: https://m.me/bantaydengue), linked from both pages. Page images: `python3 src/make_fb.py` writes brand/fb-profile.png and brand/fb-cover.png (cover uses the current map colours).
 
+Share cards: `./build.sh` also renders a 1200x630 card for every page (src/make_cards.py, needs playwright): `public/card.png` for the home page, `public/<slug>/card.png` for each province, city, region and Bohol, with that place's figure, dates, deaths, 2025 comparison, source and map. Each page's og:image points at its own card (with `?v=<through><cases>` so Facebook refetches when the figure changes). Place pages also have a share box (card preview, native share/share image, Facebook, Messenger, Viber, save image, copy text in English, Bisaya or Tagalog, following the page's language buttons), and the home page share sheet links to the place's own page.
+
+Facebook post drafts: after ./build.sh, `python3 src/make_post.py` compares data with HEAD and, if any figure changed, writes `social/posts/<as_of>.md`: a ready-to-paste post in English, Bisaya and Tagalog, the card image URLs to attach, and the sources. Commit it with the data.
+
 Shareable animations (logo + bantaydengue.com on every frame): `./build.sh` also renders the national map to `public/bantay-dengue-ph-2026.mp4/.gif` (src/card_ph.html, src/make_ph_video.py; needs playwright + ffmpeg). The Bohol one is `python3 src/make_video.py`.
 
 Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (needs playwright + Pillow) to regenerate favicon.ico/.svg, apple-touch-icon, icon-192/512, site.webmanifest and og.png in `public/`.
@@ -25,4 +29,4 @@ Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (need
 1. Add the newer figure to the right file (date it covers, cases, deaths, source name, URL).
    For Bohol: add to `reports`, refit `month_totals` so cumulative sums match each report date
    (prorate partial months by day; project the current month from the latest weekly pace), update `headline`.
-2. Set `as_of` in data/ph.json to today. Run ./build.sh, and if data/bohol.json changed also run `python3 src/make_video.py` (needs playwright + ffmpeg) to refresh the shareable MP4/GIF. Commit and push; Cloudflare deploys.
+2. Set `as_of` in data/ph.json to today. Run ./build.sh, then `python3 src/make_post.py` for the Facebook draft, and if data/bohol.json changed also run `python3 src/make_video.py` (needs playwright + ffmpeg) to refresh the shareable MP4/GIF. Commit and push; Cloudflare deploys.

@@ -16,7 +16,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#c8102e">
-<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:image" content="__SITE__/card.png?v=__CARDV__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">__JSONLD__</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -443,7 +445,12 @@ function shareText() {
   const where = s.t === "nat" ? "the Philippines" : ti.name;
   return ti.n != null ? `Dengue in ${where}: ${fmt(ti.n)} cases, ${day(p.start)} to ${day(p.through)}, 2026. Map, warning signs and when to see a doctor:` : `Dengue in ${where}: map, warning signs and when to see a doctor:`;
 }
-function shareUrl() { const hs = current.t === "nat" ? "" : "#" + slug(current.n); return SITE + "/" + hs; }
+function shareUrl() {
+  if (current.t === "nat") return SITE + "/";
+  if (low(current.n) === "bohol") return SITE + "/bohol/";
+  const p = current.t === "region" ? regionBy.get(low(current.n)) : placeBy.get(low(current.n));
+  return p && p.cases && (current.t === "region" || p.through) ? SITE + "/" + slug(current.n) + "/" : SITE + "/#" + slug(current.n);
+}
 // the animated map to pass on: Bohol's town-by-town GIF when looking at Bohol, else the national one
 function gifFor(sel) {
   const prov = sel.t === "prov" ? sel.n : sel.t === "city" ? ((placeBy.get(low(sel.n)) || {}).map || "") : "";

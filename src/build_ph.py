@@ -103,7 +103,7 @@ jsonld = [
 tpl = open(P("src", "template_ph.html")).read()
 out = (tpl.replace("__DATA__", json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
           .replace("__ROWS__", rows_html).replace("__REGROWS__", reg_html)
-          .replace("__DESC__", esc(desc)).replace("__SITE__", SITE)
+          .replace("__DESC__", esc(desc)).replace("__CARDV__", build_places.card_ver(nat)).replace("__SITE__", SITE)
           .replace("__ASOF__", esc(fmt_date(cfg["as_of"]))).replace("__ASOFS__", esc(fmt_date(cfg["as_of"]).rsplit(",", 1)[0]))
           .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATPERIOD__", esc(national_period))
           .replace("__NATCOMPARE__", esc(nat["compare"]))
@@ -120,3 +120,6 @@ open(P("public", "sitemap.xml"), "w").write(
     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{cfg['as_of']}</lastmod></url>\n" for u in ["/bohol/"] + place_urls)
     + "</urlset>\n")
 print("place pages:", len(place_urls), " ".join(place_urls))
+# card specs for src/make_cards.py (share images); not published
+os.makedirs(P(".build"), exist_ok=True)
+json.dump(build_places.CARDS, open(P(".build", "cards.json"), "w"), ensure_ascii=False)

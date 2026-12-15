@@ -42,6 +42,62 @@ def page_url(name):
     return "/bohol/" if name == "Bohol" else f"/{slug(name)}/"
 
 
+def card_ver(e):
+    """Changes whenever the figure changes, so Facebook fetches the new card instead of its cached one."""
+    return f"{e.get('through', '')}-{e.get('cases', '')}".replace("-", "")
+
+
+def share_texts(name, e, url):
+    """Ready-to-paste share text in English, Bisaya and Tagalog. Only the published figure, dates and office."""
+    office = split_source(e["source"])[0]
+    s, t = d(e["start"], False), d(e["through"])
+    n, dd = e["cases"], e.get("deaths")
+    en_d = "" if dd is None else f" and {dd:,} death{'' if dd == 1 else 's'}"
+    ceb_d = "" if dd is None else f" ug {dd:,} ang namatay"
+    tl_d = "" if dd is None else f" at {dd:,} ang namatay"
+    return {
+        "en": f"Dengue in {name}: {n:,} cases{en_d} from {s} to {t}, per {the(office)}. Latest count and warning signs: {url}",
+        "ceb": f"Dengue sa {name}: {n:,} ka kaso{ceb_d} gikan {s} hangtod {t}, sumala sa {office}. Tan-awa ang pinakabag-ong ihap ug mga timailhan: {url}",
+        "tl": f"Dengue sa {name}: {n:,} kaso{tl_d} mula {s} hanggang {t}, ayon sa {office}. Tingnan ang pinakabagong bilang at mga babalang senyales: {url}",
+    }
+
+
+CARDS = []  # filled by run(); src/make_cards.py renders each into public/<slug>/card.png
+
+
+def card_spec(name, e, where_label, map_svg, page):
+    office = split_source(e["source"])[0]
+    return {"slug": page.strip("/"), "name": name, "where": where_label, "cases": e["cases"], "deaths": e.get("deaths"),
+            "period": period(e), "compare": e.get("compare") or "", "office": office,
+            "url": "bantaydengue.com" + page.rstrip("/"), "map": map_svg}
+
+
+def share_bar(name, e, page, site):
+    texts = share_texts(name, e, site + page)
+    card = page + "card.png"
+    file = f"bantay-dengue-{slug(name)}-2026.png"
+    return (f'<div class="pshare"><h2>Share {esc(name)}\'s count</h2>'
+            f'<img class="pcard" src="{card}" width="1200" height="630" loading="lazy" alt="Share card: {esc(name)}, {e["cases"]:,} dengue cases, {esc(period(e))}">'
+            f'<p class="small" id="shTxt">{esc(texts["en"])}</p>'
+            f'<div class="shbtns" id="shBtns"><button type="button" id="shI" class="pri" hidden disabled>Preparing image…</button>'
+            f'<button type="button" id="shL" hidden>Share link</button>'
+            f'<a id="shFb" target="_blank" rel="noopener">Facebook</a><a id="shMs">Messenger</a><a id="shVb">Viber</a>'
+            f'<a href="{card}" download="{file}">Save image</a><button type="button" id="cpy">Copy text</button></div></div>'
+            "<script>{const T=" + json.dumps(texts, ensure_ascii=False) + f",U={json.dumps(site + page)},C={json.dumps(card)},F={json.dumps(file)};"
+            "const $=i=>document.getElementById(i),e=encodeURIComponent;let file=null;"
+            "function txt(){const b=document.querySelector('.lang [aria-pressed=\"true\"]');return T[b?b.dataset.l:'en']||T.en}"
+            "function set(){const t=txt();$('shTxt').textContent=t;$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+e(U);"
+            "$('shMs').href='fb-messenger://share?link='+e(U);$('shVb').href='viber://forward?text='+e(t)}"
+            "set();addEventListener('DOMContentLoaded',set);document.addEventListener('click',ev=>{if(ev.target.closest('.lang'))setTimeout(set,0)});"
+            "$('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());$('cpy').textContent='Copied'}catch(_){$('cpy').textContent='Select the text above'}});"
+            "if(navigator.share){const l=$('shL');l.hidden=false;l.addEventListener('click',async()=>{try{await navigator.share({title:document.title,text:txt().replace(U,'').trim(),url:U})}catch(_){}})}"
+            # fetch the card up front so the share call stays inside the tap (phones refuse a share that starts long after it)
+            "try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]})){const b=$('shI');b.hidden=false;"
+            "fetch(C).then(r=>r.blob()).then(x=>{file=new File([x],F,{type:'image/png'});b.disabled=false;b.textContent='Share image'}).catch(()=>b.remove());"
+            "b.addEventListener('click',async()=>{if(!file)return;try{await navigator.share({files:[file],text:txt()})}catch(err){if(!err||err.name!=='AbortError'){try{await navigator.share({files:[file]})}catch(_){}}}})}}catch(_){}"
+            "}</script>")
+
+
 def run(cfg, shapes, root, site):
     places = [p for p in cfg["places"] if p.get("cases") and p.get("through")]
     regions = [r for r in cfg["regions"] if r.get("cases")]
@@ -123,7 +179,7 @@ def run(cfg, shapes, root, site):
                 f'<h2 style="margin-top:20px">Regions</h2><ul class="plist">{rl}</ul>'
                 f'<p class="small"><a href="/">All of the Philippines: map and every published count</a></p></section>')
 
-    def write(name, title, desc, h1, kicker, body, crumbs, temporal, citation, area, side=""):
+    def write(name, title, desc, h1, kicker, body, crumbs, temporal, citation, area, side="", ver=""):
         url = site + page_url(name)
         ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": h1,
                "description": desc, "url": url, "dateModified": as_of, "temporalCoverage": temporal,
@@ -148,7 +204,10 @@ def run(cfg, shapes, root, site):
 <meta property="og:site_name" content="Bantay Dengue">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}/og.png">
+<meta property="og:image" content="{site}{page_url(name)}card.png?v={ver}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(desc)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -176,6 +235,11 @@ h1.ph{{font-size:clamp(28px,7vw,40px);margin:14px 0 0}}
 .ctx table{{margin-top:8px}}
 ul.plist{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}}
 ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px}}
+.pshare{{margin-top:16px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--soft)}}
+.pshare h2{{font-size:19px;margin:0 0 6px}}.pshare .small{{overflow-wrap:anywhere;margin:0 0 10px}}
+.pshare .shbtns a,.pshare .shbtns button{{background:var(--bg)}}.pshare .shbtns .pri{{background:var(--red);color:#fff}}
+.pshare [hidden]{{display:none}}
+.pcard{{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);margin:4px 0 10px}}
 .cta{{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin-top:14px}}
 </style>
 </head>
@@ -202,6 +266,19 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w").write(doc)
         return page_url(name)
+
+    CARDS.clear()
+    bo = next((p for p in places if p["name"] == "Bohol"), None)
+    if bo:
+        CARDS.append(card_spec("Bohol", bo, f"Province in {region_of.get('Bohol', 'Central Visayas')}", svg_map({"Bohol"}, region_of.get("Bohol")), "/bohol/"))
+    counted = {p.get("map") or p["name"] for p in places if p["kind"] == "province"} | {"Bohol"}
+    allx0 = min(s["b"][0] for s in shapes); ally0 = min(s["b"][1] for s in shapes)
+    allx1 = max(s["b"][2] for s in shapes); ally1 = max(s["b"][3] for s in shapes)
+    natmap = (f'<svg class="pmap" viewBox="{allx0 - 10:.0f} {ally0 - 10:.0f} {allx1 - allx0 + 20:.0f} {ally1 - ally0 + 20:.0f}">'
+              '<g stroke="#fff" stroke-width="1.2" stroke-linejoin="round">'
+              + "".join(f'<path d="{s["d"]}" fill="{"#c8102e" if s["n"] in status_of and status_of[s["n"]].get("status") == "outbreak" else "var(--k1)" if s["n"] in counted else "var(--k0)"}"/>' for s in shapes)
+              + "</g></svg>")
+    CARDS.append(card_spec("the Philippines", nat, "Nationwide, DOH", natmap, "/") | {"slug": "", "name": "Philippines"})
 
     urls = []
     for p in places:
@@ -248,13 +325,17 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
             what = f"{esc(name)}: white dot" if is_city else f"{esc(name)} in red"
             side = (f'<div class="side-map">{m}<p class="mapnote">{what}. Darker pink: outbreak or calamity declared. '
                     f'Pink: other provinces with a published 2026 count. Beige: none found yet.</p></div>')
+        pu = page_url(name)
+        CARDS.append(card_spec(name, p, ("City" if p.get("kind") == "city" else "Province") + (f" in {region}" if region else ""),
+                               svg_map(set() if p.get("kind") == "city" else {name}, region, p.get("xy") if p.get("kind") == "city" else None) if region else "", pu))
+        card += share_bar(name, p, pu, site)
         deaths_txt = "" if p.get("deaths") is None else f", {p['deaths']:,} death{'' if p['deaths'] == 1 else 's'}"
         title = f"Dengue cases in {name} 2026: {p['cases']:,} as of {d(p['through'], False)} | Bantay Dengue"
         desc = (f"{name} dengue cases 2026: {p['cases']:,}{deaths_txt} from {period(p)}, per {office}. "
                 f"Warning signs in English, Bisaya and Tagalog, and the source for every number.")
         crumbs = [("Philippines", "/")] + ([(region, page_url(r["name"]))] if r else []) + [(name, page_url(name))]
         urls.append(write(name, title, desc, f"2026 dengue cases in {where}", "", card + ctx, crumbs,
-                          f"{p['start']}/{p['through']}", [p["url"]], where, side))
+                          f"{p['start']}/{p['through']}", [p["url"]], where, side, card_ver(p)))
 
     for r in regions:
         name = r["name"]
@@ -278,11 +359,13 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
         m = svg_map(hl, name)
         side = (f'<div class="side-map">{m}<p class="mapnote">Red: provinces in {esc(name)} with a published 2026 count. '
                 f'Beige: none found yet.</p></div>') if m else ""
+        CARDS.append(card_spec(name, r, "Region", m, page_url(name)))
+        card += share_bar(name, r, page_url(name), site)
         deaths_txt = "" if r.get("deaths") is None else f", {r['deaths']:,} death{'' if r['deaths'] == 1 else 's'}"
         title = f"Dengue cases in {name} 2026: {r['cases']:,} as of {d(r['through'], False)} | Bantay Dengue"
         desc = (f"{name} dengue cases 2026: {r['cases']:,}{deaths_txt} from {period(r)}, per {office}. "
                 f"Province and city counts, warning signs and sources.")
         cites = [r["url"]] + [p["url"] for p in inside if p.get("url")]
         urls.append(write(name, title, desc, f"2026 dengue cases in {name}", "", card + ctx,
-                          [("Philippines", "/"), (name, page_url(name))], f"{r['start']}/{r['through']}", cites, name, side))
+                          [("Philippines", "/"), (name, page_url(name))], f"{r['start']}/{r['through']}", cites, name, side, card_ver(r)))
     return urls
