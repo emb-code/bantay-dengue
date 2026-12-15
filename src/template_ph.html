@@ -605,7 +605,9 @@ document.querySelector(".lang").addEventListener("click", e => { const b = e.tar
 function fromLocation(w) {
   if (!w || w.country !== "PH") return null;
   const c = low(w.city || "").replace(/^city of /, "");
-  for (const v of [c, c + " city"]) if (placeBy.get(v) && placeBy.get(v).kind === "city") return { t: "city", n: placeBy.get(v).name };
+  // Talisay and Danao are also towns in other provinces: only trust the city match when the region is Cebu's
+  const other = /^(talisay|danao)( city)?$/.test(c) && !/cebu|central visayas/.test(low(w.region || ""));
+  for (const v of [c, c + " city"]) if (!other && placeBy.get(v) && placeBy.get(v).kind === "city") return { t: "city", n: placeBy.get(v).name };
   const t = D.towns[c] || D.towns[c.replace(/ city$/, "")];
   if (t) return { t: "prov", n: t, via: (w.city || "").replace(/^City of /, "") };
   const r = low(w.region || "");

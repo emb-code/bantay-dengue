@@ -23,7 +23,7 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff;font-fam
 .l{flex:1;min-width:0;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:14px;font:700 28px Inter,sans-serif}
 .logo{width:48px;height:48px;flex:none}
-.where{margin-top:26px;font:600 24px Inter,sans-serif;color:#5a6170;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where{flex:none;margin-top:26px;font:600 24px Inter,sans-serif;color:#5a6170;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h1{margin:6px 0 0;font:700 64px/1.05 Literata,Georgia,serif;letter-spacing:-.015em;white-space:nowrap}
 .big{margin-top:10px;font:700 132px/1 Literata,Georgia,serif;color:#c8102e;letter-spacing:-.02em}
 .what{margin-top:8px;font:600 30px Inter,sans-serif}
@@ -35,6 +35,7 @@ h1{margin:6px 0 0;font:700 64px/1.05 Literata,Georgia,serif;letter-spacing:-.015
 .r{position:relative;width:400px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--sea);border-radius:22px;overflow:hidden}
 .r svg{display:block;width:100%;height:100%;max-height:532px}
 .leg{position:absolute;left:14px;right:14px;bottom:12px;font:600 16px/1.35 Inter,sans-serif;color:#3d4350}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.tight .where{margin-top:18px}.tight .big{font-size:112px;margin-top:6px}.tight .what{margin-top:4px}
 .bar{height:18px;background:#c8102e}
 </style>
 <div class=c><div class=l>
@@ -73,7 +74,7 @@ with sync_playwright() as p:
             pg.wait_for_load_state("networkidle", timeout=8000)
         except Exception:
             pass
-        pg.evaluate("document.fonts.ready.then(()=>{const h=document.getElementById('h');let s=64;h.style.fontSize='';while(h.scrollWidth>h.clientWidth&&s>34){s-=2;h.style.fontSize=s+'px'}})")
+        pg.evaluate("document.fonts.ready.then(()=>{const h=document.getElementById('h');let s=64;h.style.fontSize='';while(h.scrollWidth>h.clientWidth&&s>34){s-=2;h.style.fontSize=s+'px'}const l=document.querySelector('.l'),c=document.querySelector('.cmp');if(c&&c.offsetHeight>40)l.classList.add('tight')})")
         out = P("public", c["slug"], "card.png") if c["slug"] else P("public", "card.png")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         pg.screenshot(path=out)
