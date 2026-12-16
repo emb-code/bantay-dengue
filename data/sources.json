@@ -1,0 +1,784 @@
+{
+ "outlets": [
+  {
+   "domain": "unitedengue.org",
+   "name": "PNA",
+   "covers": "National compilation",
+   "articles": [
+    {
+     "url": "https://unitedengue.org/regionaldengue.html",
+     "office": "DOH",
+     "through": "2026-11-07",
+     "places": [
+      "Philippines"
+     ]
+    }
+   ]
+  },
+  {
+   "domain": "pna.gov.ph",
+   "name": "PNA",
+   "covers": "National DOH reports, all regions (government)",
+   "articles": [
+    {
+     "url": "https://www.pna.gov.ph/article/dengue-cases-down-24-13-areas-flagged-for-localized-increases",
+     "office": "DOH",
+     "through": "2026-10-07",
+     "places": [
+      "DOH flagged list"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "manilatimes.net",
+   "name": "Manila Times",
+   "covers": "National, Central Visayas, Zamboanga, Iloilo",
+   "articles": [
+    {
+     "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376",
+     "office": "DOH-7",
+     "through": "2026-11-14",
+     "places": [
+      "Central Visayas",
+      "Cebu City",
+      "Lapu-Lapu City",
+      "Mandaue City"
+     ]
+    },
+    {
+     "url": "https://www.manilatimes.net/2026/10/25/regions/dual-crisis-strikes-zamboanga-city/2453235",
+     "office": "Zamboanga City Health Office",
+     "through": "2026-09-26",
+     "places": [
+      "Zamboanga City"
+     ]
+    },
+    {
+     "url": "https://www.manilatimes.net/2026/09/19/regions/negros-occidental-reports-nearly-3k-dengue-cases/2428247",
+     "office": "Negros Occidental Provincial Health Office",
+     "through": "2026-09-15",
+     "places": [
+      "Negros Occidental"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "tribune.net.ph",
+   "name": "Daily Tribune",
+   "covers": "National, all regions",
+   "articles": [
+    {
+     "url": "https://tribune.net.ph/2026/12/15/dengue-cases-in-eastern-samar-rise-to-1128",
+     "office": "Eastern Samar Provincial Health Office",
+     "through": "2026-12-14",
+     "places": [
+      "Eastern Samar"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/12/14/manila-records-33-new-dengue-cases-total-reaches-5778",
+     "office": "City of Manila",
+     "through": "2026-12-14",
+     "places": [
+      "Manila"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases",
+     "office": "DOH-10",
+     "through": "2026-12-05",
+     "places": [
+      "Northern Mindanao",
+      "Bukidnon",
+      "Lanao del Norte",
+      "Misamis Occidental",
+      "Camiguin",
+      "Cagayan de Oro",
+      "Iligan City"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/12/12/cordillera-dengue-cases-up-57",
+     "office": "DOH (Cordillera)",
+     "through": "2026-11-29",
+     "places": [
+      "Cordillera (CAR)"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/25/dengue-and-influenza-like-illness-cases-continue-to-rise-in-manila",
+     "office": "DOH",
+     "through": "2026-11-19",
+     "places": [
+      "Quezon City"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/24/central-visayas-dengue-deaths-hit-119",
+     "office": "DOH-7",
+     "through": "2026-11-14",
+     "places": [
+      "Cebu"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/17/eastern-visayas-dengue-cases-double-12-dead",
+     "office": "DOH",
+     "through": "2026-11-07",
+     "places": [
+      "Eastern Visayas",
+      "Leyte",
+      "Northern Samar",
+      "Samar",
+      "Tacloban City"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/07/qc-records-over-7k-dengue-cases-holds-3-day-activities-to-dengue-clustering-area",
+     "office": "Quezon City Epidemiology and Surveillance Division",
+     "through": "2026-11-05",
+     "places": [
+      "Quezon City"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/14/iloilo-city-intensifies-anti-dengue-drive",
+     "office": "Iloilo City Health Office",
+     "through": "2026-10-31",
+     "places": [
+      "Iloilo City"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/11/08/dengue-cases-in-sorsogon-rise-to-over-3000",
+     "office": "Sorsogon Provincial Health Office",
+     "through": "2026-10-03",
+     "places": [
+      "Sorsogon"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/09/27/dengue-cases-in-cam-sur-hit-over-1200-18-dead",
+     "office": "Gov. Villafuerte",
+     "through": "2026-09-24",
+     "places": [
+      "Camarines Sur"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/09/18/albay-suffers-alarming-dengue-surge",
+     "office": "Albay PIO",
+     "through": "2026-09-12",
+     "places": [
+      "Albay"
+     ]
+    },
+    {
+     "url": "https://tribune.net.ph/2026/09/23/aurora-dengue-cases-surge-137-to-2172",
+     "office": "Aurora Provincial Health Office",
+     "through": "2026-09-12",
+     "places": [
+      "Aurora"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "sunstar.com.ph",
+   "name": "SunStar",
+   "covers": "Cebu, Davao, Zamboanga, Baguio, Tacloban",
+   "articles": [
+    {
+     "url": "https://www.sunstar.com.ph/cebu/weekly-dengue-cases-fall-but-deaths-reach-63",
+     "office": "Cebu Provincial Epidemiology and Surveillance Unit",
+     "through": "2026-11-28",
+     "places": [
+      "Cebu"
+     ]
+    },
+    {
+     "url": "https://www.sunstar.com.ph/cebu/dengue-deaths-surge",
+     "office": "Cebu Provincial Health Office",
+     "through": "2026-11-20",
+     "places": [
+      "Talisay City",
+      "Toledo City",
+      "Danao City"
+     ]
+    },
+    {
+     "url": "https://www.sunstar.com.ph/davao/doh-davao-logs-slight-dengue-cases-drop-public-urged-not-to-be-complacent",
+     "office": "DOH-Davao",
+     "through": "2026-09-05",
+     "places": [
+      "Davao Region"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "newsinfo.inquirer.net",
+   "name": "Inquirer",
+   "covers": "National, all provinces",
+   "articles": [
+    {
+     "url": "https://newsinfo.inquirer.net/2357011/dengue-cases-in-agusan-del-sur-reach-nearly-4800-since-january",
+     "office": "Agusan del Sur Provincial Health Office",
+     "through": "2026-12-09",
+     "places": [
+      "Agusan del Sur"
+     ]
+    },
+    {
+     "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount",
+     "office": "Eastern Samar PHO",
+     "through": "2026-11-27",
+     "places": [
+      "Eastern Samar",
+      "Ilocos Norte"
+     ]
+    },
+    {
+     "url": "https://newsinfo.inquirer.net/2349381/bohol-records-4-more-dengue-deaths-governor-urges-action",
+     "office": "Inquirer, Nov 30 2026",
+     "through": "2026-11-21",
+     "places": [
+      "Bohol"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "gmanetwork.com",
+   "name": "GMA Regional TV",
+   "covers": "GMA Regional TV, all regions",
+   "articles": [
+    {
+     "url": "https://www.gmanetwork.com/regionaltv/news/115192/dengue-cases-in-zamboanga-city-surpass-1600/story/",
+     "office": "Zamboanga City Health Office",
+     "through": "2026-08-08",
+     "places": [
+      "Zamboanga City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "cdo.bomboradyo.com",
+   "name": "Bombo Radyo CDO",
+   "covers": "Misamis Oriental, Cagayan de Oro",
+   "articles": [
+    {
+     "url": "https://cdo.bomboradyo.com/mga-kaso-sa-dengue-sa-misamis-oriental-miabot-na-sa-2268/",
+     "office": "Misamis Oriental Provincial Health Office",
+     "through": "2026-12-01",
+     "places": [
+      "Misamis Oriental"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "thechronicle.com.ph",
+   "name": "The Chronicle",
+   "covers": "Negros, Central Visayas, Calabarzon, Eastern Samar",
+   "articles": [
+    {
+     "url": "https://thechronicle.com.ph/city-health-office-calls-for-stronger-4-oclock-habit-to-combat-dengue/",
+     "office": "Iloilo City Epidemiology and Surveillance Unit",
+     "through": "2026-12-05",
+     "places": [
+      "Iloilo City"
+     ]
+    },
+    {
+     "url": "https://thechronicle.com.ph/eastern-samar-moves-to-form-task-force-as-dengue-cases-rise/",
+     "office": "Eastern Samar PHO",
+     "through": "2026-12-02",
+     "places": [
+      "Eastern Samar"
+     ]
+    },
+    {
+     "url": "https://thechronicle.com.ph/authorities-ramp-up-preventive-measures-as-dengue-hfmd-cases-surge/",
+     "office": "DOH-NIR",
+     "through": "2026-11-14",
+     "places": [
+      "Negros Island Region"
+     ]
+    },
+    {
+     "url": "https://thechronicle.com.ph/doh-7-intensifies-dengue-monitoring-cleanup-campaigns/",
+     "office": "DOH-7",
+     "through": "2026-11-14",
+     "places": [
+      "Tagbilaran City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "panaynews.net",
+   "name": "Panay News",
+   "covers": "Panay, Antique, Aklan, Negros Occidental, Bacolod",
+   "articles": [
+    {
+     "url": "https://www.panaynews.net/negocc-dengue-cases-rise-to-5771-death-toll-stays-at-31/",
+     "office": "Negros Occidental PESU",
+     "through": "2026-11-21",
+     "places": [
+      "Negros Occidental"
+     ]
+    },
+    {
+     "url": "https://www.panaynews.net/aklan-dengue-cases-nearly-double-seven-children-teens-die/",
+     "office": "Aklan Provincial Health Office",
+     "through": "2026-11-07",
+     "places": [
+      "Aklan"
+     ]
+    },
+    {
+     "url": "https://www.panaynews.net/dengue-deaths-rise-in-iloilo-despite-16-drop-in-cases/",
+     "office": "Iloilo Provincial Health Office",
+     "through": "2026-10-10",
+     "places": [
+      "Iloilo"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "dailyguardian.com.ph",
+   "name": "Daily Guardian",
+   "covers": "Iloilo, Capiz, Panay",
+   "articles": [
+    {
+     "url": "https://www.dailyguardian.com.ph/blog/dengue-kills-5-in-capiz-cases-reach-1051",
+     "office": "Capiz Provincial Health Office",
+     "through": "2026-10-03",
+     "places": [
+      "Capiz"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "digicastnegros.com",
+   "name": "Digicast Negros",
+   "covers": "Negros Occidental, Bacolod, Negros Island Region",
+   "articles": [
+    {
+     "url": "https://digicastnegros.com/nir-dengue-cases-climb-22-7-death-toll-reaches-51/",
+     "office": "DOH-NIR",
+     "through": "2026-12-05",
+     "places": [
+      "Negros Island Region"
+     ]
+    },
+    {
+     "url": "https://digicastnegros.com/napatay-sa-dengue-sa-neg-occ-nagsaka-sa-34/",
+     "office": "Negros Occidental Provincial Health Office",
+     "through": "2026-11-28",
+     "places": [
+      "Negros Occidental",
+      "La Carlota City",
+      "Bago City",
+      "Silay City"
+     ]
+    },
+    {
+     "url": "https://digicastnegros.com/bacolod-records-2-more-dengue-deaths-bringing-total-to-8/",
+     "office": "Bacolod City Health Office",
+     "through": "2026-11-21",
+     "places": [
+      "Bacolod City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "dzrh.com.ph",
+   "name": "DZRH",
+   "covers": "Manila, Albay",
+   "articles": [
+    {
+     "url": "https://www.dzrh.com.ph/post/manila-records-52-new-dengue-cases-bringing-total-to-5305",
+     "office": "Manila Health Department",
+     "through": "2026-11-26",
+     "places": [
+      "Manila"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "gurupress-cordillera.com",
+   "name": "GuruPress Cordillera",
+   "covers": "Cordillera provinces",
+   "articles": [
+    {
+     "url": "https://www.gurupress-cordillera.com/post/dengue-tops-4-rising-diseases-in-cordillera-kalinga-records-237-surge",
+     "office": "DOH-CAR",
+     "through": "2026-11-07",
+     "places": [
+      "Cordillera (CAR)",
+      "Kalinga"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "brabonewsph.com",
+   "name": "BRABO News",
+   "covers": "Taguig, Metro Manila",
+   "articles": [
+    {
+     "url": "https://brabonewsph.com/2026/10/27/news/taguig-reports-23-drop-in-dengue-cases-urges-continued-vigilance/",
+     "office": "Taguig City Epidemiology and Disease Surveillance Unit",
+     "through": "2026-10-10",
+     "places": [
+      "Taguig"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "mb.com.ph",
+   "name": "Manila Bulletin",
+   "covers": "National DOH reports",
+   "articles": [
+    {
+     "url": "https://mb.com.ph/2026/12/11/dengue-cases-up-by-10-35-areas-breach-epidemic-thresholds-doh",
+     "office": "DOH surveillance report",
+     "through": "2026-11-28",
+     "places": [
+      "Philippines"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "iloilo.bomboradyo.com",
+   "name": "Bombo Radyo Iloilo",
+   "covers": "Iloilo province and city",
+   "articles": [
+    {
+     "url": "https://iloilo.bomboradyo.com/mga-barangay-sa-syudad-ginhingyo-nga-magdoble-panikasog-sa-pagpanglimpyo-kasunod-sang-pagsaka-sang-dengue-cases",
+     "office": "Iloilo City Epidemiology and Surveillance Unit",
+     "through": "2026-12-05",
+     "places": [
+      "Iloilo City"
+     ]
+    },
+    {
+     "url": "https://iloilo.bomboradyo.com/carles-kag-estancia-may-pinakadamo-nga-dengue-cases-sa-iloilo/",
+     "office": "Iloilo Provincial Health Office",
+     "through": "2026-12-05",
+     "places": [
+      "Iloilo",
+      "Passi City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "philstar.com",
+   "name": "Philstar / The Freeman",
+   "covers": "National; The Freeman (Cebu), Banat",
+   "articles": [
+    {
+     "url": "https://www.philstar.com/the-freeman/cebu-news/2026/11/28/2573248/lapu-lapu-dengue-cases-surge-263",
+     "office": "Lapu-Lapu City Health Office",
+     "through": "2026-11",
+     "places": [
+      "Lapu-Lapu City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "pia.gov.ph",
+   "name": "PIA",
+   "covers": "All provinces (government)",
+   "articles": [
+    {
+     "url": "https://pia.gov.ph/news/negros-oriental-urged-to-stay-vigilant-amid-rising-dengue-cases/",
+     "office": "Negros Oriental Provincial Health Office",
+     "through": "2026-11-28",
+     "places": [
+      "Negros Oriental",
+      "Canlaon City",
+      "Dumaguete City"
+     ]
+    },
+    {
+     "url": "https://pia.gov.ph/news/romblon-pho-urges-early-consultation-community-action-as-dengue-cases-reach-672/",
+     "office": "Romblon Provincial Health Office",
+     "through": "2026-10-31",
+     "places": [
+      "Romblon"
+     ]
+    },
+    {
+     "url": "https://pia.gov.ph/news/luzon/car/baguio-intensifies-dengue-prevention-and-control-program",
+     "office": "DOH-Cordillera",
+     "through": "2026-10-03",
+     "places": [
+      "Baguio City"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "negrosnowdaily.com",
+   "name": "Negros Now Daily",
+   "covers": "Negros Occidental, Bacolod, Negros Oriental",
+   "articles": [
+    {
+     "url": "https://negrosnowdaily.com/38-dengue-deaths-logged-in-negocc/",
+     "office": "Negros Occidental Provincial Health Office",
+     "through": "2026-12-12",
+     "places": [
+      "Negros Occidental",
+      "La Carlota City",
+      "Bago City",
+      "Silay City",
+      "San Carlos City",
+      "Sagay City",
+      "Talisay City (Negros Occidental)",
+      "Cadiz City",
+      "Kabankalan City"
+     ]
+    }
+   ],
+   "listing": "https://negrosnowdaily.com/health/",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "businessmirror.com.ph",
+   "name": "BusinessMirror",
+   "covers": "National, Bohol",
+   "articles": [
+    {
+     "url": "https://businessmirror.com.ph/2026/12/03/bohol-freezes-prices-amid-crisis-triple-threat/",
+     "office": "BusinessMirror, Dec 3 2026",
+     "through": "2026-11-28",
+     "places": [
+      "Bohol"
+     ]
+    },
+    {
+     "url": "https://businessmirror.com.ph/2026/08/29/bohol-declares-province-wide-dengue-outbreak-cases-breach-epidemic-limit/",
+     "office": "Bohol PHO-PESU",
+     "through": "2026-08-22",
+     "places": [
+      "Bohol"
+     ]
+    }
+   ],
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "romblonnews.net",
+   "name": "Romblon News Network",
+   "covers": "Romblon",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "theboholtimes.com",
+   "name": "The Bohol Times",
+   "covers": "Bohol",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "cebu.bomboradyo.com",
+   "name": "Bombo Radyo Cebu",
+   "covers": "Cebu, Central Visayas",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "palawan-news.com",
+   "name": "Palawan News",
+   "covers": "Palawan, Puerto Princesa",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "palawandailynews.com",
+   "name": "Palawan Daily News",
+   "covers": "Palawan, Puerto Princesa",
+   "articles": [],
+   "added": "2026-12-17"
+  },
+  {
+   "domain": "southcotabato.gov.ph",
+   "name": "South Cotabato provincial government",
+   "covers": "South Cotabato (provincial health office)",
+   "articles": [],
+   "added": "2026-12-17"
+  },
+  {
+   "domain": "remate.ph",
+   "name": "Remate",
+   "covers": "National, Northern Samar (Tagalog)",
+   "articles": [],
+   "added": "2026-12-17"
+  },
+  {
+   "domain": "net25.com",
+   "name": "NET25",
+   "covers": "National DOH reports (Tagalog)",
+   "articles": [],
+   "added": "2026-12-17"
+  },
+  {
+   "domain": "smninewschannel.com",
+   "name": "SMNI News",
+   "covers": "National DOH reports (Tagalog)",
+   "articles": [],
+   "added": "2026-12-17",
+   "note": "Use only to find the DOH or health office report; confirm figures elsewhere"
+  },
+  {
+   "domain": "leytesamardailynews.com",
+   "name": "Leyte Samar Daily News",
+   "covers": "Leyte, Samar, Ormoc, Biliran, Southern Leyte",
+   "articles": [],
+   "added": "2026-12-17"
+  },
+  {
+   "domain": "piacaraga.com",
+   "name": "PIA Caraga",
+   "covers": "Caraga: Agusan, Butuan, Surigao, Dinagat",
+   "articles": [],
+   "added": "2026-12-17",
+   "note": "Page read failed Dec 17 (redirect loop); search only"
+  },
+  {
+   "domain": "visayandailystar.com",
+   "name": "Visayan Daily Star",
+   "covers": "Negros, Western Visayas",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "mindanews.com",
+   "name": "MindaNews",
+   "covers": "Mindanao",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "edgedavao.net",
+   "name": "Edge Davao",
+   "covers": "Davao Region",
+   "articles": [],
+   "added": "2026-12-17",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "domain": "doh.gov.ph",
+   "name": "Department of Health",
+   "covers": "National, regional offices",
+   "articles": [],
+   "added": "2026-12-17",
+   "note": "news-clippings page refuses automated reads; search only",
+   "last_checked": "2026-12-17"
+  }
+ ],
+ "leads": [
+  {
+   "place": "Oriental Mindoro",
+   "figure": "1,424 cases, 3 deaths as of Oct 13",
+   "url": "https://newsinfo.inquirer.net/2323012/oriental-mindoro-logs-1424-dengue-cases-3-deaths",
+   "not_used": "no start date stated",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Baguio City",
+   "figure": "1,247 cases as of Nov 28",
+   "url": "https://tribune.net.ph/2026/12/12/cordillera-dengue-cases-surge-by-57",
+   "not_used": "no start date stated",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Cagayan de Oro",
+   "figure": "1,241 cases since January, at least 3 deaths (published Dec 9)",
+   "url": "https://newsinfo.inquirer.net/2354787/cagayan-de-oro-logs-1241-dengue-cases-since-january-up-13",
+   "not_used": "no through-date stated",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Calabarzon",
+   "figure": "5,404 confirmed cases (published Sep 30)",
+   "url": "https://thechronicle.com.ph/doh-flags-rise-in-leptospirosis-dengue-cases-in-calabarzon/",
+   "not_used": "no dates stated",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "South Cotabato",
+   "figure": "1,653 cases, 7 deaths, Jan 4 to Jun 6",
+   "url": "https://southcotabato.gov.ph/south-cotabato-flags-21-dengue-hotspots-enforces-emergency-4t-cleanup/",
+   "not_used": "six months old",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Antique",
+   "figure": "249 cases, 1 death, Jan 1 to Jun 24",
+   "url": "https://www.panaynews.net/antique-records-249-dengue-cases-1-death-public-urged-to-observe-4s-strategy/",
+   "not_used": "six months old",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Basilan",
+   "figure": "675 cases since January (published Aug 12)",
+   "url": "https://www.philstar.com/nation/2026/08/12/2548665/basilan-logs-675-dengue-cases",
+   "not_used": "no through-date stated; four months old",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Davao City",
+   "figure": "644 cases, January to May",
+   "url": "https://www.sunstar.com.ph/davao/davao-city-dengue-cases-drop-by-61-in-early-2026",
+   "not_used": "seven months old; two of the 7 deaths were leptospirosis",
+   "found": "2026-12-17"
+  },
+  {
+   "place": "Palawan",
+   "figure": "746 cases, first nine weeks of 2026",
+   "url": "https://palawandailynews.com/provincial-news/palawan-nears-a-malaria-milestone-but-a-stubbornly-urban-dengue-outbreak-claims-the-young/",
+   "not_used": "nine months old",
+   "found": "2026-12-17"
+  }
+ ]
+}

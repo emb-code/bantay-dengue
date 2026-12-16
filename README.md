@@ -22,6 +22,7 @@ Icon and share card: edit `src/icon.svg`, then `python3 src/make_icons.py` (need
 
 ## Data (only figures a health office published; each with a source link)
 - `data/ph.json`: national total, region totals, province/city counts, DOH flagged list, `as_of`, `site_url`
+- `data/sources.json`: every outlet and article ever used, extra outlets to check daily (with `last_checked`), and leads found but not used. `python3 src/track_sources.py` syncs it from the data and prints the outlets to check, oldest first; `--checked <domains>` stamps them. Not published
 - `data/bohol.json`: Bohol PHO-PESU reports and the fitted Jan–Dec monthly totals for the Bohol animation
   (town-by-month splits there are estimates fitted to published totals; the page says so)
 
