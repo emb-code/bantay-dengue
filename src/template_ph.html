@@ -607,6 +607,10 @@ function fromLocation(w) {
   const c = low(w.city || "").replace(/^city of /, "");
   // Talisay and Danao are also towns in other provinces: only trust the city match when the region is Cebu's
   const other = /^(talisay|danao)( city)?$/.test(c) && !/cebu|central visayas/.test(low(w.region || ""));
+  // Talisay and San Carlos are also cities elsewhere (Cebu and Negros Occidental; Pangasinan and Negros Occidental)
+  const reg = low(w.region || ""), tn = placeBy.get("talisay city (negros occidental)");
+  if (tn && /negros/.test(reg) && /^talisay( city)?$/.test(c)) return { t: "city", n: tn.name };
+  if (/^san carlos( city)?$/.test(c) && !/negros/.test(reg)) return /pangasinan|ilocos/.test(reg) ? { t: "prov", n: "Pangasinan" } : null;
   for (const v of [c, c + " city"]) if (!other && placeBy.get(v) && placeBy.get(v).kind === "city") return { t: "city", n: placeBy.get(v).name };
   const t = D.towns[c] || D.towns[c.replace(/ city$/, "")];
   if (t) return { t: "prov", n: t, via: (w.city || "").replace(/^City of /, "") };

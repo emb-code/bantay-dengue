@@ -58,7 +58,11 @@ CITY_XY = {"Cebu City": (123.8854, 10.3157), "Lapu-Lapu City": (123.9494, 10.310
            "Danao City": (124.0272, 10.5208), "Tagbilaran City": (123.8541, 9.6500),
            "La Carlota City": (122.9212, 10.4242), "Bago City": (122.8358, 10.5388),
            "Silay City": (122.9770, 10.8000), "Passi City": (122.6419, 11.1087),
-           "Baguio City": (120.5960, 16.4023)}
+           "Baguio City": (120.5960, 16.4023),
+           "San Carlos City": (123.4186, 10.4929), "Sagay City": (123.4247, 10.8967),
+           "Talisay City (Negros Occidental)": (122.9667, 10.7367), "Cadiz City": (123.3098, 10.9508),
+           "Kabankalan City": (122.8140, 9.9856), "Canlaon City": (123.1970, 10.3870),
+           "Dumaguete City": (123.3054, 9.3068)}
 for p in cfg["places"]:
     if p["name"] in CITY_XY: p["xy"] = xy(*CITY_XY[p["name"]])
 

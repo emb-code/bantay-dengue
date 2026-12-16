@@ -286,7 +286,7 @@ ul.plist a{{display:inline-flex;align-items:center;min-height:40px;padding:0 14p
             continue
         name, region = p["name"], geo_region(p)
         office, outlet, deaths, via = entry_line(p)
-        where = f"{name}, {p['map']}" if p.get("kind") == "city" and p.get("map") and p["map"] != "Metro Manila" else name
+        where = f"{name}, {p['map']}" if p.get("kind") == "city" and p.get("map") and p["map"] != "Metro Manila" and p["map"] not in name else name
         lead = (f"According to {esc(the(office))}{via}, {esc(name)} recorded <b>{p['cases']:,} dengue cases</b>{deaths} "
                 f"from {esc(period(p, ' to '))}.")
         if p.get("compare"):

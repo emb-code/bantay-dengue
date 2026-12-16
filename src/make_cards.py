@@ -74,7 +74,7 @@ with sync_playwright() as p:
             pg.wait_for_load_state("networkidle", timeout=8000)
         except Exception:
             pass
-        pg.evaluate("document.fonts.ready.then(()=>{const h=document.getElementById('h');let s=64;h.style.fontSize='';while(h.scrollWidth>h.clientWidth&&s>34){s-=2;h.style.fontSize=s+'px'}const l=document.querySelector('.l'),c=document.querySelector('.cmp');if(c&&c.offsetHeight>40)l.classList.add('tight')})")
+        pg.evaluate("document.fonts.ready.then(()=>{const h=document.getElementById('h');let s=64;h.style.fontSize='';while(h.scrollWidth>h.clientWidth&&s>34){s-=2;h.style.fontSize=s+'px'}const l=document.querySelector('.l'),c=document.querySelector('.cmp');if(c&&c.offsetHeight>40)l.classList.add('tight');const u=document.querySelector('.url');let k=28;while(u.scrollWidth>u.clientWidth&&k>18){k--;u.style.fontSize=k+'px'}})")
         out = P("public", c["slug"], "card.png") if c["slug"] else P("public", "card.png")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         pg.screenshot(path=out)
