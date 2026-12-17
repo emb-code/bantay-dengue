@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "national": {
     "cases": 286834,
     "through": "2026-11-28",
@@ -476,14 +476,14 @@
     {
       "name": "Iloilo",
       "kind": "province",
-      "cases": 6438,
+      "cases": 6763,
       "deaths": 28,
       "start": "2026-01-04",
-      "through": "2026-12-05",
-      "compare": "11% more than the same period of 2025 (5,776 cases, 25 deaths)",
-      "source": "Iloilo Provincial Health Office, via Bombo Radyo Iloilo",
-      "published": "2026-12-15",
-      "url": "https://iloilo.bomboradyo.com/carles-kag-estancia-may-pinakadamo-nga-dengue-cases-sa-iloilo/"
+      "through": "2026-12-12",
+      "compare": "16.23% more than the same period of 2025",
+      "source": "Iloilo Provincial Health Office, via PNA",
+      "published": "2026-12-17",
+      "url": "https://www.pna.gov.ph/article/iloilo-dengue-cases-rise-1623-28-deaths-recorded"
     },
     {
       "name": "Agusan del Sur",

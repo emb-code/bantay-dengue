@@ -22,6 +22,14 @@
    "covers": "National DOH reports, all regions (government)",
    "articles": [
     {
+     "url": "https://www.pna.gov.ph/article/iloilo-dengue-cases-rise-1623-28-deaths-recorded",
+     "office": "Iloilo Provincial Health Office",
+     "through": "2026-12-12",
+     "places": [
+      "Iloilo"
+     ]
+    },
+    {
      "url": "https://www.pna.gov.ph/article/dengue-cases-down-24-13-areas-flagged-for-localized-increases",
      "office": "DOH",
      "through": "2026-10-07",
@@ -816,13 +824,6 @@
    "url": "https://palawandailynews.com/provincial-news/palawan-nears-a-malaria-milestone-but-a-stubbornly-urban-dengue-outbreak-claims-the-young/",
    "not_used": "nine months old",
    "found": "2026-12-17"
-  },
-  {
-   "place": "Iloilo",
-   "figure": "6,763 cases, 28 deaths, Jan 4 to Dec 12 (PNA, Dec 17)",
-   "url": "https://www.pna.gov.ph/article/iloilo-dengue-cases-rise-1623-28-deaths-recorded",
-   "not_used": "PNA page could not be opened; figure seen only as quoted on FluTrackers (flutrackers.com/threads/philippines-2026-dengue.1037157/post-1045388). Read the article or another outlet, then use: it is newer than the published Dec 5 entry",
-   "found": "2026-12-18"
   },
   {
    "place": "Romblon",
