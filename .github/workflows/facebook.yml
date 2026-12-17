@@ -1,0 +1,46 @@
+name: Post to Facebook
+# Runs when a new draft lands in social/posts, then waits for approval (environment "facebook", required reviewer).
+on:
+  push:
+    branches: [main]
+    paths: ["social/posts/*.md"]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Draft date, YYYY-MM-DD (empty = newest)"
+        required: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: facebook
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.gate.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show the post
+        env: { DAY: "${{ inputs.date }}" }
+        run: python3 src/post_fb.py "$DAY" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Require an approver unless FB_AUTO_POST is true
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO: ${{ vars.FB_AUTO_POST }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/environments/facebook" --jq '[.protection_rules[]?|select(.type=="required_reviewers")]|length' 2>/dev/null) || n=0
+          if [ "$AUTO" = "true" ] || [ "${n:-0}" -gt 0 ] 2>/dev/null; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Not posting: the facebook environment has no required reviewer yet"; fi
+  post:
+    needs: preview
+    if: needs.preview.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    environment: facebook
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DAY: ${{ inputs.date }}
+        run: python3 src/post_fb.py "$DAY"

@@ -1,4 +1,4 @@
-"""Draft a Facebook post (English, Bisaya, Tagalog) for every figure that changed since a git revision.
+"""Draft a Facebook post (English, Bisaya, Tagalog) for the figures that changed since a git revision (src/post_fb.py publishes it).
 
     python3 src/make_post.py            # compare with HEAD (run after ./build.sh, before committing)
     python3 src/make_post.py HEAD~1     # compare with an earlier commit
@@ -52,21 +52,29 @@ url = lambda n: site + ("/" if n == "Philippines" else page_url(n))
 changed.sort(key=lambda n: (n != "Philippines", -now[n]["cases"]))
 first = changed[0]
 
-head = {"en": "Dengue update", "ceb": "Update sa dengue", "tl": "Update sa dengue"}
 sign = {"en": "Fever for 2 days or more? Go to a doctor right away. For fever, give paracetamol only.",
         "ceb": "Hilanat nga 2 ka adlaw o labaw pa? Dad-a dayon sa doktor. Sa hilanat, paracetamol lang.",
         "tl": "Lagnat na 2 araw o higit pa? Dalhin agad sa doktor. Para sa lagnat, paracetamol lang."}
-more = {"en": "Check your province:", "ceb": "Tan-awa ang imong probinsya:", "tl": "Tingnan ang inyong probinsya:"}
 
-lines = []
-for k, label in (("en", "ENGLISH"), ("ceb", "BISAYA"), ("tl", "TAGALOG")):
-    lines.append(f"{head[k]} · {d(cfg['as_of'])}")
-    for n in changed:
-        t = share_texts(n, now[n], url(n))[k]
-        lines.append("• " + t[:t.rindex(". ") + 1])  # the figure sentence, without the trailing "see more: <url>"
+# short enough to read on a phone: the biggest changes once, then the advice in each language
+TOP = 5
+kind = {e["name"]: e.get("kind", "region") for e in cfg["regions"] + cfg["places"]}
+changed.sort(key=lambda n: (n != "Philippines", kind.get(n) == "city", -now[n]["cases"]))
+first = changed[0]
+lines = [f"Dengue update · {d(cfg['as_of'])}", ""]
+for n in changed[:TOP]:
+    e = now[n]
+    dd = e.get("deaths")
+    deaths = "" if dd is None else f", {dd:,} death{'' if dd == 1 else 's'}"
+    lines.append(f"• {n}: {e['cases']:,} cases{deaths} ({d(e['start'], False)} – {d(e['through'])})")
+if len(changed) > TOP:
+    k = len(changed) - TOP
+    lines.append(f"+ {k} more place{'' if k == 1 else 's'} updated on the site")
+lines += ["", "Source: " + "; ".join(dict.fromkeys(split_source(now[n]["source"])[0] for n in changed[:TOP])), ""]
+for k in ("en", "ceb", "tl"):
     lines.append(sign[k])
-    lines.append(f"{more[k]} {url(first) if len(changed) == 1 else site + '/'}")
-    lines.append("")
+lines += ["", "Check your province / Tan-awa ang imong probinsya / Tingnan ang inyong probinsya:",
+          url(first) if len(changed) == 1 else site + "/", ""]
 tags = " ".join(["#Dengue", "#BantayDengue"] + ["#" + re.sub(r"[^A-Za-z0-9]", "", re.sub(r"\(.*?\)", "", n))
                                               for n in changed if n != "Philippines"][:4])
 lines.append(tags)
@@ -75,7 +83,7 @@ sources = "\n".join(f"- {n}: {now[n]['source']} — {now[n].get('url') or ''}" f
 cards = "\n".join(f"- {n}: {site}{'/' if n == 'Philippines' else page_url(n)}card.png" for n in changed)
 post = "\n".join(lines)
 doc = (f"# Facebook post draft, {cfg['as_of']}\n\nPaste the text below into the Bantay Dengue page and attach the card image "
-       f"(or share the page link; Facebook then shows the card itself).\n\n```\n{post}\n```\n\n"
+       f"(or approve the Post to Facebook run on GitHub, which posts this text with the first card).\n\n```\n{post}\n```\n\n"
        f"Card images (live after the push deploys):\n{cards}\n\nSources:\n{sources}\n")
 os.makedirs(P("social", "posts"), exist_ok=True)
 open(P("social", "posts", f"{cfg['as_of']}.md"), "w").write(doc)
