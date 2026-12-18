@@ -12,7 +12,8 @@ page = open(P("public", "index.html")).read()
 data = re.search(r"^const D = (\{.*\});$", page, re.M).group(1)
 cfg = json.load(open(P("data", "ph.json")))
 nat = cfg["national"]
-day = lambda s: datetime.date.fromisoformat(s).strftime("%b %-d")
+day = lambda s: (datetime.date.fromisoformat(s + "-01").strftime("%B") if re.fullmatch(r"\d{4}-\d{2}", s)  # month-only: source gave no day
+                 else datetime.date.fromisoformat(s).strftime("%b %-d"))
 html = (open(P("src", "card_ph.html")).read()
         .replace("__DATA__", data)
         .replace("__LOGO__", open(P("src", "icon.svg")).read())
