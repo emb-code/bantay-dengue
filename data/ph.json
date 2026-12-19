@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-20",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -98,6 +98,17 @@
       "published": "2026-12-12",
       "url": "https://tribune.net.ph/2026/12/12/cordillera-dengue-cases-up-57",
       "deaths": 28
+    },
+    {
+      "name": "Bicol",
+      "cases": 15146,
+      "deaths": 63,
+      "start": "2026-01",
+      "through": "2026-10-07",
+      "note": "The source says \"from January of this year\" through October 7, 2026; no exact start day was given.",
+      "source": "DOH Bicol Regional Epidemiology and Surveillance Unit, via Bombo Radyo Legazpi",
+      "published": "2026-10-11",
+      "url": "https://legazpi.bomboradyo.com/mga-kaso-nin-dengue-sa-bicol-nagsakat-na-sa-15146-nasa-63-indibidwal-binawian-nin-buhay/"
     }
   ],
   "places": [
@@ -216,12 +227,14 @@
     {
       "name": "Ilocos Norte",
       "kind": "province",
-      "cases": 3229,
-      "start": "2026-01-01",
-      "through": "2026-11-21",
+      "cases": 3419,
+      "deaths": 6,
+      "start": "2026-01",
+      "through": "2026-12-05",
+      "note": "The source says \"since January\"; the latest week covered is Morbidity Week 49 (Nov 29 to Dec 5).",
       "source": "Ilocos Norte Provincial Epidemiology and Surveillance Unit, via Inquirer",
-      "published": "2026-12-01",
-      "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount"
+      "published": "2026-12-19",
+      "url": "https://newsinfo.inquirer.net/2360226/ilocos-norte-logs-41-new-dengue-cases"
     },
     {
       "name": "Misamis Oriental",
