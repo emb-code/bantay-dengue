@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -109,6 +109,17 @@
       "source": "DOH Bicol Regional Epidemiology and Surveillance Unit, via Bombo Radyo Legazpi",
       "published": "2026-10-11",
       "url": "https://legazpi.bomboradyo.com/mga-kaso-nin-dengue-sa-bicol-nagsakat-na-sa-15146-nasa-63-indibidwal-binawian-nin-buhay/"
+    },
+    {
+      "name": "Western Visayas",
+      "cases": 14594,
+      "deaths": 67,
+      "start": "2026-01-04",
+      "through": "2026-12-05",
+      "note": "DOH Western Visayas Center for Health Development, second WV-ENACT Snapshot. No 2025 comparison was given for this period.",
+      "source": "DOH Western Visayas Center for Health Development, via Daily Guardian",
+      "published": "2026-12-21",
+      "url": "https://www.dailyguardian.com.ph/blog/western-visayas-dengue-cases-hit-14594-as-el-nino-looms"
     }
   ],
   "places": [
