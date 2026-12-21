@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -393,13 +393,13 @@
       "name": "Manila",
       "kind": "city",
       "map": "Metro Manila",
-      "cases": 5778,
-      "start": "2026-01",
-      "through": "2026-12-14",
-      "note": "City of Manila. The January start is from the same city report series (Daily Tribune, Nov 23); no exact start day was given.",
-      "source": "City of Manila, via Daily Tribune",
-      "published": "2026-12-14",
-      "url": "https://tribune.net.ph/2026/12/14/manila-records-33-new-dengue-cases-total-reaches-5778"
+      "cases": 5941,
+      "start": "2026-01-01",
+      "through": "2026-12-21",
+      "note": "City of Manila. Cumulative figures covering Jan. 1 to Dec. 21 (data as of 7 a.m. on Dec. 21). No death count or 2025 comparison was given.",
+      "source": "Manila Health Department, via Inquirer",
+      "published": "2026-12-21",
+      "url": "https://newsinfo.inquirer.net/2361076/manila-logs-16-dengue-cases-in-latest-disease-surveillance-report"
     },
     {
       "name": "Bukidnon",

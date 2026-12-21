@@ -14,7 +14,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "pna.gov.ph",
@@ -38,7 +38,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "manilatimes.net",
@@ -73,7 +73,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "tribune.net.ph",
@@ -203,7 +203,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "sunstar.com.ph",
@@ -237,13 +237,21 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "newsinfo.inquirer.net",
    "name": "Inquirer",
    "covers": "National, all provinces",
    "articles": [
+    {
+     "url": "https://newsinfo.inquirer.net/2361076/manila-logs-16-dengue-cases-in-latest-disease-surveillance-report",
+     "office": "Manila Health Department",
+     "through": "2026-12-21",
+     "places": [
+      "Manila"
+     ]
+    },
     {
      "url": "https://newsinfo.inquirer.net/2357011/dengue-cases-in-agusan-del-sur-reach-nearly-4800-since-january",
      "office": "Agusan del Sur Provincial Health Office",
@@ -278,7 +286,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "gmanetwork.com",
@@ -294,7 +302,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "cdo.bomboradyo.com",
@@ -310,7 +318,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "thechronicle.com.ph",
@@ -362,7 +370,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "panaynews.net",
@@ -394,7 +402,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "dailyguardian.com.ph",
@@ -418,7 +426,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "digicastnegros.com",
@@ -453,7 +461,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "dzrh.com.ph",
@@ -469,7 +477,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "gurupress-cordillera.com",
@@ -486,7 +494,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "brabonewsph.com",
@@ -502,7 +510,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "mb.com.ph",
@@ -518,7 +526,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "iloilo.bomboradyo.com",
@@ -543,7 +551,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "philstar.com",
@@ -559,7 +567,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "pia.gov.ph",
@@ -593,7 +601,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "negrosnowdaily.com",
@@ -618,7 +626,7 @@
     }
    ],
    "listing": "https://negrosnowdaily.com/health/",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "businessmirror.com.ph",
@@ -642,7 +650,7 @@
      ]
     }
    ],
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "romblonnews.net",
@@ -650,7 +658,7 @@
    "covers": "Romblon",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "theboholtimes.com",
@@ -658,7 +666,7 @@
    "covers": "Bohol",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "cebu.bomboradyo.com",
@@ -666,7 +674,7 @@
    "covers": "Cebu, Central Visayas",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "palawan-news.com",
@@ -674,7 +682,7 @@
    "covers": "Palawan, Puerto Princesa",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "palawandailynews.com",
@@ -682,7 +690,7 @@
    "covers": "Palawan, Puerto Princesa",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "southcotabato.gov.ph",
@@ -690,7 +698,7 @@
    "covers": "South Cotabato (provincial health office)",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "remate.ph",
@@ -698,7 +706,7 @@
    "covers": "National, Northern Samar (Tagalog)",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "net25.com",
@@ -706,7 +714,7 @@
    "covers": "National DOH reports (Tagalog)",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "smninewschannel.com",
@@ -715,7 +723,7 @@
    "articles": [],
    "added": "2026-12-17",
    "note": "Use only to find the DOH or health office report; confirm figures elsewhere",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "leytesamardailynews.com",
@@ -723,7 +731,7 @@
    "covers": "Leyte, Samar, Ormoc, Biliran, Southern Leyte",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "piacaraga.com",
@@ -732,7 +740,7 @@
    "articles": [],
    "added": "2026-12-17",
    "note": "Page read failed Dec 17 (redirect loop); search only",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "visayandailystar.com",
@@ -740,7 +748,7 @@
    "covers": "Negros, Western Visayas",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "mindanews.com",
@@ -748,7 +756,7 @@
    "covers": "Mindanao",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "edgedavao.net",
@@ -756,7 +764,7 @@
    "covers": "Davao Region",
    "articles": [],
    "added": "2026-12-17",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "doh.gov.ph",
@@ -765,7 +773,7 @@
    "articles": [],
    "added": "2026-12-17",
    "note": "news-clippings page refuses automated reads; search only",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "launion.bomboradyo.com",
@@ -773,7 +781,7 @@
    "covers": "La Union, Ilocos Region",
    "articles": [],
    "added": "2026-12-18",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "northluzonmonitor.com",
@@ -781,7 +789,7 @@
    "covers": "Baguio, Benguet, Cordillera",
    "articles": [],
    "added": "2026-12-18",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "themindanaosentinel.com",
@@ -789,7 +797,7 @@
    "covers": "Zamboanga City, Zamboanga Peninsula",
    "articles": [],
    "added": "2026-12-18",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "brigadanews.ph",
@@ -798,7 +806,7 @@
    "articles": [],
    "added": "2026-12-18",
    "note": "Some article pages refuse automated reads",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "legazpi.bomboradyo.com",
@@ -815,7 +823,7 @@
     }
    ],
    "added": "2026-12-20",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "bandilanews.com",
@@ -823,7 +831,7 @@
    "covers": "Abra, Ilocos (Tagalog)",
    "articles": [],
    "added": "2026-12-20",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "mindanaodailynews.com",
@@ -831,7 +839,7 @@
    "covers": "Caraga, Agusan del Sur",
    "articles": [],
    "added": "2026-12-20",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "roxas.bomboradyo.com",
@@ -839,7 +847,7 @@
    "covers": "Capiz, Roxas City (Hiligaynon)",
    "articles": [],
    "added": "2026-12-20",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
   },
   {
    "domain": "radar.ph",
@@ -847,7 +855,15 @@
    "covers": "National, Northern Mindanao",
    "articles": [],
    "added": "2026-12-20",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-22"
+  },
+  {
+   "domain": "dagupan.bomboradyo.com",
+   "name": "Bombo Radyo Dagupan",
+   "covers": "Pangasinan, Ilocos Region (Tagalog)",
+   "articles": [],
+   "added": "2026-12-22",
+   "last_checked": "2026-12-22"
   }
  ],
  "leads": [
@@ -855,7 +871,7 @@
    "place": "Oriental Mindoro",
    "figure": "1,424 cases, 3 deaths as of Oct 13",
    "url": "https://newsinfo.inquirer.net/2323012/oriental-mindoro-logs-1424-dengue-cases-3-deaths",
-   "not_used": "no start date stated",
+   "not_used": "no start date stated; PIA 'Oriental Mindoro records 47% drop in dengue cases' (https://pia.gov.ph/news/oriental-mindoro-records-47-drop-in-dengue-cases-amid-province-wide-cleanup-drive/) could not be read on 2026-12-22 (client error)",
    "found": "2026-12-17"
   },
   {
@@ -1011,6 +1027,34 @@
    "url": "https://palawan-news.com/dengue-cases-in-palawan-drop-48-but-clusters-detected-in-several-barangays-report/",
    "not_used": "nine months old; office named only as health authorities",
    "found": "2026-12-21"
+  },
+  {
+   "place": "Ilocos Region",
+   "figure": "5,809 cases, 16 deaths, January to Aug 15, 2026, 19% lower than 7,171 in 2025 (DOH CHD Region I)",
+   "url": "https://dagupan.bomboradyo.com/97-kaso-ng-leptospirosis-at-5809-kaso-ng-dengue-naitala-sa-rehiyon-1/",
+   "not_used": "four months old; no start day",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Nueva Vizcaya",
+   "figure": "412 dengue cases (headline, Manila Times, Jun 23)",
+   "url": "https://www.manilatimes.net/2026/06/23/regions/nueva-vizcaya-records-412-dengue-cases/2370276",
+   "not_used": "six months old; not read",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Quezon",
+   "figure": "2,276 cases, 12 deaths (headline, Sentinel Times, Aug 2026)",
+   "url": "https://www.sentineltimes.net/2026/08/dengue-cases-in-quezon-reach-2276-12.html",
+   "not_used": "four months old; not read, office unchecked",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Cagayan Valley",
+   "figure": "PIA: DOH calls for community action as dengue cases rise in Cagayan Valley (figures unknown)",
+   "url": "https://pia.gov.ph/doh-calls-for-community-action-as-dengue-cases-rise-in-cagayan-valley/",
+   "not_used": "page could not be read on 2026-12-22 (client error); year unknown",
+   "found": "2026-12-22"
   }
  ]
 }
