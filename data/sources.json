@@ -864,6 +864,41 @@
    "articles": [],
    "added": "2026-12-22",
    "last_checked": "2026-12-22"
+  },
+  {
+   "domain": "tuguegarao.bomboradyo.com",
+   "name": "Bombo Radyo Tuguegarao",
+   "covers": "Cagayan, Cagayan Valley (Tagalog)",
+   "articles": [],
+   "added": "2026-12-22"
+  },
+  {
+   "domain": "vigan.bomboradyo.com",
+   "name": "Bombo Radyo Vigan",
+   "covers": "Abra, Ilocos Sur (Ilocano)",
+   "articles": [],
+   "added": "2026-12-22"
+  },
+  {
+   "domain": "sentineltimes.net",
+   "name": "Sentinel Times",
+   "covers": "Quezon province, Lucena",
+   "articles": [],
+   "added": "2026-12-22"
+  },
+  {
+   "domain": "rmn.ph",
+   "name": "RMN Networks",
+   "covers": "Quezon City, Davao City, regions (Tagalog, Bisaya)",
+   "articles": [],
+   "added": "2026-12-22"
+  },
+  {
+   "domain": "astig.ph",
+   "name": "Astig.ph",
+   "covers": "National DOH reports, Central Visayas (secondary; rewrites other outlets)",
+   "articles": [],
+   "added": "2026-12-22"
   }
  ],
  "leads": [
@@ -981,7 +1016,7 @@
   },
   {
    "place": "Abra",
-   "figure": "645 cases, 3 deaths, January to August 2026 (Provincial Health Office, via PNA)",
+   "figure": "645 cases, 3 deaths, January to August 2026 (Provincial Health Office, via PNA); same PHO figure in Ilocano at https://vigan.bomboradyo.com/dengue-cases-idiay-abra-3-ti-natay/ (Aug 20)",
    "url": "https://bandilanews.com/26-sa-27-munisipalidad-sa-abra-sapul-ng-dengue-3-patay/",
    "not_used": "about four months old; no day given for the through-date",
    "found": "2026-12-20"
@@ -1044,9 +1079,9 @@
   },
   {
    "place": "Quezon",
-   "figure": "2,276 cases, 12 deaths (headline, Sentinel Times, Aug 2026)",
+   "figure": "2,276 cases (1,018 suspected, 467 probable, 791 confirmed), 12 deaths, January to Aug 22, down 38% from 2025 (Quezon Provincial Health Office)",
    "url": "https://www.sentineltimes.net/2026/08/dengue-cases-in-quezon-reach-2276-12.html",
-   "not_used": "four months old; not read, office unchecked",
+   "not_used": "four months old (read 2026-12-22); Inquirer copy: https://newsinfo.inquirer.net/2293647/quezon-logs-2276-dengue-cases-12-deaths-from-january-to-august",
    "found": "2026-12-22"
   },
   {
@@ -1054,6 +1089,55 @@
    "figure": "PIA: DOH calls for community action as dengue cases rise in Cagayan Valley (figures unknown)",
    "url": "https://pia.gov.ph/doh-calls-for-community-action-as-dengue-cases-rise-in-cagayan-valley/",
    "not_used": "page could not be read on 2026-12-22 (client error); year unknown",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Cagayan",
+   "figure": "2,540 cases, 3 deaths up to Oct 10, down 34.8% from 3,896 in 2025 (Cagayan Provincial Health Office)",
+   "url": "https://tuguegarao.bomboradyo.com/cagayan-nakapagtala-ng-2540-kaso-ng-dengue-at-397-kaso-ng-leptospirosis-ngayong-2026/",
+   "not_used": "no start date stated; over two months old",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Cebu City / Lapu-Lapu (Cebu Daily News)",
+   "figure": "'Dengue cases in Lapu-Lapu City nearly quadrupled this year' (headline only)",
+   "url": "https://cebudailynews.inquirer.net/787833/dengue-cases-in-lapu-lapu-city-nearly-quadrupled-this-year",
+   "not_used": "page could not be read on 2026-12-22; year and figures unconfirmed. If 2026, add cebudailynews.inquirer.net as an outlet",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Naga City",
+   "figure": "state of calamity since Sep 8 (Tribune); Abante Tonite 'Dengue sumirit sa Naga, 6 tsugi'",
+   "url": "https://tribune.net.ph/2026/09/08/state-of-calamity-up-in-naga-city-due-to-rise-in-dengue-cases",
+   "not_used": "not read; no case count confirmed",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Cavite",
+   "figure": "Imus 406 cases (Journal News); 'Dengue cases sa Cavite lumobo ng 409%' (The Cavite Rising) (headlines only)",
+   "url": "https://thecaviterising.com/dengue-cases-sa-cavite-lumobo-ng-409/",
+   "not_used": "not read; year unconfirmed. Also https://journalnews.com.ph/total-kaso-ng-dengue-sa-imus-pumalo-ng-406/",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Dumaguete / Negros Oriental (MetroPost)",
+   "figure": "'Dengue cases spreading in NegOr' (headline only)",
+   "url": "https://metropost-online.com/dengue-cases-spreading-in-negor/",
+   "not_used": "not read; year unknown. If 2026, add metropost-online.com as an outlet",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "Soccsksargen / South Cotabato",
+   "figure": "Rappler 'DOH raises alarm on dengue cases in Soccsksargen'; Philippine Daily Post 'South Cotabato surpass epidemic threshold' (headlines only)",
+   "url": "https://www.rappler.com/philippines/mindanao/doh-raises-alarm-dengue-cases-soccsksargen/",
+   "not_used": "not read; year unknown. Also https://philippinedailypost.com/mindanao/dengue-cases-in-south-cotabato-surpass-epidemic-threshold/",
+   "found": "2026-12-22"
+  },
+  {
+   "place": "BARMM",
+   "figure": "Bangsamoro MOH '4S strategy against dengue' (headline only)",
+   "url": "https://bangsamoro.gov.ph/news/latest-news/moh-urges-public-to-observe-4s-strategy-against-dengue/",
+   "not_used": "not read; year and figures unknown",
    "found": "2026-12-22"
   }
  ]
