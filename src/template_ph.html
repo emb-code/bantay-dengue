@@ -150,6 +150,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-size:14px;color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.d{white-space:nowrap}
 .small{font-size:14px;color:var(--mute)}
 footer{padding:20px 0 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
 button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -217,20 +218,22 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
   </div>
 
   <div class="nat">
-    <b>__NATCASES__</b> dengue cases nationwide, __NATPERIOD__ (__NATCOMPARE__). __NATLAG__
+    <b>__NATCASES__</b> dengue cases nationwide, __NATPERIOD__ (__NATCOMPARE__).
   </div>
 
   <section class="more">
-    <h2>Every published 2026 count</h2>
+    <h2>Latest by region</h2>
+    <p class="small">Newest first. Do not add these up: dates differ and some regions have no count.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Region</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
+      <tbody>__REGROWS__</tbody>
+    </table></div>
+    __REGNONE__
+    <h2 style="margin-top:36px">Every province and city count</h2>
     <p class="small">Cumulative cases since early January, as reported by health offices. Dates differ by place, so compare with care.</p>
     <div class="scroll"><table>
       <thead><tr><th>Place</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
       <tbody>__ROWS__</tbody>
-    </table></div>
-    <h2 style="margin-top:28px">Regions</h2>
-    <div class="scroll"><table>
-      <thead><tr><th>Region</th><th class="n">Cases</th><th class="n">Deaths</th><th>As of</th><th>Source</th></tr></thead>
-      <tbody>__REGROWS__</tbody>
     </table></div>
     <p class="small" style="margin-top:16px">Bohol has a town-by-town map: <a href="/bohol/">dengue in Bohol by town</a>.</p>
   </section>

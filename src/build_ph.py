@@ -80,16 +80,29 @@ def fmt_date(s):
     try: d = datetime.date.fromisoformat(s); return d.strftime("%b %-d, %Y")
     except Exception: return s
 
+def table_date(s):
+    """Every count in the tables is 2026, so leave the year out."""
+    return fmt_date(s).replace(", 2026", "").replace(" 2026", "")
+
+def table_source(s):
+    """Full 'office, via outlet' on wide screens; just the outlet on phones."""
+    office, via, outlet = s.partition(", via ")
+    return f'<span class="hide-s">{esc(office)}, via </span>{esc(outlet)}' if via else esc(s)
+
 # static, crawlable list of published counts (also the no-JS fallback)
 rows = sorted([p for p in cfg["places"] if p.get("cases")], key=lambda p: -p["cases"])
 rows_html = "".join(
     f'<tr><td><a href="{build_places.page_url(p["name"])}">{esc(p["name"])}</a></td><td class="n">{p["cases"]:,}</td><td class="n">{"" if p.get("deaths") is None else format(p["deaths"], ",")}</td>'
-    f'<td>{esc(fmt_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "/bohol/"}" rel="noopener">{esc(p["source"])}</a></td></tr>'
+    f'<td class="d">{esc(table_date(p["through"]))}</td><td><a href="{esc(p["url"]) if p.get("url") else "/bohol/"}" rel="noopener">{table_source(p["source"])}</a></td></tr>'
     for p in rows)
 reg_html = "".join(
     f'<tr><td><a href="{build_places.page_url(r["name"])}">{esc(r["name"])}</a></td><td class="n">{r["cases"]:,}</td><td class="n">{"" if r.get("deaths") is None else format(r["deaths"], ",")}</td>'
-    f'<td>{esc(fmt_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{esc(r["source"])}</a></td></tr>'
-    for r in cfg["regions"])
+    f'<td class="d">{esc(table_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{table_source(r["source"])}</a></td></tr>'
+    for r in sorted(cfg["regions"], key=lambda r: (r["through"], r["cases"]), reverse=True))
+# regions with no published region-wide count: one quiet line instead of empty rows
+reg_none = sorted({s["r"] for s in shapes} - {r["name"] for r in cfg["regions"]})
+reg_none_html = (f'<p class="small" style="margin-top:12px">No region-wide count found yet: {esc(", ".join(reg_none))}.</p>'
+                 if reg_none else "")
 nat = cfg["national"]
 # Why the national date trails the "Updated" date, and which local count is the newest.
 newest = max((p for p in rows if len(p["through"]) == 10), key=lambda p: (p["through"], p["cases"]))
@@ -116,11 +129,11 @@ jsonld = [
 
 tpl = open(P("src", "template_ph.html")).read()
 out = (tpl.replace("__DATA__", json.dumps(payload, separators=(",", ":"), ensure_ascii=False))
-          .replace("__ROWS__", rows_html).replace("__REGROWS__", reg_html)
+          .replace("__ROWS__", rows_html).replace("__REGROWS__", reg_html).replace("__REGNONE__", reg_none_html)
           .replace("__DESC__", esc(desc)).replace("__CARDV__", build_places.card_ver(nat)).replace("__SITE__", SITE)
           .replace("__ASOF__", esc(fmt_date(cfg["as_of"]))).replace("__ASOFS__", esc(fmt_date(cfg["as_of"]).rsplit(",", 1)[0]))
           .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATPERIOD__", esc(national_period))
-          .replace("__NATCOMPARE__", esc(nat["compare"])).replace("__NATLAG__", esc(nat_lag))
+          .replace("__NATCOMPARE__", esc(nat["compare"]))
           .replace("__JSONLD__", json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")))
 open(P("public", "index.html"), "w").write(out)
 open(P("public", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
