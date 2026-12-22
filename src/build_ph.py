@@ -91,6 +91,11 @@ reg_html = "".join(
     f'<td>{esc(fmt_date(r["through"]))}</td><td><a href="{esc(r["url"])}" rel="noopener">{esc(r["source"])}</a></td></tr>'
     for r in cfg["regions"])
 nat = cfg["national"]
+# Why the national date trails the "Updated" date, and which local count is the newest.
+newest = max((p for p in rows if len(p["through"]) == 10), key=lambda p: (p["through"], p["cases"]))
+nat_lag = (f"Latest national count found, published {fmt_date(nat['published'])}. National reports run behind local ones; "
+           f"the newest local count here is {newest['name']}, to {fmt_date(newest['through'])}.")
+payload["natLag"] = nat_lag
 national_period = build_places.period(nat)
 desc = (f"Track 2026 dengue cases by Philippine province, city and region. "
         f"{nat['cases']:,} cases nationwide ({national_period}). See the map and reporting sources.")
@@ -115,7 +120,7 @@ out = (tpl.replace("__DATA__", json.dumps(payload, separators=(",", ":"), ensure
           .replace("__DESC__", esc(desc)).replace("__CARDV__", build_places.card_ver(nat)).replace("__SITE__", SITE)
           .replace("__ASOF__", esc(fmt_date(cfg["as_of"]))).replace("__ASOFS__", esc(fmt_date(cfg["as_of"]).rsplit(",", 1)[0]))
           .replace("__NATCASES__", f"{nat['cases']:,}").replace("__NATPERIOD__", esc(national_period))
-          .replace("__NATCOMPARE__", esc(nat["compare"]))
+          .replace("__NATCOMPARE__", esc(nat["compare"])).replace("__NATLAG__", esc(nat_lag))
           .replace("__JSONLD__", json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")))
 open(P("public", "index.html"), "w").write(out)
 open(P("public", "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

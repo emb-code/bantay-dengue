@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -468,14 +468,15 @@
       "name": "Bacolod City",
       "kind": "city",
       "map": "Negros Occidental",
-      "cases": 1393,
-      "deaths": 8,
-      "start": "2026-01-01",
-      "through": "2026-11-21",
-      "compare": "41.3% more than the same period of 2025 (986 cases, 7 deaths)",
-      "source": "Bacolod City Health Office, via Digicast Negros",
-      "published": "2026-11-26",
-      "url": "https://digicastnegros.com/bacolod-records-2-more-dengue-deaths-bringing-total-to-8/"
+      "cases": 1562,
+      "deaths": 9,
+      "start": "2026-01",
+      "through": "2026-12-12",
+      "compare": "58.4% more than the 986 cases the source gives for last year (7 deaths)",
+      "source": "Bacolod City Health Office, via Inquirer",
+      "published": "2026-12-23",
+      "url": "https://newsinfo.inquirer.net/2362108/bacolod-city-logs-58-4-more-dengue-cases-this-year",
+      "note": "The source says \"as of Dec. 12 this year\"; no exact start day was given."
     },
     {
       "name": "Taguig",

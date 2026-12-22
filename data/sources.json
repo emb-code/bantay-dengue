@@ -253,6 +253,14 @@
      ]
     },
     {
+     "url": "https://newsinfo.inquirer.net/2362108/bacolod-city-logs-58-4-more-dengue-cases-this-year",
+     "office": "Bacolod City Health Office",
+     "through": "2026-12-12",
+     "places": [
+      "Bacolod City"
+     ]
+    },
+    {
      "url": "https://newsinfo.inquirer.net/2357011/dengue-cases-in-agusan-del-sur-reach-nearly-4800-since-january",
      "office": "Agusan del Sur Provincial Health Office",
      "through": "2026-12-09",
@@ -977,13 +985,6 @@
    "figure": "1,005 cases, 4 deaths, Jan 4 to Jul 4 (PESU)",
    "url": "https://launion.bomboradyo.com/dengue-cases-sa-la-union-umabot-na-sa-1005-apat-ang-nasawi",
    "not_used": "more than five months old",
-   "found": "2026-12-18"
-  },
-  {
-   "place": "Bacolod City",
-   "figure": "9 deaths as of Nov 26 (cases still 1,393 to week 46)",
-   "url": "https://www.panaynews.net/dengue-deaths-reach-40-in-bacolod-negocc/",
-   "not_used": "newer death count only, no case count for the same date",
    "found": "2026-12-18"
   },
   {

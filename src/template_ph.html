@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible,path:focus-visible{outline:3px solid var(--
   </div>
 
   <div class="nat">
-    <b>__NATCASES__</b> dengue cases nationwide, __NATPERIOD__ (__NATCOMPARE__). The national total is down, but several provinces are surging well above last year.
+    <b>__NATCASES__</b> dengue cases nationwide, __NATPERIOD__ (__NATCOMPARE__). __NATLAG__
   </div>
 
   <section class="more">
@@ -393,7 +393,7 @@ function show(sel, user) {
   let h = "";
   if (sel.t === "nat") {
     const n = D.national;
-    h = `<div class="where">Philippines</div><h2>Whole country</h2>${countBlock(n)}${src(n)}`;
+    h = `<div class="where">Philippines</div><h2>Whole country</h2>${countBlock(n)}<p class="src">${esc(D.natLag)}</p>${src(n)}`;
     zoom(null);
   } else if (sel.t === "region") {
     const r = regionBy.get(low(sel.n));
