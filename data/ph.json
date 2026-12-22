@@ -174,13 +174,14 @@
       "name": "Mandaue City",
       "kind": "city",
       "map": "Cebu",
-      "cases": 1218,
-      "deaths": 7,
-      "start": "2026-01-04",
-      "through": "2026-11-14",
-      "source": "DOH-7, via Manila Times",
+      "cases": 1289,
+      "deaths": 9,
+      "start": "2026-01-01",
+      "through": "2026-11-23",
+      "source": "Mandaue City Health Office, via SunStar",
       "published": "2026-11-25",
-      "url": "https://www.manilatimes.net/2026/11/25/regions/central-visayas-dengue-cases-up/2477376"
+      "url": "https://www.sunstar.com.ph/cebu/mandaue-logs-1289-dengue-cases-9-deaths-in-2026",
+      "compare": "520 cases and 3 deaths were recorded in 2025 (period not stated)"
     },
     {
       "name": "Eastern Samar",
@@ -446,12 +447,14 @@
       "name": "Cagayan de Oro",
       "kind": "city",
       "map": "Misamis Oriental",
-      "cases": 1238,
+      "cases": 1412,
       "start": "2026-01-01",
-      "through": "2026-12-05",
-      "source": "DOH-10, via Daily Tribune",
-      "published": "2026-12-11",
-      "url": "https://tribune.net.ph/2026/12/10/northern-mindanao-logs-over-10000-dengue-cases"
+      "through": "2026-12-15",
+      "source": "Cagayan de Oro City Health Office, via Bombo Radyo CDO",
+      "published": "2026-12-23",
+      "url": "https://cdo.bomboradyo.com/cagayan-de-oro-city-health-office-gikabalak-an-ang-pagsaka-sa-dengue-ngadto-sa-1412-ka-kaso/",
+      "deaths": 8,
+      "compare": "27% more than last year"
     },
     {
       "name": "Iligan City",
