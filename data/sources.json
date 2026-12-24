@@ -936,6 +936,22 @@
    "articles": [],
    "added": "2026-12-24",
    "last_checked": "2026-12-24"
+  },
+  {
+   "domain": "journalnews.com.ph",
+   "name": "Journal News Online",
+   "covers": "Cavite, Calabarzon, NCR (Tagalog)",
+   "articles": [],
+   "added": "2026-12-24",
+   "last_checked": "2026-12-24"
+  },
+  {
+   "domain": "agusandelsur.gov.ph",
+   "name": "Agusan del Sur Provincial Government",
+   "covers": "Agusan del Sur, Caraga (provincial government)",
+   "articles": [],
+   "added": "2026-12-24",
+   "last_checked": "2026-12-24"
   }
  ],
  "leads": [
@@ -992,7 +1008,7 @@
    "place": "Palawan",
    "figure": "746 cases, first nine weeks of 2026",
    "url": "https://palawandailynews.com/provincial-news/palawan-nears-a-malaria-milestone-but-a-stubbornly-urban-dengue-outbreak-claims-the-young/",
-   "not_used": "nine months old",
+   "not_used": "nine months old; note: Palawan News 'Palawan dengue cases hit 7,079' is from 2025-11-20, not 2026",
    "found": "2026-12-17"
   },
   {
@@ -1083,7 +1099,7 @@
    "place": "Palawan",
    "figure": "643 cases, 7 deaths, 2026 to Morbidity Week 8 (Mar 5 update), down 48% from 1,239",
    "url": "https://palawan-news.com/dengue-cases-in-palawan-drop-48-but-clusters-detected-in-several-barangays-report/",
-   "not_used": "nine months old; office named only as health authorities",
+   "not_used": "nine months old; office named only as health authorities; note: Palawan News 'Palawan dengue cases hit 7,079' is from 2025-11-20, not 2026",
    "found": "2026-12-21"
   },
   {
@@ -1132,14 +1148,14 @@
    "place": "Naga City",
    "figure": "state of calamity since Sep 8 (Tribune); Abante Tonite 'Dengue sumirit sa Naga, 6 tsugi'",
    "url": "https://tribune.net.ph/2026/09/08/state-of-calamity-up-in-naga-city-due-to-rise-in-dengue-cases",
-   "not_used": "not read; no case count confirmed",
+   "not_used": "not read; no case count confirmed; Bicol Mail Sep 17 (https://www.bicolmail.net/single-post/naga-steps-up-dengue-fight-as-cases-rise): 'nearly 500 cases', 8 deaths (Mayor Robredo's press conference, no health office named, no dates)",
    "found": "2026-12-22"
   },
   {
    "place": "Cavite",
    "figure": "Imus 406 cases (Journal News); 'Dengue cases sa Cavite lumobo ng 409%' (The Cavite Rising) (headlines only)",
    "url": "https://thecaviterising.com/dengue-cases-sa-cavite-lumobo-ng-409/",
-   "not_used": "not read; year unconfirmed. Also https://journalnews.com.ph/total-kaso-ng-dengue-sa-imus-pumalo-ng-406/",
+   "not_used": "not read; year unconfirmed. Also https://journalnews.com.ph/total-kaso-ng-dengue-sa-imus-pumalo-ng-406/; checked 2026-12-24: The Cavite Rising 409% article is from March 2025 (not 2026); Imus figure read, see Imus City lead",
    "found": "2026-12-22"
   },
   {
@@ -1188,7 +1204,7 @@
    "place": "Bulacan / Calabarzon",
    "figure": "Saksi Ngayon 'halos 4K kaso ng dengue sa Bulacan'; Brigada 'Calabarzon mahigit 21,000' (years unknown)",
    "url": "https://saksingayon.com/halos-4k-kaso-ng-dengue-naitala-sa-bulacan/ ; https://brigada.ph/articles/read/kaso-ng-dengue-sa-calabarzon-umabot-na-sa-mahigit-21-000_11711.html",
-   "not_used": "not opened 2026-12-23; year unconfirmed",
+   "not_used": "not opened 2026-12-23; year unconfirmed; checked 2026-12-24: Saksi Ngayon Bulacan article is from 2024-08-28 (not 2026); Brigada page still blocked (robots)",
    "found": "2026-12-23"
   },
   {
@@ -1196,6 +1212,41 @@
    "figure": "PIA Oct 19: cases rising but manageable, high in Solano, Bayombong, Bambang, no deaths (Provincial Integrated Health Office); no counts",
    "url": "https://pia.gov.ph/news/luzon/cv/dengue-cases-rise-but-remain-manageable-in-nueva-vizcaya/",
    "not_used": "no case count or dates given",
+   "found": "2026-12-24"
+  },
+  {
+   "place": "Imus City, Cavite",
+   "figure": "406 cases (255 confirmed, 65 probable, 86 suspected) as of Oct 14 (City Health Office)",
+   "url": "https://journalnews.com.ph/total-kaso-ng-dengue-sa-imus-pumalo-ng-406/",
+   "not_used": "no start date stated; over two months old",
+   "found": "2026-12-24"
+  },
+  {
+   "place": "Borongan City",
+   "figure": "102 cases, 2 deaths 'this year' (Eastern Samar provincial health, presented Nov 27); Tribune Dec 5 same",
+   "url": "https://newsinfo.inquirer.net/2349712/dengue-surge-grips-provinces-as-cases-death-toll-mount",
+   "not_used": "no through-date stated",
+   "found": "2026-12-24"
+  },
+  {
+   "place": "Capiz",
+   "figure": "216 cases Jan 1 to Apr 14; Roxas City 43 cases, 1 death (Provincial Health Office)",
+   "url": "https://www.dailyguardian.com.ph/blog/roxas-city-tops-dengue-cases-in-capiz",
+   "not_used": "older than the Capiz figure shown (to Oct 3); Roxas City figure eight months old",
+   "found": "2026-12-24"
+  },
+  {
+   "place": "Ilocos Region",
+   "figure": "2,106 cases, 3 deaths, January to May 23 (DOH CHD Region 1), down 13.9%",
+   "url": "https://dagupan.bomboradyo.com/mahigit-2100-kaso-ng-dengue-naitala-sa-region-1-ngayong-2026/",
+   "not_used": "seven months old; Bombo Dagupan 'Pangasinan bumaba ng 46 percent' is 2022 and the Region 1 2,095 story is 2025, do not use",
+   "found": "2026-12-24"
+  },
+  {
+   "place": "Mindanao (old articles to avoid)",
+   "figure": "SunStar 'Tagum CHO urges action as dengue cases surge' (Tagum 1,101, Digos 796); Leyte Samar Daily News 'Ormoc under state of calamity' (Ormoc 444, Southern Leyte 785)",
+   "url": "https://www.sunstar.com.ph/davao/tagum-cho-urges-action-as-dengue-cases-surge",
+   "not_used": "2024 articles, not 2026 (Ormoc: https://www.leytesamardailynews.com/ormoc-under-state-of-calamity/)",
    "found": "2026-12-24"
   }
  ]
