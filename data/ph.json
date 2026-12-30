@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-31",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -274,12 +274,14 @@
     {
       "name": "Sorsogon",
       "kind": "province",
-      "cases": 3326,
+      "cases": 6992,
       "start": "2026-01-01",
-      "through": "2026-10-03",
+      "through": "2026-12",
       "source": "Sorsogon Provincial Health Office, via Daily Tribune",
-      "published": "2026-11-08",
-      "url": "https://tribune.net.ph/2026/11/08/dengue-cases-in-sorsogon-rise-to-over-3000"
+      "published": "2026-12-30",
+      "url": "https://tribune.net.ph/2026/12/30/dengue-cases-in-sorsogon-rise-to-almost-7000-38-deaths-logged",
+      "deaths": 38,
+      "note": "The source says \"from 1 January to early December\"; no exact end day was given. The Provincial Health Office report of Dec 29 says 234 of these cases were recorded from Dec 6 to 12. No 2025 comparison was given."
     },
     {
       "name": "Aurora",
