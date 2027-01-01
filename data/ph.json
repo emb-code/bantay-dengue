@@ -1,6 +1,6 @@
 {
   "site_url": "https://bantaydengue.com",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "national": {
     "cases": 301065,
     "through": "2026-12-05",
@@ -523,16 +523,16 @@
     {
       "name": "Agusan del Sur",
       "kind": "province",
-      "cases": 4794,
-      "deaths": 27,
+      "cases": 5360,
+      "deaths": 30,
       "start": "2026-01",
-      "through": "2026-12-09",
+      "through": "2026-12-28",
       "status": "outbreak",
       "status_text": "Province-wide outbreak declared (advisory dated Sep 29)",
-      "note": "The source says \"since January\"; no exact start day was given.",
+      "note": "The source says \"since the start of the year\"; no exact start day was given. Through the reporting week ending Dec 28 (566 cases and 3 deaths added over 19 days since Dec 9).",
       "source": "Agusan del Sur Provincial Health Office, via Inquirer",
-      "published": "2026-12-13",
-      "url": "https://newsinfo.inquirer.net/2357011/dengue-cases-in-agusan-del-sur-reach-nearly-4800-since-january"
+      "published": "2026-12-31",
+      "url": "https://newsinfo.inquirer.net/2365719/dengue-deaths-in-agusan-del-sur-rise-to-30-as-cases-hit-5360"
     },
     {
       "name": "Talisay City",
